@@ -111,21 +111,20 @@ if mode == "full":
         same(fit / "tables" / f.stem, f)
     same(fit / "summary.tsv", Path("expected/model_summary.tsv"))
     same(fit / "tables/PCA_selected_genes.tsv", Path("expected/PCA_selected_genes.tsv"))
-    if drift:
-        raise ValueError(f"Model drift in {len(drift)} files")
-    print(
-        "PASS filter, fitted model, shrinkage, normalisation, VST and PCA", flush=True
-    )
+    def report(stage, start):
+        changes = len(drift) - start
+        print("FAIL" if changes else "PASS", stage, "differences:", changes, flush=True)
+        return len(drift)
+
+    checkpoint = report("filter, fitted model, shrinkage, normalisation, VST and PCA", 0)
     R("scripts/hallmark.R", ".", out, out, out)
     for f in Path("expected").glob("*hallmark*"):
         same(out / "tables" / f.name, f)
-    assert not drift, drift
-    print("PASS five Hallmark families and signed ranks", flush=True)
+    checkpoint = report("five Hallmark families and signed ranks", checkpoint)
     R("scripts/modern_enrichment.R", ".", out, out)
     for f in Path("expected/go").glob("*.gz"):
         same(out / "enrichment" / f.stem, f)
-    assert not drift, drift
-    print("PASS all GO ranks, ORA and GSEA families", flush=True)
+    checkpoint = report("all GO ranks, ORA and GSEA families", checkpoint)
     R("scripts/december_analysis.R", ".")
     R("scripts/december_design.R", ".")
 run(
@@ -139,8 +138,9 @@ if mode == "full":
     for f in Path("manuscript/assets").rglob("*"):
         if f.is_file() and f.suffix != ".pdf":
             same(src / f.relative_to("manuscript"), f)
-    assert not drift, drift
-    print("PASS all regenerated display data, table includes and PNGs", flush=True)
+    report("all regenerated display data, table includes and PNGs", checkpoint)
+    if drift:
+        raise ValueError(f"Reference comparisons failed for {len(drift)} files: {drift}")
 base = out / "thesis/Hif1a-revised-thesis"
 run(
     uno,
