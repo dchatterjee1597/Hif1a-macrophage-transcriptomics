@@ -1,0 +1,31 @@
+{
+  "gene_sets": {
+    "path": "resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt",
+    "sha256": "3a21be724a87dc0375955e725ca9688b87a26e7b74b62fba0c62da0967b789f7",
+    "release": "2026.1.Mm",
+    "collection": "MH",
+    "orthology": "MSigDB mouse orthology-mapped human Hallmarks; not independent mouse validation"
+  },
+  "contrasts": [
+    "genotype_control",
+    "genotype_LPS",
+    "LPS_WT",
+    "LPS_KO",
+    "interaction"
+  ],
+  "focus_sets": [
+    "HALLMARK_HYPOXIA",
+    "HALLMARK_GLYCOLYSIS",
+    "HALLMARK_INFLAMMATORY_RESPONSE"
+  ],
+  "ranking": "all genes with finite ordinary signed unshrunken Wald statistic and nonmissing pvalue; exact case-sensitive MGI-symbol match, no GO annotation restriction or alias rescue",
+  "fgsea": {
+    "minSize": 15,
+    "maxSize": 500,
+    "eps": 1e-10,
+    "sampleSize": 101,
+    "nPermSimple": 10000,
+    "nproc": 1,
+    "seed": 61008
+  }
+}

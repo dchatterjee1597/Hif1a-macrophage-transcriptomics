@@ -1,0 +1,121 @@
+sample_id	module	status
+WT_control_1	Basic Statistics	PASS
+WT_control_1	Per base sequence quality	PASS
+WT_control_1	Per sequence quality scores	PASS
+WT_control_1	Per base sequence content	FAIL
+WT_control_1	Per sequence GC content	PASS
+WT_control_1	Per base N content	PASS
+WT_control_1	Sequence Length Distribution	PASS
+WT_control_1	Sequence Duplication Levels	FAIL
+WT_control_1	Overrepresented sequences	WARN
+WT_control_1	Adapter Content	PASS
+WT_control_2	Basic Statistics	PASS
+WT_control_2	Per base sequence quality	PASS
+WT_control_2	Per sequence quality scores	PASS
+WT_control_2	Per base sequence content	FAIL
+WT_control_2	Per sequence GC content	PASS
+WT_control_2	Per base N content	PASS
+WT_control_2	Sequence Length Distribution	PASS
+WT_control_2	Sequence Duplication Levels	FAIL
+WT_control_2	Overrepresented sequences	WARN
+WT_control_2	Adapter Content	PASS
+WT_control_3	Basic Statistics	PASS
+WT_control_3	Per base sequence quality	PASS
+WT_control_3	Per sequence quality scores	PASS
+WT_control_3	Per base sequence content	WARN
+WT_control_3	Per sequence GC content	PASS
+WT_control_3	Per base N content	PASS
+WT_control_3	Sequence Length Distribution	PASS
+WT_control_3	Sequence Duplication Levels	FAIL
+WT_control_3	Overrepresented sequences	WARN
+WT_control_3	Adapter Content	PASS
+WT_LPS_1	Basic Statistics	PASS
+WT_LPS_1	Per base sequence quality	PASS
+WT_LPS_1	Per sequence quality scores	PASS
+WT_LPS_1	Per base sequence content	FAIL
+WT_LPS_1	Per sequence GC content	PASS
+WT_LPS_1	Per base N content	PASS
+WT_LPS_1	Sequence Length Distribution	PASS
+WT_LPS_1	Sequence Duplication Levels	FAIL
+WT_LPS_1	Overrepresented sequences	WARN
+WT_LPS_1	Adapter Content	PASS
+WT_LPS_2	Basic Statistics	PASS
+WT_LPS_2	Per base sequence quality	PASS
+WT_LPS_2	Per sequence quality scores	PASS
+WT_LPS_2	Per base sequence content	FAIL
+WT_LPS_2	Per sequence GC content	PASS
+WT_LPS_2	Per base N content	PASS
+WT_LPS_2	Sequence Length Distribution	PASS
+WT_LPS_2	Sequence Duplication Levels	FAIL
+WT_LPS_2	Overrepresented sequences	WARN
+WT_LPS_2	Adapter Content	PASS
+WT_LPS_3	Basic Statistics	PASS
+WT_LPS_3	Per base sequence quality	PASS
+WT_LPS_3	Per sequence quality scores	PASS
+WT_LPS_3	Per base sequence content	FAIL
+WT_LPS_3	Per sequence GC content	PASS
+WT_LPS_3	Per base N content	PASS
+WT_LPS_3	Sequence Length Distribution	PASS
+WT_LPS_3	Sequence Duplication Levels	FAIL
+WT_LPS_3	Overrepresented sequences	WARN
+WT_LPS_3	Adapter Content	PASS
+KO_control_1	Basic Statistics	PASS
+KO_control_1	Per base sequence quality	PASS
+KO_control_1	Per sequence quality scores	PASS
+KO_control_1	Per base sequence content	FAIL
+KO_control_1	Per sequence GC content	PASS
+KO_control_1	Per base N content	PASS
+KO_control_1	Sequence Length Distribution	PASS
+KO_control_1	Sequence Duplication Levels	FAIL
+KO_control_1	Overrepresented sequences	WARN
+KO_control_1	Adapter Content	PASS
+KO_control_2	Basic Statistics	PASS
+KO_control_2	Per base sequence quality	PASS
+KO_control_2	Per sequence quality scores	PASS
+KO_control_2	Per base sequence content	FAIL
+KO_control_2	Per sequence GC content	PASS
+KO_control_2	Per base N content	PASS
+KO_control_2	Sequence Length Distribution	PASS
+KO_control_2	Sequence Duplication Levels	FAIL
+KO_control_2	Overrepresented sequences	WARN
+KO_control_2	Adapter Content	PASS
+KO_control_3	Basic Statistics	PASS
+KO_control_3	Per base sequence quality	PASS
+KO_control_3	Per sequence quality scores	PASS
+KO_control_3	Per base sequence content	FAIL
+KO_control_3	Per sequence GC content	PASS
+KO_control_3	Per base N content	PASS
+KO_control_3	Sequence Length Distribution	PASS
+KO_control_3	Sequence Duplication Levels	FAIL
+KO_control_3	Overrepresented sequences	WARN
+KO_control_3	Adapter Content	PASS
+KO_LPS_1	Basic Statistics	PASS
+KO_LPS_1	Per base sequence quality	PASS
+KO_LPS_1	Per sequence quality scores	PASS
+KO_LPS_1	Per base sequence content	FAIL
+KO_LPS_1	Per sequence GC content	PASS
+KO_LPS_1	Per base N content	PASS
+KO_LPS_1	Sequence Length Distribution	PASS
+KO_LPS_1	Sequence Duplication Levels	FAIL
+KO_LPS_1	Overrepresented sequences	WARN
+KO_LPS_1	Adapter Content	PASS
+KO_LPS_2	Basic Statistics	PASS
+KO_LPS_2	Per base sequence quality	PASS
+KO_LPS_2	Per sequence quality scores	PASS
+KO_LPS_2	Per base sequence content	FAIL
+KO_LPS_2	Per sequence GC content	PASS
+KO_LPS_2	Per base N content	PASS
+KO_LPS_2	Sequence Length Distribution	PASS
+KO_LPS_2	Sequence Duplication Levels	FAIL
+KO_LPS_2	Overrepresented sequences	WARN
+KO_LPS_2	Adapter Content	PASS
+KO_LPS_3	Basic Statistics	PASS
+KO_LPS_3	Per base sequence quality	PASS
+KO_LPS_3	Per sequence quality scores	PASS
+KO_LPS_3	Per base sequence content	FAIL
+KO_LPS_3	Per sequence GC content	PASS
+KO_LPS_3	Per base N content	PASS
+KO_LPS_3	Sequence Length Distribution	PASS
+KO_LPS_3	Sequence Duplication Levels	FAIL
+KO_LPS_3	Overrepresented sequences	WARN
+KO_LPS_3	Adapter Content	PASS

@@ -1,0 +1,10 @@
+| Contrast | Signature | NES | BH P | Leading edge |
+| --- | --- | --- | --- | --- |
+| KO vs WT, LPS | glycolysis | -2.564 | 9.8e-10* | 39 |
+| KO vs WT, LPS | hypoxia | -3.118 | 9.8e-10* | 77 |
+| KO vs WT, LPS | inflammatory response | -1.465 | 0.0216 | 33 |
+| Interaction | glycolysis | -2.467 | 8.17e-10* | 43 |
+| Interaction | hypoxia | -3.183 | 8.17e-10* | 78 |
+| Interaction | inflammatory response | -1.656 | 0.00152 | 38 |
+
+: Focal curated results. Set sizes are 165 hypoxia, 164 glycolysis and 173 inflammatory-response ranked members. An asterisk marks raw P at the estimation floor of 1e-10. The column shows BH-adjusted values. {#tbl-hallmark}

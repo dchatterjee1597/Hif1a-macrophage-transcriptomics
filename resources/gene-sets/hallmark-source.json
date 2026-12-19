@@ -1,0 +1,17 @@
+{
+  "run_id": "20261007T144431354374Z-portfolio-gene-set-recovery",
+  "status": "PASS",
+  "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.1.Mm/mh.all.v2026.1.Mm.symbols.gmt",
+  "release": "2026.1.Mm",
+  "collection": "MH",
+  "source": "MSigDB mouse, orthology-mapped human Hallmarks; not independent mouse validation",
+  "final_url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.1.Mm/mh.all.v2026.1.Mm.symbols.gmt",
+  "bytes": 48007,
+  "sha256": "3a21be724a87dc0375955e725ca9688b87a26e7b74b62fba0c62da0967b789f7",
+  "sets": 50,
+  "path": "resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt",
+  "retrieved_utc": "2026-10-07T14:44:32.848208+00:00",
+  "license": "CC-BY-4.0",
+  "license_url": "https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp",
+  "orthology_source": "https://www.gsea-msigdb.org/gsea/msigdb/mouse/genesets.jsp?collection=MH"
+}

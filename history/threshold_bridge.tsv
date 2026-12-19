@@ -1,0 +1,11 @@
+profile	contrast	greaterAbs2014	greaterAbs	historical	gained_by_new_test	lost_by_new_test	historical_identity_match	max_abs_padj_vs_historical
+modern_historical	genotype_control	26	29	26	3	0	TRUE	3.72227693112848e-10
+modern_historical	genotype_LPS	179	190	179	11	0	TRUE	4.04072109105869e-10
+modern_historical	LPS_WT	2120	2283	2120	163	0	TRUE	3.47264679597563e-10
+modern_historical	LPS_KO	2216	2370	2216	154	0	TRUE	2.00571781405756e-10
+modern_historical	interaction	74	78	74	4	0	TRUE	3.82680998001206e-10
+modern_factorial	genotype_control	26	29	26	3	0	TRUE	0.0387652900625122
+modern_factorial	genotype_LPS	179	191	179	12	0	TRUE	0.0835783607609105
+modern_factorial	LPS_WT	2111	2264	2120	153	0	FALSE	0.180073073819348
+modern_factorial	LPS_KO	2217	2351	2216	134	0	FALSE	0.218947999320747
+modern_factorial	interaction	74	78	74	4	0	TRUE	0.141585480731763

@@ -1,0 +1,79 @@
+id	category	source_anchor_pages	topic	destination	decision	evidence
+C001	Historical claim	24	12 samples in four groups of three biological replicates	§2.1–2.2, Table 1	Sample design and corrected accessions	samples.tsv, GEO series and library protocol
+C002	Historical claim	23,24	100 ng/ml LPS for 18 hours	§2.1–2.2, Table 1	Sample design and corrected accessions	samples.tsv, GEO series and library protocol
+C003	Historical claim	24	GSE131364; GSM3772654 through GSM3772665	§2.1–2.2, Table 1	Sample design and corrected accessions	samples.tsv, GEO series and library protocol
+C004	Historical claim	24	BioSample range SAMN11663555 to SAMN11663574	§2.1–2.2, Table 1	Sample design and corrected accessions	samples.tsv, GEO series and library protocol
+C005	Historical claim	24	Illumina HiSeq 2500 sequencing	§2.1–2.2, Table 1	Sample design and corrected accessions	samples.tsv, GEO series and library protocol
+C006	Historical claim	25	Trim Galore trimming with FastQC assessment	§2.2 and §3.1	Qualify trimming and report module outcomes	sample_qc.tsv, alignment_summary.tsv
+C007	Historical claim	25	All files confirmed highest possible read quality	§2.2 and §3.1	Qualify trimming and report module outcomes	sample_qc.tsv, alignment_summary.tsv
+C008	Historical claim	25	STAR alignment with GRCm39/mm39 FASTA/GTF	§2.2 and §3.1	Qualify trimming and report module outcomes	sample_qc.tsv, alignment_summary.tsv
+C009	Historical claim	26	Alignment input consisted of trimmed fastq.gz files	§2.2 and §3.1	Qualify trimming and report module outcomes	sample_qc.tsv, alignment_summary.tsv
+C010	Historical claim	26	Twelve BAMs were generated	§2.2 and §5.1	Twelve historical logs, six surviving LPS alignments and unstranded counts	alignment_summary.tsv, partial_strands.tsv
+C011	Historical claim	26	featureCounts single-end read summarisation	§2.2 and §5.1	Twelve historical logs, six surviving LPS alignments and unstranded counts	alignment_summary.tsv, partial_strands.tsv
+C012	Historical claim	27	Counts exported, opened in Excel and rearranged	§2.3	Recover six rows and distinguish the two filtering rules	gene_filter_ledger.tsv
+C013	Historical claim	27	Remove rows whose sum is less than 45	§2.3	Recover six rows and distinguish the two filtering rules	gene_filter_ledger.tsv
+C014	Historical claim	8,28,30,32	DESeq2 differential analysis with four groups	§2.4–2.5	Use factorial contrasts and non-blind VST	model_summary.tsv, PCA_variance.tsv
+C015	Historical claim	28	Variance stabilising transformation	§2.4–2.5	Use factorial contrasts and non-blind VST	model_summary.tsv, PCA_variance.tsv
+C016	Historical claim	28	Regularised log transformation	§2.5, Fig. 4	Replace historical rlog with VST	PCA_variance.tsv
+C017	Historical claim	28	Normalized matrix generated with counts	§2.3–2.5, Table 3	Distinguish units, hypotheses and missing results	model_summary.tsv
+C018	Historical claim	29	Stimulated KO-versus-WT contrast with lfcThreshold 1 and alpha .05	§2.3–2.5, Table 3	Distinguish units, hypotheses and missing results	model_summary.tsv
+C019	Historical claim	29	NA/NaN omission prior to downstream inspection	§2.3–2.5, Table 3	Distinguish units, hypotheses and missing results	model_summary.tsv
+C020	Historical claim	29	enrichGO uses clusterProfiler and mouse annotation	§2.6 and §3.8	Separate the historical list from modern ordinary discoveries	GO_sensitivity.tsv
+C021	Historical claim	17,29	GO input consists of genes with log2FC less than -1	§2.6 and §3.8	Separate the historical list from modern ordinary discoveries	GO_sensitivity.tsv
+C022	Historical claim	30	Named packages/functions generated analytical figures	§2.2, Table 2	Replace manual display steps and verify mapping metrics	alignment_summary.tsv
+C023	Historical claim	8	Twelve sample read counts and unique mapping metrics	§2.2, Table 2	Replace manual display steps and verify mapping metrics	alignment_summary.tsv
+C024	Historical claim	9	Per-gene dispersion plot	§3.1	Omit historical dispersion panel and its quality inference	sample_qc.tsv
+C025	Historical claim	8,9,30	Dispersion curve describes replicate variability versus normalized counts	§3.1	Omit historical dispersion panel and its quality inference	sample_qc.tsv
+C026	Historical claim	10	PCAtools scree plot	§3.2, Fig. 4	Replace both PCA recipes with one VST analysis and omit scree significance claims	PCA_variance.tsv, PCA_label_layout.tsv
+C027	Historical claim	10,20	Only first two components significant enough to retain	§3.2, Fig. 4	Replace both PCA recipes with one VST analysis and omit scree significance claims	PCA_variance.tsv, PCA_label_layout.tsv
+C028	Historical claim	11	Scatter PCA explains 95% and 4% on PC1/PC2	§3.2, Fig. 4	Replace both PCA recipes with one VST analysis and omit scree significance claims	PCA_variance.tsv, PCA_label_layout.tsv
+C029	Historical claim	11,28	Four genotype/treatment sample clusters	§3.2, Fig. 4	Replace both PCA recipes with one VST analysis and omit scree significance claims	PCA_variance.tsv, PCA_label_layout.tsv
+C030	Historical claim	10,11,20,30	Scree plot supports same variance account as scatter plot	§3.2, Fig. 4	Replace both PCA recipes with one VST analysis and omit scree significance claims	PCA_variance.tsv, PCA_label_layout.tsv
+C031	Historical claim	11	Heatmap contains top 60 genes	§3.2, Fig. 5	Replace historical subset and report ranked within-gene z scores	heatmap_values.tsv
+C032	Historical claim	11	Expression is row-wise z-scored	§3.2, Fig. 5	Replace historical subset and report ranked within-gene z scores	heatmap_values.tsv
+C033	Historical claim	11	Values trend from +1 to -1 and near zero lack linear trend	§3.2, Fig. 5	Replace historical subset and report ranked within-gene z scores	heatmap_values.tsv
+C034	Historical claim	11	Higher read count/darker shade means higher differential expression	§3.2, Fig. 5	Replace historical subset and report ranked within-gene z scores	heatmap_values.tsv
+C035	Historical claim	13	Y-axis negative log10 raw p-value; X-axis log2 fold change	§3.3–3.4, Figs. 7–8	Replace annotated subsets with ordinary tests and separate missing adjustments	model_summary.tsv, ordinary inference tables
+C036	Historical claim	13	Shown subset has adjusted p <.05 and >2-fold expression difference	§3.3–3.4, Figs. 7–8	Replace annotated subsets with ordinary tests and separate missing adjustments	model_summary.tsv, ordinary inference tables
+C037	Historical claim	14,21	GO-related labelled volcano	§3.3–3.4, Figs. 7–8	Replace annotated subsets with ordinary tests and separate missing adjustments	model_summary.tsv, ordinary inference tables
+C038	Historical claim	15	Glycolysis-related labelled volcano	§3.3–3.4, Figs. 7–8	Replace annotated subsets with ordinary tests and separate missing adjustments	model_summary.tsv, ordinary inference tables
+C039	Historical claim	16,21	Immunological gene volcano	§3.3–3.4, Figs. 7–8	Replace annotated subsets with ordinary tests and separate missing adjustments	model_summary.tsv, ordinary inference tables
+C040	Historical claim	17	GO analysis across BP, CC and MF	§3.8, Figs. 17–18	Replace manual shortlist with ranked BP terms, count genes	GO_lower_LPS_complete.tsv
+C041	Historical claim	8,18	Bars represent read counts of GO-correlated genes	§3.8, Figs. 17–18	Replace manual shortlist with ranked BP terms, count genes	GO_lower_LPS_complete.tsv
+C042	Historical claim	17	Redundancy-excluded GO/associated gene lists	§3.8, Figs. 17–18	Replace manual shortlist with ranked BP terms, count genes	GO_lower_LPS_complete.tsv
+C043	Historical claim	19,22	Glycolysis expression panels Eno1 Ldha Tpi1 Pgk1	§3.7, Table 5	Glycolysis units confirmed from cache, chemokine units remain inferred	original_gene_evidence.tsv, chart_summary_comparison.tsv, figure_provenance.tsv
+C044	Historical claim	19,22	Chemokine expression panels Cxcl1 Cxcl2 Cxcl3 Cxcl5	§3.7, Table 5	Glycolysis units confirmed from cache, chemokine units remain inferred	original_gene_evidence.tsv, chart_summary_comparison.tsv, figure_provenance.tsv
+C045	Historical claim	22	Both chart clusters report transcripts per million	§3.7, Table 5	Glycolysis units confirmed from cache, chemokine units remain inferred	original_gene_evidence.tsv, chart_summary_comparison.tsv, figure_provenance.tsv
+C046	Historical claim	20	Sample clustering indicates robust and highly reproducible dataset	§3.2–3.4	Use PCA descriptively and test the interaction directly	PCA_variance.tsv, model_summary.tsv
+C047	Historical claim	20	Knockout affects basal and stimulated expression, much more in latter	§3.2–3.4	Use PCA descriptively and test the interaction directly	PCA_variance.tsv, model_summary.tsv
+C048	Historical claim	20	Basal HIF protein undetectable, focus on HIF protein levels	§3.7 and §5.2	Limit claims to RNA associations and omit direct regulatory inference	original_gene_evidence.tsv
+C049	Historical claim	21,33	Pdk1 Slc2a1 Eno1 Ldha Vegfa Tpi1 Aldoc Pgk1 decreased in stimulated KO	§3.7 and §5.2	Limit claims to RNA associations and omit direct regulatory inference	original_gene_evidence.tsv
+C050	Historical claim	21	Cannot definitively distinguish direct from indirect regulation	§3.7 and §5.2	Limit claims to RNA associations and omit direct regulatory inference	original_gene_evidence.tsv
+C051	Historical claim	21	Hypoxia and oxygen terms share gene sets	§3.8, §4.4	Treat GO terms as related annotations	GO_lower_LPS_complete.tsv
+C052	Historical claim	21	LPS term acts as validation	§3.8, §4.4	Treat GO terms as related annotations	GO_lower_LPS_complete.tsv
+C053	Historical claim	21,23	Cytokine signalling myeloid migration cold thermogenesis enriched	§3.8, §4.4	Treat GO terms as related annotations	GO_lower_LPS_complete.tsv
+C054	Historical claim	2,21	Cxcl and Interleukin family genes under-expressed	§3.6–3.7 and §4.3	Replace family claims with individual contrasts and distinguish induction from interaction	original_gene_evidence.tsv, driver_effects.tsv
+C055	Historical claim	22	Glycolysis and chemokine panels show attenuated LPS response in KO	§3.6–3.7 and §4.3	Replace family claims with individual contrasts and distinguish induction from interaction	original_gene_evidence.tsv, driver_effects.tsv
+C056	Historical claim	22	Charts support HIF activator/metabolic-switch hypothesis	§3.6–3.7 and §4.3	Replace family claims with individual contrasts and distinguish induction from interaction	original_gene_evidence.tsv, driver_effects.tsv
+C057	Historical claim	22	Unexpected GO genes likely dependent on HIF activity	§5.2	Keep time-point limitation and omit untested regulatory proposals	GEO series
+C058	Historical claim	23	Single snapshot after 18h LPS	§5.2	Keep time-point limitation and omit untested regulatory proposals	GEO series
+C059	Historical claim	23	Motif enrichment ChIP and time series proposed for future	§5.2	Keep time-point limitation and omit untested regulatory proposals	GEO series
+C060	Historical claim	30	All input/output/log files available in stated HPC directory	Supporting information	Remove historical storage claim	README.md
+C061	Historical claim	2,21	IL1-beta known HIF downstream target in cited literature	§3.7 and §4.3	Separate literature context from Il1b results	original_gene_evidence.tsv, gene_claim_comparison.tsv
+C062	Historical claim	10	Scree axes described as factors and eigenvalues	§3.2, Fig. 4	Replace scree and biplot terminology with sample scores	PCA_variance.tsv
+C063	Historical claim	10,11,20,30	PCA scores scatter called a biplot	§3.2, Fig. 4	Replace scree and biplot terminology with sample scores	PCA_variance.tsv
+R001	Editorial safeguard		Review question, no attributed quotation	§1.1	Replace with host defence, tissue maintenance and stimulus-dependent responses.	references.json
+R002	Editorial safeguard		Review question, no attributed quotation	§3.2	Visual separation is descriptive; computational reproduction is established by explicit checks.	PCA_variance.tsv
+R003	Editorial safeguard		Review question, no attributed quotation	§5.2	No protein measurement is present; gene and protein terminology separated.	original_gene_evidence.tsv
+R004	Editorial safeguard		Review question, no attributed quotation	§4.4	Functional consistency is interpretation; overlapping same-data annotations are not independent validation.	GO_lower_LPS_complete.tsv
+R005	Editorial safeguard		Review question, no attributed quotation	§2.1	STAR indexes a supplied reference; it does not assemble a new genome.	alignment_summary.tsv
+R006	Editorial safeguard		Review question, no attributed quotation	§2.1	The analytical handoff is the gene-count matrix generated from BAM alignments.	alignment_summary.tsv
+R007	Editorial safeguard		Review question, no attributed quotation	§2.1	Describe SSH access without implying that Telnet was used.	Historical HPC account
+R008	Editorial safeguard		Review question, no attributed quotation	§2.2	Mixed preprocessing retained explicitly; complete uniform processing is not claimed.	alignment_summary.tsv
+R009	Editorial safeguard		Review question, no attributed quotation	§5.1	They remain unstranded; consistent twelve-sample correction is unresolved.	partial_strands.tsv
+R010	Editorial safeguard		Review question, no attributed quotation	§4.5	Distinguish original work from subsequent reanalysis	Table 7
+R011	Editorial safeguard		Review question, no attributed quotation	§2.2	Three reported replicates per group; no invented pairing or batch design.	samples.tsv
+R012	Editorial safeguard		Review question, no attributed quotation	§3.6	Report original/ranked/leading-edge overlap and shared displayed genes.	pathway_overlap.tsv
+R013	Editorial safeguard		Review question, no attributed quotation	§4.4	Separate statistical nulls and software threshold semantics.	threshold_bridge.tsv
+R014	Editorial safeguard		Review question, no attributed quotation	§3.7	No supported historical threshold decrease; modern LPS ordinary BH P 0.341 and interaction BH P 0.721.	gene_claim_comparison.tsv
+R015	Editorial safeguard		Review question, no attributed quotation	§3.7	Positive gene-level effects do not verify deleted-exon loss or protein efficacy.	original_gene_evidence.tsv

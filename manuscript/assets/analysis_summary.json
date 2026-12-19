@@ -1,0 +1,123 @@
+{
+  "driver_rows": 814,
+  "selected_genes": ["Tpi1", "Pdk1", "Ldha", "Pgk1", "Ero1a", "P4ha1", "Slc16a3", "Tpi1", "Ldha", "Pgk1", "Ero1a", "P4ha1", "Tnfrsf9", "Il1r1", "Rgs1", "Cxcl5", "Klf6", "Ccrl2"],
+  "unique_selected_genes": ["Tpi1", "Pdk1", "Ldha", "Pgk1", "Ero1a", "P4ha1", "Slc16a3", "Tnfrsf9", "Il1r1", "Rgs1", "Cxcl5", "Klf6", "Ccrl2"],
+  "overlap": [
+    {
+      "level": "original_signature",
+      "set1": "HALLMARK_HYPOXIA",
+      "set2": "HALLMARK_GLYCOLYSIS",
+      "shared": 65,
+      "union": 334,
+      "Jaccard": 0.1946,
+      "_row": "shared"
+    },
+    {
+      "level": "original_signature",
+      "set1": "HALLMARK_HYPOXIA",
+      "set2": "HALLMARK_INFLAMMATORY_RESPONSE",
+      "shared": 11,
+      "union": 385,
+      "Jaccard": 0.0286,
+      "_row": "shared1"
+    },
+    {
+      "level": "original_signature",
+      "set1": "HALLMARK_GLYCOLYSIS",
+      "set2": "HALLMARK_INFLAMMATORY_RESPONSE",
+      "shared": 5,
+      "union": 392,
+      "Jaccard": 0.0128,
+      "_row": "shared2"
+    },
+    {
+      "level": "ranked_signature",
+      "set1": "HALLMARK_HYPOXIA",
+      "set2": "HALLMARK_GLYCOLYSIS",
+      "shared": 53,
+      "union": 276,
+      "Jaccard": 0.192,
+      "_row": "shared3"
+    },
+    {
+      "level": "ranked_signature",
+      "set1": "HALLMARK_HYPOXIA",
+      "set2": "HALLMARK_INFLAMMATORY_RESPONSE",
+      "shared": 9,
+      "union": 329,
+      "Jaccard": 0.0274,
+      "_row": "shared4"
+    },
+    {
+      "level": "ranked_signature",
+      "set1": "HALLMARK_GLYCOLYSIS",
+      "set2": "HALLMARK_INFLAMMATORY_RESPONSE",
+      "shared": 3,
+      "union": 334,
+      "Jaccard": 0.009,
+      "_row": "shared5"
+    },
+    {
+      "level": "genotype_LPS_leading_edge",
+      "set1": "HALLMARK_HYPOXIA",
+      "set2": "HALLMARK_GLYCOLYSIS",
+      "shared": 25,
+      "union": 91,
+      "Jaccard": 0.2747,
+      "_row": "shared6"
+    },
+    {
+      "level": "genotype_LPS_leading_edge",
+      "set1": "HALLMARK_HYPOXIA",
+      "set2": "HALLMARK_INFLAMMATORY_RESPONSE",
+      "shared": 4,
+      "union": 106,
+      "Jaccard": 0.0377,
+      "_row": "shared7"
+    },
+    {
+      "level": "genotype_LPS_leading_edge",
+      "set1": "HALLMARK_GLYCOLYSIS",
+      "set2": "HALLMARK_INFLAMMATORY_RESPONSE",
+      "shared": 0,
+      "union": 72,
+      "Jaccard": 0,
+      "_row": "shared8"
+    },
+    {
+      "level": "interaction_leading_edge",
+      "set1": "HALLMARK_HYPOXIA",
+      "set2": "HALLMARK_GLYCOLYSIS",
+      "shared": 27,
+      "union": 94,
+      "Jaccard": 0.2872,
+      "_row": "shared9"
+    },
+    {
+      "level": "interaction_leading_edge",
+      "set1": "HALLMARK_HYPOXIA",
+      "set2": "HALLMARK_INFLAMMATORY_RESPONSE",
+      "shared": 3,
+      "union": 113,
+      "Jaccard": 0.0265,
+      "_row": "shared10"
+    },
+    {
+      "level": "interaction_leading_edge",
+      "set1": "HALLMARK_GLYCOLYSIS",
+      "set2": "HALLMARK_INFLAMMATORY_RESPONSE",
+      "shared": 1,
+      "union": 80,
+      "Jaccard": 0.0125,
+      "_row": "shared11"
+    }
+  ],
+  "focus_sizes": [199, 200, 197],
+  "leading_edge_sizes": [
+    [77, 39, 33],
+    [78, 43, 38]
+  ],
+  "new_model_fits": 0,
+  "new_inferential_tests": 0,
+  "figures": 22
+}

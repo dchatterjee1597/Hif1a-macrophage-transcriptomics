@@ -1,0 +1,342 @@
+{
+  "abind_1.4-8.zip": [
+    "36386ba050ad3851303801fd7b2c15368ae2dfe80a013a310c7e9fc083f09754",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/abind_1.4-8.zip"
+  ],
+  "AnnotationDbi_1.74.0.zip": [
+    "a6c54378e74ea04df85cef32022756b028b9a7ca1dc1de346d5e6b215aab06c3",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/AnnotationDbi_1.74.0.zip"
+  ],
+  "ashr_2.2-63.zip": [
+    "cccbfbcef64583b07ea70ab0582463c0017de89abb6feb23e5beb7cb23f14602",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/ashr_2.2-63.zip"
+  ],
+  "askpass_1.2.1.zip": [
+    "b4b053f423e1bc0b888a412e1094f8176b01721ebe210367c16dccec860c574b",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/askpass_1.2.1.zip"
+  ],
+  "BH_1.90.0-1.zip": [
+    "f1fc9cd78af83748b148bf23db4f9ce2031014d6282d33ab4fa6c535716dc2ca",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/BH_1.90.0-1.zip"
+  ],
+  "Biobase_2.72.0.zip": [
+    "cc2860d489ce40b1d5542adb7dba7b5245be49a393c8c1c6d6164c3f5945d92d",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/Biobase_2.72.0.zip"
+  ],
+  "BiocGenerics_0.58.1.zip": [
+    "04d8c570acf0d74b6a64fceb72f31d37b12102d5058d6f18fbb63310b77571ab",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/BiocGenerics_0.58.1.zip"
+  ],
+  "BiocManager_1.30.27.zip": [
+    "956e0b106ecea7d885f282009231fd640c73f68493a45c5cd502d0b2733d36d4",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/BiocManager_1.30.27.zip"
+  ],
+  "BiocParallel_1.46.0.zip": [
+    "038348f37a90ccb4e8927eef2a3e59f6821995a370df5deb6a3e7c6f4668fed2",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/BiocParallel_1.46.0.zip"
+  ],
+  "BiocVersion_3.23.1.zip": [
+    "e5e5fc60309103fc40dfebf08842c357860ad09139ffcb58b54e3d0ff1e58e0f",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/BiocVersion_3.23.1.zip"
+  ],
+  "Biostrings_2.80.2.zip": [
+    "b552ee856edf0a9d1f91dfaeb35f32242428d157015d84622fd249b6d5c0aabb",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/Biostrings_2.80.2.zip"
+  ],
+  "bit64_4.8.6.zip": [
+    "ce7ae17810fae0dd8c00f164ada0bcd62d6d5f4178523faf430f70abf3825c94",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/bit64_4.8.6.zip"
+  ],
+  "bit_4.6.0.zip": [
+    "41acc4eeff046997aebe9dc2e902db40d8f59a768182d597e7c8c4b761d70032",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/bit_4.6.0.zip"
+  ],
+  "blob_1.3.0.zip": [
+    "cf0e588d87c4123c1225b1a2ea8c047315f04b3baa929229f5a9659c376edccf",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/blob_1.3.0.zip"
+  ],
+  "cachem_1.1.0.zip": [
+    "6a4bcfdc7f48b758ce1602b9ddd9c6cf74e2e896e1d209ce96d4e91995ccbe86",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/cachem_1.1.0.zip"
+  ],
+  "cli_3.6.6.zip": [
+    "6d5e4c84f4aab8ecac4adec37f61188d2d2b50eb293edfed2d50d8d2f775aa18",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/cli_3.6.6.zip"
+  ],
+  "cowplot_1.2.0.zip": [
+    "2adfc58393cfec4bf0aef98cf90e4ba4f8a3707ea3b9dca1703b531f1a3a03ae",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/cowplot_1.2.0.zip"
+  ],
+  "cpp11_0.5.5.zip": [
+    "65cf57ba74dd2a93b7a24d6e42d1277cee12479b0fa2169197e123dd31aa0459",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/cpp11_0.5.5.zip"
+  ],
+  "crayon_1.5.3.zip": [
+    "fe6a43ab50f5bf27dd72ee6581d916d214d1ff3d5268966d347a1bcafd9e2651",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/crayon_1.5.3.zip"
+  ],
+  "curl_8.0.0.zip": [
+    "6ac763af0e23c67cace280ecf6d19c7dc7570cd0e154da991e8dddf161c31d47",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/curl_8.0.0.zip"
+  ],
+  "data.table_1.18.6.1.zip": [
+    "65435c6adae23542657d9c65e268e56320411f2bb679d4d5cdf91c299639accd",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/data.table_1.18.6.1.zip"
+  ],
+  "DBI_1.3.0.zip": [
+    "bdddaaf78945df1ee50229dc4d86331f82b15b05d468af900a2e24457f822491",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/DBI_1.3.0.zip"
+  ],
+  "DelayedArray_0.38.2.zip": [
+    "0fdd2819d237ea29fb0c9014430f3c9912d47032fe566feef3a36de05302a42e",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/DelayedArray_0.38.2.zip"
+  ],
+  "DESeq2_1.52.0.zip": [
+    "95757ed94f5314cc97727adf80dad2bc34fd9d8339ae8e74fda3f47b825994a5",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/DESeq2_1.52.0.zip"
+  ],
+  "etrunct_0.1.zip": [
+    "14ccd955ec1858b0813937ede493fac67f36bd112c7423175a5741bbb1819754",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/etrunct_0.1.zip"
+  ],
+  "farver_2.1.2.zip": [
+    "71e93a7155fdad5be7039797620c66b9de1d9b2ef1f701393a557546664babe8",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/farver_2.1.2.zip"
+  ],
+  "fastmap_1.2.0.zip": [
+    "b1bfcd3d3475124f52a1a1afad3727c04585673b8edba5fc38c4fc42b73fdd72",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/fastmap_1.2.0.zip"
+  ],
+  "fastmatch_1.1-8.zip": [
+    "941aa51fd7628d77e985aea12d51cd95a7aee7ee6bd21ed821cd93367d3ba823",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/fastmatch_1.1-8.zip"
+  ],
+  "fgsea_1.38.0.zip": [
+    "85507da401c53b8b9dcb535d6c5867de26ed52b16b8442ac125d6bd03f43667d",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/fgsea_1.38.0.zip"
+  ],
+  "formatR_1.14.zip": [
+    "642dff53d1ba1a62054d537f4b2844ebde60e5968fd4fe6415ff70cf19e2672d",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/formatR_1.14.zip"
+  ],
+  "futile.logger_1.4.9.zip": [
+    "790ea326312ef1005ef7f6c566c35c015e239360ef357cbc16e0519964b70669",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/futile.logger_1.4.9.zip"
+  ],
+  "futile.options_1.0.1.zip": [
+    "a8af8bfcaff50a67a13159eaa49db6b5557f2a980ca45e30be0e086c2b890d45",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/futile.options_1.0.1.zip"
+  ],
+  "generics_0.1.4.zip": [
+    "080ad8d9f3e056b26ddd0883f9e72cea0eeddece96beae80b50fc7a07bd03752",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/generics_0.1.4.zip"
+  ],
+  "GenomicRanges_1.64.0.zip": [
+    "d8291f40d1daa4d8e2f4fcdfec7ebf5c57db7023ecd1d25f0dcce4ca464ad615",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/GenomicRanges_1.64.0.zip"
+  ],
+  "ggplot2_4.0.3.zip": [
+    "83266ec1f1155cd67ad5a46f3e3c76d4c9374e869f91ba08cadef17c32d78e08",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/ggplot2_4.0.3.zip"
+  ],
+  "glue_1.8.1.zip": [
+    "74a0de06a0bf6417094efe774b819ca9508876d4b51914ad620e3af66f7344eb",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/glue_1.8.1.zip"
+  ],
+  "GO.db_3.23.1.tar.gz": [
+    "1f015449fd1f7cc0f9bd54b78ec73b197bf9905a79f8514fbe2fee288715da2b",
+    "https://bioconductor.posit.co/packages/3.23/data/annotation/src/contrib/GO.db_3.23.1.tar.gz"
+  ],
+  "gtable_0.3.6.zip": [
+    "1e5ee8ef70e3a27b4025101dfec1b6138cd2833c15a8f9935b3e51c177268c62",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/gtable_0.3.6.zip"
+  ],
+  "httr_1.4.9.zip": [
+    "d850673ffbe863672bf6adb80d27df9484fc32f559f79a47f0ad62fef82b82a2",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/httr_1.4.9.zip"
+  ],
+  "invgamma_1.2.zip": [
+    "cb62b19b8543175b6e5fa83511fe446e7c9a7c0737e9fc396765d422f5049dc0",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/invgamma_1.2.zip"
+  ],
+  "IRanges_2.46.0.zip": [
+    "084601d1d37b90e19280104c85d0a5326b35ffb137b1aa6b0f385a489a947dbc",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/IRanges_2.46.0.zip"
+  ],
+  "irlba_2.3.7.zip": [
+    "079854ed8d14a2c11805184543b0e710d2574de078bec791491680833039fa47",
+    "https://packagemanager.posit.co/cran/2026-10-01/bin/windows/contrib/4.6/irlba_2.3.7.zip"
+  ],
+  "isoband_0.3.0.zip": [
+    "d147f430694a7f3db55f1d9827b68db2f007504c2eb56f183104930715a9e02c",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/isoband_0.3.0.zip"
+  ],
+  "jsonlite_2.0.0.zip": [
+    "f951bdef28176d3b8602c60533e4dcf837dc7498d9ca327108c29dca361e539d",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/jsonlite_2.0.0.zip"
+  ],
+  "KEGGREST_1.52.2.tar.gz": [
+    "8e6a98ef31aac836ce3e924847937ca6cd9a8b0993b24e88416afc50325ae9ca",
+    "https://bioconductor.posit.co/packages/3.23/bioc/src/contrib/KEGGREST_1.52.2.tar.gz"
+  ],
+  "labeling_0.4.3.zip": [
+    "a5d4772de28813c6730a37e5a4b9605cf1b941344a319e56af7bacf4680ea82e",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/labeling_0.4.3.zip"
+  ],
+  "lambda.r_1.2.4.zip": [
+    "ed9d5c15306360cf071da45a17e396bc1ba74d7ed7514300580b9c7a6707da36",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/lambda.r_1.2.4.zip"
+  ],
+  "lifecycle_1.0.5.zip": [
+    "655116bf33a554a5272dfd21e95c2b3044fc3bf0ce530697bc0f5bd71ecc31e5",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/lifecycle_1.0.5.zip"
+  ],
+  "locfit_1.5-9.12.zip": [
+    "5ffbf325b6a9914905e630865a4c289262b2bb9d1535795356b79e7fd5a58378",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/locfit_1.5-9.12.zip"
+  ],
+  "MatrixGenerics_1.24.0.zip": [
+    "adfd50c258ac3c6407a23fe26ad37a44812dc3e3dbad392fdd4d98c7f28a8ba3",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/MatrixGenerics_1.24.0.zip"
+  ],
+  "matrixStats_1.5.0.zip": [
+    "107f13ff075fe40769a20f360137d8057b3c210ade06d198158478c5723fff1c",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/matrixStats_1.5.0.zip"
+  ],
+  "memoise_2.0.1.zip": [
+    "b5366209f5ea0311fdbd298681506af3f0d0fbb5b09105fb1812eff59b225a0f",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/memoise_2.0.1.zip"
+  ],
+  "mime_0.13.zip": [
+    "aebf2a458ec548692cb113d07e7aea47efb646d1430e47ed7b0105bb28f1a75d",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/mime_0.13.zip"
+  ],
+  "mixsqp_0.3-54.zip": [
+    "7f54bfd50d20f506466d53ca802707046abb4b6bac696a557d78b40af8b60032",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/mixsqp_0.3-54.zip"
+  ],
+  "openssl_2.4.2.zip": [
+    "e0e62eb13f744e080074bd35b08a538e22a3d977946a49e988b9932f140c64e5",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/openssl_2.4.2.zip"
+  ],
+  "org.Mm.eg.db_3.23.0.tar.gz": [
+    "507a54cf51dbd5c0b00706bbc7a741c2fd89c9d7d3be406a04939b7dc6114544",
+    "https://bioconductor.posit.co/packages/3.23/data/annotation/src/contrib/org.Mm.eg.db_3.23.0.tar.gz"
+  ],
+  "pheatmap_1.0.13.zip": [
+    "172cdaee1f3c6a96be451b34f7935e523bcf4a57761b4e61a657979b3db1df7e",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/pheatmap_1.0.13.zip"
+  ],
+  "pkgconfig_2.0.3.zip": [
+    "caa7d46b83e6638ac274f8d4dac33240082275323789693da21e14860e128553",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/pkgconfig_2.0.3.zip"
+  ],
+  "png_0.1-9.zip": [
+    "bd070cbf5c61b294aa6ddf17eb2df92ababeadb5a37a63cdd8a03e45b82043d0",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/png_0.1-9.zip"
+  ],
+  "R-4.6.1-win.exe": [
+    "c5424c40cd70ef85765a55d2ff96bb602b5f30ed536938ff004f14db5db3c2df",
+    "https://cran.r-project.org/bin/windows/base/old/4.6.1/R-4.6.1-win.exe"
+  ],
+  "R6_2.6.1.zip": [
+    "e16a8c018a680ac12ca516c1e0085cfbb2db5cd5e1f65c14884a8a6a47fad538",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/R6_2.6.1.zip"
+  ],
+  "RColorBrewer_1.1-3.zip": [
+    "b8880e323f75149e90e0300684626a3de0692523a972932b27b7474dfa6beac7",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/RColorBrewer_1.1-3.zip"
+  ],
+  "Rcpp_1.1.2.zip": [
+    "28eef138e6417b2fd92c9bebb81f5e77c758812cf68b7ec84125b1327c71b461",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/Rcpp_1.1.2.zip"
+  ],
+  "RcppArmadillo_15.6.0-1.zip": [
+    "a359365eef73ad899ad624d0ea018aefae152fc403402b4a825d324018c0fa05",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/RcppArmadillo_15.6.0-1.zip"
+  ],
+  "renv_1.2.4.zip": [
+    "79172dfaa3409eff6ef5ec78707ffa5018289e03ffb685a88ceca19a2378ea66",
+    "https://packagemanager.posit.co/cran/2026-09-15/bin/windows/contrib/4.6/renv_1.2.4.zip"
+  ],
+  "rlang_1.3.0.zip": [
+    "3984228e435466149ee50c27ba77dc21bb0373710f20773dda0861a7ce1c3f9c",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/rlang_1.3.0.zip"
+  ],
+  "RSQLite_3.53.3.zip": [
+    "43ab2c57bdecc56da6c3af31f3728c26158ea9f582dab592952143f0b2215694",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/RSQLite_3.53.3.zip"
+  ],
+  "S4Arrays_1.12.1.zip": [
+    "7ed9608a41f212edeef8b0d78d9b0ee4263b0b4c4436dd5add635ff4d523090a",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/S4Arrays_1.12.1.zip"
+  ],
+  "S4Vectors_0.50.3.zip": [
+    "e67e1ab1463a803ef0b63220ff04a8c5ca188e39f8a4ffae6dcbb0720dbddeb7",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/S4Vectors_0.50.3.zip"
+  ],
+  "S7_0.2.2.zip": [
+    "291d5cfae038dc87b5ec84ef10a9222b8789b21f6f6bffba30b4c9839141d520",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/S7_0.2.2.zip"
+  ],
+  "scales_1.4.0.zip": [
+    "200d3ad7b5c7add8400a23c0f6ce9a5742686516daeb2690cf530544630a7bac",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/scales_1.4.0.zip"
+  ],
+  "Seqinfo_1.2.0.zip": [
+    "5d5a5b8913c899614ee840f2e203639c839b12403b089e749af2bcceb3960aae",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/Seqinfo_1.2.0.zip"
+  ],
+  "snow_0.4-4.zip": [
+    "ff58d22ff93732041da4403d335bce7d6992ae585a77815841ca1b7dee3215ba",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/snow_0.4-4.zip"
+  ],
+  "SparseArray_1.12.3.zip": [
+    "86158ea0791d45479a6dadf442d47839c7ed6e90f41dfe1a03f3344d25e1e29b",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/SparseArray_1.12.3.zip"
+  ],
+  "SQUAREM_2026.1.zip": [
+    "0d2a1395aa55b3646721de65d49a625777b295a77699e3f6ccdaac6dcbfc0d49",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/SQUAREM_2026.1.zip"
+  ],
+  "SummarizedExperiment_1.42.0.zip": [
+    "1b9aec417df690a8d3db41c1ba761de6f7ba6fe9604310ccfb6c7f60013fe2aa",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/SummarizedExperiment_1.42.0.zip"
+  ],
+  "sys_3.4.3.zip": [
+    "6bbabf1f770564ebf0ae200ec1ceb823a5cb3b73fad09f8c7f5397145ed3a2b7",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/sys_3.4.3.zip"
+  ],
+  "truncnorm_1.0-9.zip": [
+    "1d7e57951777d84ef246612eb7707412419040ca9e7e9172bbf04e460c9943c4",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/truncnorm_1.0-9.zip"
+  ],
+  "vctrs_0.7.3.zip": [
+    "1b6fb5b85610f9393b2761c1bfdc4af969ac74d567507d197527ab9f7a9d010d",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/vctrs_0.7.3.zip"
+  ],
+  "viridisLite_0.4.3.zip": [
+    "46c79a0ae748a55549b7503394e373ecbf6ef6733261000cbe30c415b0d1e695",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/viridisLite_0.4.3.zip"
+  ],
+  "withr_3.0.3.zip": [
+    "85e7a7fd4dd9c630000a0d6a803634e7a8d9bc59398f5ee3edcf46dfea5483a0",
+    "https://packagemanager.posit.co/cran/2026-10-07/bin/windows/contrib/4.6/withr_3.0.3.zip"
+  ],
+  "XVector_0.52.0.zip": [
+    "a4b5fc301ba6c796de1cdf0f1001538836a370e234f87fa234e23c0d63c58da9",
+    "https://bioconductor.posit.co/packages/3.23/bioc/bin/windows/contrib/4.6/XVector_0.52.0.zip"
+  ],
+  "quarto-1.8.27-win.zip": [
+    "b1d69b7abbc4664d438c85709b11170def5010b886a9f91482cb9b55f43cbd08",
+    "https://github.com/quarto-dev/quarto-cli/releases/download/v1.8.27/quarto-1.8.27-win.zip"
+  ],
+  "LibreOfficePortable_26.2.4_MultilingualStandard.paf.exe": [
+    "4bde93374aef4409243505b20d16561a4628ac7591457dd01fc6e1ccf571ba65",
+    "https://download.documentfoundation.org/libreoffice/portable/26.2.4/LibreOfficePortable_26.2.4_MultilingualStandard.paf.exe"
+  ],
+  "innoextract-1.9-windows.zip": [
+    "6989342c9b026a00a72a38f23b62a8e6a22cc5de69805cf47d68ac2fec993065",
+    "https://constexpr.org/innoextract/files/innoextract-1.9-windows.zip"
+  ]
+}

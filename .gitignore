@@ -1,0 +1,5 @@
+/work/
+/environments/
+/.venv/
+__pycache__/
+~$*

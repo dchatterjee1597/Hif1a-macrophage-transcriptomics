@@ -1,0 +1,46 @@
+name: Verify thesis
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12.14'
+      - run: python -B audit.py
+      - run: python -B scripts/build_slides.py
+      - run: python -B scripts/package.py
+      - shell: pwsh
+        run: |
+          if ((Get-FileHash work/slides/index.html).Hash -ne (Get-FileHash docs/index.html).Hash) { throw 'Slide drift' }
+          if ((Get-FileHash work/Hif1a-supplement.zip).Hash -ne (Get-FileHash thesis/Hif1a-supplement.zip).Hash) { throw 'Supplement drift' }
+      - run: python -B audit.py
+  reproduce:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [frozen, full]
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12.14'
+      - run: python -B audit.py
+      - if: matrix.route == 'frozen'
+        run: python -B install.py --render-only
+      - if: matrix.route == 'full'
+        run: python -B install.py
+      - run: .\.venv\Scripts\python.exe -B reproduce.py ${{ matrix.route }}
+      - run: python -B audit.py

@@ -1,0 +1,14 @@
+| Contrast | Test | Eligible | Total | Lower | Higher |
+| --- | --- | --- | --- | --- | --- |
+| KO vs WT, control | Zero effect | 14886 | 1436 | 528 | 908 |
+| KO vs WT, control | \|LFC\| > 1 | 16138 | 29 | 15 | 14 |
+| KO vs WT, LPS | Zero effect | 16138 | 6544 | 2950 | 3594 |
+| KO vs WT, LPS | \|LFC\| > 1 | 16138 | 191 | 141 | 50 |
+| LPS in WT | Zero effect | 16138 | 10527 | 5223 | 5304 |
+| LPS in WT | \|LFC\| > 1 | 16138 | 2264 | 1074 | 1190 |
+| LPS in KO | Zero effect | 16138 | 11208 | 5568 | 5640 |
+| LPS in KO | \|LFC\| > 1 | 16138 | 2351 | 1239 | 1112 |
+| Interaction | Zero effect | 13947 | 3926 | 1870 | 2056 |
+| Interaction | \|LFC\| > 1 | 16138 | 78 | 71 | 7 |
+
+: Discoveries at BH adjusted P < 0.05. Eligible counts exclude missing adjusted P values. Lower and higher indicate negative and positive estimates. LFC denotes log2 fold change. {#tbl-de}

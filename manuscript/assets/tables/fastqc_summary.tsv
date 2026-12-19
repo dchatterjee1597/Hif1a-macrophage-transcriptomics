@@ -1,0 +1,12 @@
+"module"	"status"	"reports"
+"Per base sequence content"	"FAIL"	11
+"Sequence Duplication Levels"	"FAIL"	12
+"Adapter Content"	"PASS"	12
+"Basic Statistics"	"PASS"	12
+"Per base N content"	"PASS"	12
+"Per base sequence quality"	"PASS"	12
+"Per sequence GC content"	"PASS"	12
+"Per sequence quality scores"	"PASS"	12
+"Sequence Length Distribution"	"PASS"	12
+"Overrepresented sequences"	"WARN"	12
+"Per base sequence content"	"WARN"	1

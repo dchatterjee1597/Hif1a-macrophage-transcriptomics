@@ -1,0 +1,16 @@
+gene	log2FoldChange	pvalue	padj	supported_thresholded_KO_decrease	contrast	hypothesis
+Pdk1	-4.39853154192907	0.0	0.0	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Slc2a1	-2.22394118070249	5.0499363623887004e-48	3.130960544681e-45	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Eno1	-2.94412509138722	7.74141717785139e-132	1.9198714601071499e-128	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Ldha	-2.2183163235807	1.74077184534866e-147	5.0366332058754604e-144	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Vegfa	-2.69255067608379	7.9533647039448e-108	1.25518555691347e-104	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Tpi1	-2.52445874037821	1.74340555666183e-225	7.56638011591236e-222	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Aldoc	-3.51889595150017	5.55319357187607e-67	4.59064001941755e-64	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Pgk1	-2.34792051889689	8.97005547981627e-129	1.9465020391201298e-125	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Cxcl1	-2.41668553916988	4.48766393830957e-49	2.99637869111747e-46	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Cxcl2	-1.83593495670242	1.87434795906768e-25	6.257438571041341e-23	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Cxcl3	-2.75102943346978	6.13246551533622e-101	8.871633445519741e-98	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Cxcl5	-3.33002001066528	2.2928855507174097e-36	1.11370520026991e-33	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Il1r1	-2.19595770954183	3.5809489500899603e-47	2.1436301301228202e-44	True	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Il1b	-0.228980562045084	1.0	1.0	False	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05
+Hif1a	0.979048769704659	1.0	1.0	False	ko_s / wt_s	greaterAbs lfcThreshold=1 alpha=.05

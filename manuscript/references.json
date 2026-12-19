@@ -1,0 +1,1064 @@
+[
+  {
+    "id": "cramer2003",
+    "type": "article-journal",
+    "title": "HIF-1α Is Essential for Myeloid Cell-Mediated Inflammation",
+    "author": [
+      {
+        "family": "Cramer",
+        "given": "Thorsten"
+      },
+      {
+        "family": "Yamanishi",
+        "given": "Yuji"
+      },
+      {
+        "family": "Clausen",
+        "given": "Björn E."
+      },
+      {
+        "family": "Förster",
+        "given": "Irmgard"
+      },
+      {
+        "family": "Pawlinski",
+        "given": "Rafal"
+      },
+      {
+        "family": "Mackman",
+        "given": "Nigel"
+      },
+      {
+        "family": "Haase",
+        "given": "Volker H."
+      },
+      {
+        "family": "Jaenisch",
+        "given": "Rudolf"
+      },
+      {
+        "family": "Corr",
+        "given": "Maripat"
+      },
+      {
+        "family": "Nizet",
+        "given": "Victor"
+      },
+      {
+        "family": "Firestein",
+        "given": "Gary S."
+      },
+      {
+        "family": "Gerber",
+        "given": "Hans-Peter"
+      },
+      {
+        "family": "Ferrara",
+        "given": "Napoleone"
+      },
+      {
+        "family": "Johnson",
+        "given": "Randall S."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003,
+          3
+        ]
+      ]
+    },
+    "container-title": "Cell",
+    "volume": "112",
+    "issue": "5",
+    "page": "645-657",
+    "DOI": "10.1016/s0092-8674(03)00154-5",
+    "URL": "https://doi.org/10.1016/s0092-8674(03)00154-5"
+  },
+  {
+    "id": "tannahill2013",
+    "type": "article-journal",
+    "title": "Succinate is an inflammatory signal that induces IL-1β through HIF-1α",
+    "author": [
+      {
+        "family": "Tannahill",
+        "given": "G. M."
+      },
+      {
+        "family": "Curtis",
+        "given": "A. M."
+      },
+      {
+        "family": "Adamik",
+        "given": "J."
+      },
+      {
+        "family": "Palsson-McDermott",
+        "given": "E. M."
+      },
+      {
+        "family": "McGettrick",
+        "given": "A. F."
+      },
+      {
+        "family": "Goel",
+        "given": "G."
+      },
+      {
+        "family": "Frezza",
+        "given": "C."
+      },
+      {
+        "family": "Bernard",
+        "given": "N. J."
+      },
+      {
+        "family": "Kelly",
+        "given": "B."
+      },
+      {
+        "family": "Foley",
+        "given": "N. H."
+      },
+      {
+        "family": "Zheng",
+        "given": "L."
+      },
+      {
+        "family": "Gardet",
+        "given": "A."
+      },
+      {
+        "family": "Tong",
+        "given": "Z."
+      },
+      {
+        "family": "Jany",
+        "given": "S. S."
+      },
+      {
+        "family": "Corr",
+        "given": "S. C."
+      },
+      {
+        "family": "Haneklaus",
+        "given": "M."
+      },
+      {
+        "family": "Caffrey",
+        "given": "B. E."
+      },
+      {
+        "family": "Pierce",
+        "given": "K."
+      },
+      {
+        "family": "Walmsley",
+        "given": "S."
+      },
+      {
+        "family": "Beasley",
+        "given": "F. C."
+      },
+      {
+        "family": "Cummins",
+        "given": "E."
+      },
+      {
+        "family": "Nizet",
+        "given": "V."
+      },
+      {
+        "family": "Whyte",
+        "given": "M."
+      },
+      {
+        "family": "Taylor",
+        "given": "C. T."
+      },
+      {
+        "family": "Lin",
+        "given": "H."
+      },
+      {
+        "family": "Masters",
+        "given": "S. L."
+      },
+      {
+        "family": "Gottlieb",
+        "given": "E."
+      },
+      {
+        "family": "Kelly",
+        "given": "V. P."
+      },
+      {
+        "family": "Clish",
+        "given": "C."
+      },
+      {
+        "family": "Auron",
+        "given": "P. E."
+      },
+      {
+        "family": "Xavier",
+        "given": "R. J."
+      },
+      {
+        "family": "O’Neill",
+        "given": "L. A. J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013,
+          4
+        ]
+      ]
+    },
+    "container-title": "Nature",
+    "volume": "496",
+    "issue": "7444",
+    "page": "238-242",
+    "DOI": "10.1038/nature11986",
+    "URL": "https://doi.org/10.1038/nature11986"
+  },
+  {
+    "id": "palsson2015",
+    "type": "article-journal",
+    "title": "Pyruvate Kinase M2 Regulates Hif-1α Activity and IL-1β Induction and Is a Critical Determinant of the Warburg Effect in LPS-Activated Macrophages",
+    "author": [
+      {
+        "family": "Palsson-McDermott",
+        "given": "Eva M."
+      },
+      {
+        "family": "Curtis",
+        "given": "Anne M."
+      },
+      {
+        "family": "Goel",
+        "given": "Gautam"
+      },
+      {
+        "family": "Lauterbach",
+        "given": "Mario A.R."
+      },
+      {
+        "family": "Sheedy",
+        "given": "Frederick J."
+      },
+      {
+        "family": "Gleeson",
+        "given": "Laura E."
+      },
+      {
+        "family": "van den Bosch",
+        "given": "Mirjam W.M."
+      },
+      {
+        "family": "Quinn",
+        "given": "Susan R."
+      },
+      {
+        "family": "Domingo-Fernandez",
+        "given": "Raquel"
+      },
+      {
+        "family": "Johnston",
+        "given": "Daniel G.W."
+      },
+      {
+        "family": "Jiang",
+        "given": "Jian-kang"
+      },
+      {
+        "family": "Israelsen",
+        "given": "William J."
+      },
+      {
+        "family": "Keane",
+        "given": "Joseph"
+      },
+      {
+        "family": "Thomas",
+        "given": "Craig"
+      },
+      {
+        "family": "Clish",
+        "given": "Clary"
+      },
+      {
+        "family": "Vander Heiden",
+        "given": "Matthew"
+      },
+      {
+        "family": "Xavier",
+        "given": "Ramnik J."
+      },
+      {
+        "family": "O’Neill",
+        "given": "Luke A.J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015,
+          1
+        ]
+      ]
+    },
+    "container-title": "Cell Metabolism",
+    "volume": "21",
+    "issue": "1",
+    "page": "65-80",
+    "DOI": "10.1016/j.cmet.2014.12.005",
+    "URL": "https://doi.org/10.1016/j.cmet.2014.12.005"
+  },
+  {
+    "id": "semba2016",
+    "type": "article-journal",
+    "title": "HIF-1α-PDK1 axis-induced active glycolysis plays an essential role in macrophage migratory capacity",
+    "author": [
+      {
+        "family": "Semba",
+        "given": "Hiroaki"
+      },
+      {
+        "family": "Takeda",
+        "given": "Norihiko"
+      },
+      {
+        "family": "Isagawa",
+        "given": "Takayuki"
+      },
+      {
+        "family": "Sugiura",
+        "given": "Yuki"
+      },
+      {
+        "family": "Honda",
+        "given": "Kurara"
+      },
+      {
+        "family": "Wake",
+        "given": "Masaki"
+      },
+      {
+        "family": "Miyazawa",
+        "given": "Hidenobu"
+      },
+      {
+        "family": "Yamaguchi",
+        "given": "Yoshifumi"
+      },
+      {
+        "family": "Miura",
+        "given": "Masayuki"
+      },
+      {
+        "family": "Jenkins",
+        "given": "Dana M. R."
+      },
+      {
+        "family": "Choi",
+        "given": "Hyunsung"
+      },
+      {
+        "family": "Kim",
+        "given": "Jung-whan"
+      },
+      {
+        "family": "Asagiri",
+        "given": "Masataka"
+      },
+      {
+        "family": "Cowburn",
+        "given": "Andrew S."
+      },
+      {
+        "family": "Abe",
+        "given": "Hajime"
+      },
+      {
+        "family": "Soma",
+        "given": "Katsura"
+      },
+      {
+        "family": "Koyama",
+        "given": "Katsuhiro"
+      },
+      {
+        "family": "Katoh",
+        "given": "Manami"
+      },
+      {
+        "family": "Sayama",
+        "given": "Keimon"
+      },
+      {
+        "family": "Goda",
+        "given": "Nobuhito"
+      },
+      {
+        "family": "Johnson",
+        "given": "Randall S."
+      },
+      {
+        "family": "Manabe",
+        "given": "Ichiro"
+      },
+      {
+        "family": "Nagai",
+        "given": "Ryozo"
+      },
+      {
+        "family": "Komuro",
+        "given": "Issei"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016,
+          5,
+          18
+        ]
+      ]
+    },
+    "container-title": "Nature Communications",
+    "volume": "7",
+    "issue": "1",
+    "page": "11635",
+    "DOI": "10.1038/ncomms11635",
+    "URL": "https://doi.org/10.1038/ncomms11635"
+  },
+  {
+    "id": "wang1995",
+    "type": "article-journal",
+    "title": "Hypoxia-inducible factor 1 is a basic-helix-loop-helix-PAS heterodimer regulated by cellular O2 tension.",
+    "author": [
+      {
+        "family": "Wang",
+        "given": "G L"
+      },
+      {
+        "family": "Jiang",
+        "given": "B H"
+      },
+      {
+        "family": "Rue",
+        "given": "E A"
+      },
+      {
+        "family": "Semenza",
+        "given": "G L"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995,
+          6,
+          6
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the National Academy of Sciences",
+    "volume": "92",
+    "issue": "12",
+    "page": "5510-5514",
+    "DOI": "10.1073/pnas.92.12.5510",
+    "URL": "https://doi.org/10.1073/pnas.92.12.5510"
+  },
+  {
+    "id": "love2014",
+    "type": "article-journal",
+    "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+    "author": [
+      {
+        "family": "Love",
+        "given": "Michael I"
+      },
+      {
+        "family": "Huber",
+        "given": "Wolfgang"
+      },
+      {
+        "family": "Anders",
+        "given": "Simon"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014,
+          12,
+          5
+        ]
+      ]
+    },
+    "container-title": "Genome Biology",
+    "volume": "15",
+    "issue": "12",
+    "page": "550",
+    "DOI": "10.1186/s13059-014-0550-8",
+    "URL": "https://doi.org/10.1186/s13059-014-0550-8"
+  },
+  {
+    "id": "stephens2017",
+    "type": "article-journal",
+    "title": "False discovery rates: a new deal",
+    "author": [
+      {
+        "family": "Stephens",
+        "given": "Matthew"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Biostatistics",
+    "volume": "18",
+    "issue": "2",
+    "page": "275–294",
+    "DOI": "10.1093/biostatistics/kxw041",
+    "URL": "https://doi.org/10.1093/biostatistics/kxw041"
+  },
+  {
+    "id": "dobin2013",
+    "type": "article-journal",
+    "title": "STAR: ultrafast universal RNA-seq aligner",
+    "author": [
+      {
+        "family": "Dobin",
+        "given": "Alexander"
+      },
+      {
+        "family": "Davis",
+        "given": "Carrie A."
+      },
+      {
+        "family": "Schlesinger",
+        "given": "Felix"
+      },
+      {
+        "family": "Drenkow",
+        "given": "Jorg"
+      },
+      {
+        "family": "Zaleski",
+        "given": "Chris"
+      },
+      {
+        "family": "Jha",
+        "given": "Sonali"
+      },
+      {
+        "family": "Batut",
+        "given": "Philippe"
+      },
+      {
+        "family": "Chaisson",
+        "given": "Mark"
+      },
+      {
+        "family": "Gingeras",
+        "given": "Thomas R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013,
+          1,
+          1
+        ]
+      ]
+    },
+    "container-title": "Bioinformatics",
+    "volume": "29",
+    "issue": "1",
+    "page": "15-21",
+    "DOI": "10.1093/bioinformatics/bts635",
+    "URL": "https://doi.org/10.1093/bioinformatics/bts635"
+  },
+  {
+    "id": "liao2014",
+    "type": "article-journal",
+    "title": "featureCounts: an efficient general purpose program for assigning sequence reads to genomic features",
+    "author": [
+      {
+        "family": "Liao",
+        "given": "Yang"
+      },
+      {
+        "family": "Smyth",
+        "given": "Gordon K."
+      },
+      {
+        "family": "Shi",
+        "given": "Wei"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014,
+          4,
+          1
+        ]
+      ]
+    },
+    "container-title": "Bioinformatics",
+    "volume": "30",
+    "issue": "7",
+    "page": "923-930",
+    "DOI": "10.1093/bioinformatics/btt656",
+    "URL": "https://doi.org/10.1093/bioinformatics/btt656"
+  },
+  {
+    "id": "liberzon2015",
+    "type": "article-journal",
+    "title": "The Molecular Signatures Database Hallmark Gene Set Collection",
+    "author": [
+      {
+        "family": "Liberzon",
+        "given": "Arthur"
+      },
+      {
+        "family": "Birger",
+        "given": "Chet"
+      },
+      {
+        "family": "Thorvaldsdóttir",
+        "given": "Helga"
+      },
+      {
+        "family": "Ghandi",
+        "given": "Mahmoud"
+      },
+      {
+        "family": "Mesirov",
+        "given": "Jill P."
+      },
+      {
+        "family": "Tamayo",
+        "given": "Pablo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015,
+          12
+        ]
+      ]
+    },
+    "container-title": "Cell Systems",
+    "volume": "1",
+    "issue": "6",
+    "page": "417-425",
+    "DOI": "10.1016/j.cels.2015.12.004",
+    "URL": "https://doi.org/10.1016/j.cels.2015.12.004"
+  },
+  {
+    "id": "subramanian2005",
+    "type": "article-journal",
+    "title": "Gene set enrichment analysis: A knowledge-based approach for interpreting genome-wide expression profiles",
+    "author": [
+      {
+        "family": "Subramanian",
+        "given": "Aravind"
+      },
+      {
+        "family": "Tamayo",
+        "given": "Pablo"
+      },
+      {
+        "family": "Mootha",
+        "given": "Vamsi K."
+      },
+      {
+        "family": "Mukherjee",
+        "given": "Sayan"
+      },
+      {
+        "family": "Ebert",
+        "given": "Benjamin L."
+      },
+      {
+        "family": "Gillette",
+        "given": "Michael A."
+      },
+      {
+        "family": "Paulovich",
+        "given": "Amanda"
+      },
+      {
+        "family": "Pomeroy",
+        "given": "Scott L."
+      },
+      {
+        "family": "Golub",
+        "given": "Todd R."
+      },
+      {
+        "family": "Lander",
+        "given": "Eric S."
+      },
+      {
+        "family": "Mesirov",
+        "given": "Jill P."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005,
+          10,
+          25
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the National Academy of Sciences",
+    "volume": "102",
+    "issue": "43",
+    "page": "15545-15550",
+    "DOI": "10.1073/pnas.0506580102",
+    "URL": "https://doi.org/10.1073/pnas.0506580102"
+  },
+  {
+    "id": "benjamini1995",
+    "type": "article-journal",
+    "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+    "author": [
+      {
+        "family": "Benjamini",
+        "given": "Yoav"
+      },
+      {
+        "family": "Hochberg",
+        "given": "Yosef"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995,
+          1,
+          1
+        ]
+      ]
+    },
+    "container-title": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+    "volume": "57",
+    "issue": "1",
+    "page": "289-300",
+    "DOI": "10.1111/j.2517-6161.1995.tb02031.x",
+    "URL": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+  },
+  {
+    "id": "wu2021",
+    "type": "article-journal",
+    "title": "clusterProfiler 4.0: A universal enrichment tool for interpreting omics data",
+    "author": [
+      {
+        "family": "Wu",
+        "given": "Tianzhi"
+      },
+      {
+        "family": "Hu",
+        "given": "Erqiang"
+      },
+      {
+        "family": "Xu",
+        "given": "Shuangbin"
+      },
+      {
+        "family": "Chen",
+        "given": "Meijun"
+      },
+      {
+        "family": "Guo",
+        "given": "Pingfan"
+      },
+      {
+        "family": "Dai",
+        "given": "Zehan"
+      },
+      {
+        "family": "Feng",
+        "given": "Tingze"
+      },
+      {
+        "family": "Zhou",
+        "given": "Lang"
+      },
+      {
+        "family": "Tang",
+        "given": "Wenli"
+      },
+      {
+        "family": "Zhan",
+        "given": "Li"
+      },
+      {
+        "family": "Fu",
+        "given": "Xiaocong"
+      },
+      {
+        "family": "Liu",
+        "given": "Shanshan"
+      },
+      {
+        "family": "Bo",
+        "given": "Xiaochen"
+      },
+      {
+        "family": "Yu",
+        "given": "Guangchuang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          8
+        ]
+      ]
+    },
+    "container-title": "The Innovation",
+    "volume": "2",
+    "issue": "3",
+    "page": "100141",
+    "DOI": "10.1016/j.xinn.2021.100141",
+    "URL": "https://doi.org/10.1016/j.xinn.2021.100141"
+  },
+  {
+    "id": "ashburner2000",
+    "type": "article-journal",
+    "title": "Gene Ontology: tool for the unification of biology",
+    "author": [
+      {
+        "family": "Ashburner",
+        "given": "Michael"
+      },
+      {
+        "family": "Ball",
+        "given": "Catherine A."
+      },
+      {
+        "family": "Blake",
+        "given": "Judith A."
+      },
+      {
+        "family": "Botstein",
+        "given": "David"
+      },
+      {
+        "family": "Butler",
+        "given": "Heather"
+      },
+      {
+        "family": "Cherry",
+        "given": "J. Michael"
+      },
+      {
+        "family": "Davis",
+        "given": "Allan P."
+      },
+      {
+        "family": "Dolinski",
+        "given": "Kara"
+      },
+      {
+        "family": "Dwight",
+        "given": "Selina S."
+      },
+      {
+        "family": "Eppig",
+        "given": "Janan T."
+      },
+      {
+        "family": "Harris",
+        "given": "Midori A."
+      },
+      {
+        "family": "Hill",
+        "given": "David P."
+      },
+      {
+        "family": "Issel-Tarver",
+        "given": "Laurie"
+      },
+      {
+        "family": "Kasarskis",
+        "given": "Andrew"
+      },
+      {
+        "family": "Lewis",
+        "given": "Suzanna"
+      },
+      {
+        "family": "Matese",
+        "given": "John C."
+      },
+      {
+        "family": "Richardson",
+        "given": "Joel E."
+      },
+      {
+        "family": "Ringwald",
+        "given": "Martin"
+      },
+      {
+        "family": "Rubin",
+        "given": "Gerald M."
+      },
+      {
+        "family": "Sherlock",
+        "given": "Gavin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000,
+          5
+        ]
+      ]
+    },
+    "container-title": "Nature Genetics",
+    "volume": "25",
+    "issue": "1",
+    "page": "25-29",
+    "DOI": "10.1038/75556",
+    "URL": "https://doi.org/10.1038/75556"
+  },
+  {
+    "id": "geo2019",
+    "type": "dataset",
+    "title": "GSE131364 Role of Hif1alpha in cytokine-induced macrophage gene expression (submitted 2019, released 2021)",
+    "author": [
+      {
+        "family": "Mahabeleshwar",
+        "given": "G. H."
+      },
+      {
+        "family": "Chan",
+        "given": "E. R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "URL": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131364"
+  },
+  {
+    "id": "msigdb2026",
+    "type": "webpage",
+    "title": "Mouse MSigDB MH collection release 2026.1.Mm",
+    "author": [
+      {
+        "literal": "Molecular Signatures Database"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://www.gsea-msigdb.org/gsea/msigdb/mouse/collection_details.jsp"
+  },
+  {
+    "id": "fgsea2026",
+    "type": "software",
+    "title": "fgsea Fast Gene Set Enrichment Analysis version 1.38.0",
+    "author": [
+      {
+        "family": "Korotkevich",
+        "given": "Gennady"
+      },
+      {
+        "family": "Sukhov",
+        "given": "Vladimir"
+      },
+      {
+        "family": "Golikov",
+        "given": "Nikita"
+      },
+      {
+        "family": "Sergushichev",
+        "given": "Alexey"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.18129/B9.bioc.fgsea",
+    "URL": "https://bioconductor.org/packages/fgsea"
+  },
+  {
+    "id": "deseqdocs2026",
+    "type": "webpage",
+    "title": "Analyzing RNA-seq data with DESeq2 version 1.52.0",
+    "author": [
+      {
+        "family": "Love",
+        "given": "Michael I."
+      },
+      {
+        "family": "Anders",
+        "given": "Simon"
+      },
+      {
+        "family": "Huber",
+        "given": "Wolfgang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html"
+  },
+  {
+    "id": "sample2021",
+    "type": "dataset",
+    "title": "GSM3772660. Lyz2Cre LPS library 1, protocol and processing",
+    "author": [
+      {
+        "literal": "NCBI GEO"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "URL": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3772660"
+  }
+]

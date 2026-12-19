@@ -1,0 +1,98 @@
+{
+  "profile": "modern_saved_counts",
+  "environment": {
+    "R": "4.6.1",
+    "Bioconductor": "3.23",
+    "DESeq2": "1.52.0"
+  },
+  "input": "corrected featureCounts; GRCm39; unstranded historical counts retained",
+  "exclusions": [],
+  "prefilter": {
+    "minimum_count": 10,
+    "minimum_samples": 3
+  },
+  "design": "~ genotype * treatment",
+  "references": {
+    "genotype": "WT",
+    "treatment": "control"
+  },
+  "blocking": "none; animal/batch identities unverified",
+  "fit": {
+    "fitType": "parametric",
+    "test": "Wald",
+    "sfType": "ratio",
+    "betaPrior": false,
+    "parallel": false,
+    "minReplicatesForReplace": 7
+  },
+  "tests": {
+    "ordinary": {
+      "alpha": 0.05,
+      "lfcThreshold": 0,
+      "altHypothesis": "greaterAbs"
+    },
+    "historical_unthresholded": {
+      "alpha": 0.1,
+      "lfcThreshold": 0,
+      "altHypothesis": "greaterAbs"
+    },
+    "effect_threshold": {
+      "alpha": 0.05,
+      "lfcThreshold": 1,
+      "altHypothesis": "greaterAbs"
+    }
+  },
+  "shrinkage": {
+    "type": "ashr",
+    "use": "effect visualization and heatmap tie ranking only; original Wald statistics/pvalues retained"
+  },
+  "pca": {
+    "transform": "VST blind=FALSE",
+    "variable_genes": 500,
+    "tie_break": "gene identifier ascending"
+  },
+  "heatmap": {
+    "maximum_genes": 50,
+    "ranking": "padj ascending, absolute shrunken LFC descending, gene identifier ascending",
+    "significance": "ordinary padj < .05"
+  },
+  "GO": {
+    "ontology": "BP",
+    "universe": "SYMBOL-mappable genes with nonmissing padj for the corresponding ordinary DE test",
+    "mapping": "exact SYMBOL; union of GOALL terms across mapped Entrez IDs; each symbol counted once",
+    "min_size": 10,
+    "max_size": 500,
+    "adjust": "BH across all eligible BP terms for each contrast/direction, including zero-overlap terms",
+    "display": "top adjusted pvalue; all tested terms exported"
+  },
+  "ranked_enrichment": {
+    "engine": "fgseaMultilevel",
+    "ranking": "signed unshrunken Wald stat; finite stat/pvalue, exact SYMBOL mapped",
+    "min_size": 15,
+    "max_size": 500,
+    "sampleSize": 101,
+    "nPermSimple": 10000,
+    "eps": 1e-10,
+    "nproc": 1,
+    "seed": 61007
+  },
+  "targeted_GO_terms": [
+    "GO:0001666",
+    "GO:0071456",
+    "GO:0006096",
+    "GO:0006954",
+    "GO:0032496",
+    "GO:0045087"
+  ],
+  "replicate_panel": [
+    "Hif1a",
+    "Il1b",
+    "Slc2a1",
+    "Hk2",
+    "Pfkfb3",
+    "Ldha",
+    "Pdk1",
+    "Tnf"
+  ],
+  "raw_comparisons": "deferred: uniform preprocessing, all-sample stranded recount and complete fresh alignment"
+}

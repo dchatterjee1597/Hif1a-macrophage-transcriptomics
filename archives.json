@@ -1,0 +1,342 @@
+{
+  "abind_1.4-8.zip": [
+    "36386ba050ad3851303801fd7b2c15368ae2dfe80a013a310c7e9fc083f09754",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/abind_1.4-8.zip"
+  ],
+  "AnnotationDbi_1.74.0.zip": [
+    "a6c54378e74ea04df85cef32022756b028b9a7ca1dc1de346d5e6b215aab06c3",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/AnnotationDbi_1.74.0.zip"
+  ],
+  "ashr_2.2-63.zip": [
+    "33633e52e7a2f80bd51564d38f3b3507499d6502bd8f602ed6835d5aef871ada",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/ashr_2.2-63.zip"
+  ],
+  "askpass_1.2.1.zip": [
+    "157959320bfe47d7409987f66c8a3adeb4fa37104b9d04f378c0ac1659ee2645",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/askpass_1.2.1.zip"
+  ],
+  "BH_1.90.0-1.zip": [
+    "3cf2fd28be791a89e6bed19c5750afd758bfd8acb45db50089b18f154a3eebda",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/BH_1.90.0-1.zip"
+  ],
+  "Biobase_2.72.0.zip": [
+    "cc2860d489ce40b1d5542adb7dba7b5245be49a393c8c1c6d6164c3f5945d92d",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/Biobase_2.72.0.zip"
+  ],
+  "BiocGenerics_0.58.1.zip": [
+    "04d8c570acf0d74b6a64fceb72f31d37b12102d5058d6f18fbb63310b77571ab",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/BiocGenerics_0.58.1.zip"
+  ],
+  "BiocManager_1.30.27.zip": [
+    "d18480c8d702fd41059438affcb4828e2cc128d91072a04653512e2c03b34505",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/BiocManager_1.30.27.zip"
+  ],
+  "BiocParallel_1.46.0.zip": [
+    "038348f37a90ccb4e8927eef2a3e59f6821995a370df5deb6a3e7c6f4668fed2",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/BiocParallel_1.46.0.zip"
+  ],
+  "BiocVersion_3.23.1.zip": [
+    "e5e5fc60309103fc40dfebf08842c357860ad09139ffcb58b54e3d0ff1e58e0f",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/BiocVersion_3.23.1.zip"
+  ],
+  "Biostrings_2.80.2.zip": [
+    "b552ee856edf0a9d1f91dfaeb35f32242428d157015d84622fd249b6d5c0aabb",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/Biostrings_2.80.2.zip"
+  ],
+  "bit64_4.8.6.zip": [
+    "0af82074de45ef321ce47ce25dfa57e69b355cd42671a63b8a677609e38c68a9",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/bit64_4.8.6.zip"
+  ],
+  "bit_4.6.0.zip": [
+    "35fe4bfc5507dd0802a0f6bf9fc01391a39ed2d0ea422f699fc8ea8b72b5e8d8",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/bit_4.6.0.zip"
+  ],
+  "blob_1.3.0.zip": [
+    "f1fb70c73c44584452e4b71f03a427aff64c91137acbe7e80726e6013af1b53c",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/blob_1.3.0.zip"
+  ],
+  "cachem_1.1.0.zip": [
+    "e46003086831a250a1eeb492d7917019864da25a2ae8928e5c07f40a832fff0d",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/cachem_1.1.0.zip"
+  ],
+  "cli_3.6.6.zip": [
+    "c4233e6a6ff42a0382b37a03546caf606a62a6b2a43493f78a07b80905dadfd8",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/cli_3.6.6.zip"
+  ],
+  "cowplot_1.2.0.zip": [
+    "f9a5d098359b243e090be4af5663fef1c6d6dc6845cc3c8b11ef34ad22af892f",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/cowplot_1.2.0.zip"
+  ],
+  "cpp11_0.5.5.zip": [
+    "b3f8c516057d8ce32d0e1e1481f0ad3272a012af47d5cc5262569dee2d2cc6bc",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/cpp11_0.5.5.zip"
+  ],
+  "crayon_1.5.3.zip": [
+    "4ed0f0e7d26d2bebcfdef90b85a8ed018261920c8d52c48592d2ab3fa647952d",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/crayon_1.5.3.zip"
+  ],
+  "curl_8.0.0.zip": [
+    "99d58176a21674ce5f02005d7ebe79e7483524036374ad5b41a15f6211e5c00d",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/curl_8.0.0.zip"
+  ],
+  "data.table_1.18.6.1.zip": [
+    "1e24a56d4ae425b3bb90c7753687ac359e8fe2354c4361d5de25d6c9fb05676f",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/data.table_1.18.6.1.zip"
+  ],
+  "DBI_1.3.0.zip": [
+    "279376e07669788862816a900821d1d02a3808fa33920aa13cc203a7cddf822f",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/DBI_1.3.0.zip"
+  ],
+  "DelayedArray_0.38.2.zip": [
+    "0fdd2819d237ea29fb0c9014430f3c9912d47032fe566feef3a36de05302a42e",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/DelayedArray_0.38.2.zip"
+  ],
+  "DESeq2_1.52.0.zip": [
+    "95757ed94f5314cc97727adf80dad2bc34fd9d8339ae8e74fda3f47b825994a5",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/DESeq2_1.52.0.zip"
+  ],
+  "etrunct_0.1.zip": [
+    "ac4357bea54f8d30a7696793ea2f6a3a835ed0076c17d738b8ef4e6e1cc94931",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/etrunct_0.1.zip"
+  ],
+  "farver_2.1.2.zip": [
+    "7d02cb3910445890a3a7e2eb0faa4781e144cfaf51f8bf223927e92e042492fa",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/farver_2.1.2.zip"
+  ],
+  "fastmap_1.2.0.zip": [
+    "3ab21955a4698ec9ab5112e1f0137db5a901703b7f199a6ce3810ecc5a763036",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/fastmap_1.2.0.zip"
+  ],
+  "fastmatch_1.1-8.zip": [
+    "941aa51fd7628d77e985aea12d51cd95a7aee7ee6bd21ed821cd93367d3ba823",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/fastmatch_1.1-8.zip"
+  ],
+  "fgsea_1.38.0.zip": [
+    "85507da401c53b8b9dcb535d6c5867de26ed52b16b8442ac125d6bd03f43667d",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/fgsea_1.38.0.zip"
+  ],
+  "formatR_1.14.zip": [
+    "250dd41cd18a7dc4cb5a97379257cf369d6a475eff50282c3295b4b0691dc564",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/formatR_1.14.zip"
+  ],
+  "futile.logger_1.4.9.zip": [
+    "ddfcac7d8454ebb09b7cd86f64b58753306c8a9c53e5254124c3a66531ae4143",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/futile.logger_1.4.9.zip"
+  ],
+  "futile.options_1.0.1.zip": [
+    "a8af8bfcaff50a67a13159eaa49db6b5557f2a980ca45e30be0e086c2b890d45",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/futile.options_1.0.1.zip"
+  ],
+  "generics_0.1.4.zip": [
+    "73d09612e5ae0be5b0c6b351c0dc5c54be5159ce20ee19658348fe92a478fe05",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/generics_0.1.4.zip"
+  ],
+  "GenomicRanges_1.64.0.zip": [
+    "d8291f40d1daa4d8e2f4fcdfec7ebf5c57db7023ecd1d25f0dcce4ca464ad615",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/GenomicRanges_1.64.0.zip"
+  ],
+  "ggplot2_4.0.3.zip": [
+    "1305524234def24ace147e7c30c6c380d46a8e938ad0a2f36f2d8d930cf443a3",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/ggplot2_4.0.3.zip"
+  ],
+  "glue_1.8.1.zip": [
+    "51d1c409941193c02b651eecaee0735c7ae64330d56f00d8bc7693c34a04aced",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/glue_1.8.1.zip"
+  ],
+  "GO.db_3.23.1.tar.gz": [
+    "1f015449fd1f7cc0f9bd54b78ec73b197bf9905a79f8514fbe2fee288715da2b",
+    "https://bioconductor.org/packages/3.23/data/annotation/src/contrib/GO.db_3.23.1.tar.gz"
+  ],
+  "gtable_0.3.6.zip": [
+    "a06613bf451b00bc3b6d2c897777da21bbf13787e16d37a61dd8a2a28d16cd3f",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/gtable_0.3.6.zip"
+  ],
+  "httr_1.4.9.zip": [
+    "4a1983f4880610044d932806f2e2b3eb8d39bd672d7ab4488397acf9170fdf18",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/httr_1.4.9.zip"
+  ],
+  "invgamma_1.2.zip": [
+    "03375279825563aea170767c479954f7676fbee3e9b765dfdd2d3a601134a3aa",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/invgamma_1.2.zip"
+  ],
+  "IRanges_2.46.0.zip": [
+    "084601d1d37b90e19280104c85d0a5326b35ffb137b1aa6b0f385a489a947dbc",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/IRanges_2.46.0.zip"
+  ],
+  "irlba_2.3.7.zip": [
+    "2bff133fa86ac91ef54cd8ae0e3508c94e997f9af3b34fe9d90cb492db508910",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/irlba_2.3.7.zip"
+  ],
+  "isoband_0.3.0.zip": [
+    "9a3b88ac3ff3cb3fb9ee1fa08466d1c1d862c72e58a0e5f3e85133b0b86717ab",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/isoband_0.3.0.zip"
+  ],
+  "jsonlite_2.0.0.zip": [
+    "911b65c53e47acc2950b21d624d32ee579e043845559127f56624cb0413d442f",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/jsonlite_2.0.0.zip"
+  ],
+  "KEGGREST_1.52.2.tar.gz": [
+    "8e6a98ef31aac836ce3e924847937ca6cd9a8b0993b24e88416afc50325ae9ca",
+    "https://bioconductor.org/packages/3.23/bioc/src/contrib/KEGGREST_1.52.2.tar.gz"
+  ],
+  "labeling_0.4.3.zip": [
+    "a5d4772de28813c6730a37e5a4b9605cf1b941344a319e56af7bacf4680ea82e",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/labeling_0.4.3.zip"
+  ],
+  "lambda.r_1.2.4.zip": [
+    "43a1ff5974ebeb36702eb47d2ef72ab630a227c58ac5fa9b18433beae80fb277",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/lambda.r_1.2.4.zip"
+  ],
+  "lifecycle_1.0.5.zip": [
+    "52eb18b860f86da224820b4a58215862cab56c5676e6d6ed7129547fc74fa4c2",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/lifecycle_1.0.5.zip"
+  ],
+  "locfit_1.5-9.12.zip": [
+    "0724f925d652f927c2bd2364418cbe2db54dafcb302d8f0823d616a5cb8cf9c1",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/locfit_1.5-9.12.zip"
+  ],
+  "MatrixGenerics_1.24.0.zip": [
+    "adfd50c258ac3c6407a23fe26ad37a44812dc3e3dbad392fdd4d98c7f28a8ba3",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/MatrixGenerics_1.24.0.zip"
+  ],
+  "matrixStats_1.5.0.zip": [
+    "e2b091a42b7a7db333749e77bb1a327f96f71ab8e5268bbad557aa644105e25f",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/matrixStats_1.5.0.zip"
+  ],
+  "memoise_2.0.1.zip": [
+    "1fe2e4d7d1c1fd25993a9018c89802c722275224837e0191d5cbbdc3c451c47f",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/memoise_2.0.1.zip"
+  ],
+  "mime_0.13.zip": [
+    "aebf2a458ec548692cb113d07e7aea47efb646d1430e47ed7b0105bb28f1a75d",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/mime_0.13.zip"
+  ],
+  "mixsqp_0.3-54.zip": [
+    "635f746e5088c62e83d5bdbbf567341c5ff5f1e23ad22fabbdae2feca967ef7c",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/mixsqp_0.3-54.zip"
+  ],
+  "openssl_2.4.2.zip": [
+    "329fb4d4d5bfd21553406b0c9d3551b5d36d81a183f36a333f579bf6dfee74d4",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/openssl_2.4.2.zip"
+  ],
+  "org.Mm.eg.db_3.23.0.tar.gz": [
+    "507a54cf51dbd5c0b00706bbc7a741c2fd89c9d7d3be406a04939b7dc6114544",
+    "https://bioconductor.org/packages/3.23/data/annotation/src/contrib/org.Mm.eg.db_3.23.0.tar.gz"
+  ],
+  "pheatmap_1.0.13.zip": [
+    "172a419d45b605d67f5a6045c67c8361a8fe8573cdffdac91a8079976c4938c4",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/pheatmap_1.0.13.zip"
+  ],
+  "pkgconfig_2.0.3.zip": [
+    "69b09f15672106e596227dcfffc763f576b19958b3c6f13462901d60761228b7",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/pkgconfig_2.0.3.zip"
+  ],
+  "png_0.1-9.zip": [
+    "bd070cbf5c61b294aa6ddf17eb2df92ababeadb5a37a63cdd8a03e45b82043d0",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/png_0.1-9.zip"
+  ],
+  "R-4.6.1-win.exe": [
+    "c5424c40cd70ef85765a55d2ff96bb602b5f30ed536938ff004f14db5db3c2df",
+    "https://cran.r-project.org/bin/windows/base/R-4.6.1-win.exe"
+  ],
+  "R6_2.6.1.zip": [
+    "de893649227a21e6a6d4290f90f41179332b14a88af26f720c794891279e7d22",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/R6_2.6.1.zip"
+  ],
+  "RColorBrewer_1.1-3.zip": [
+    "b8880e323f75149e90e0300684626a3de0692523a972932b27b7474dfa6beac7",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/RColorBrewer_1.1-3.zip"
+  ],
+  "Rcpp_1.1.2.zip": [
+    "3606fd375dd0d282521f254073b80fc5127e291d8d4b8cb3e0d4e6c114f9c8c9",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/Rcpp_1.1.2.zip"
+  ],
+  "RcppArmadillo_15.6.0-1.zip": [
+    "ae765ecf22df5cc879447d02543a5fa19fe2548476a2806059ae93f9c0e9e6ac",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/RcppArmadillo_15.6.0-1.zip"
+  ],
+  "renv_1.2.4.zip": [
+    "8de6b08b6083244cc98996988ea31bc11328c922bfb91db625e0fe33e3846196",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/renv_1.2.4.zip"
+  ],
+  "rlang_1.3.0.zip": [
+    "a75ef95c949e254f6229d787d310e6ab40f0d1a1809dacbb3536cac17e6f51f8",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/rlang_1.3.0.zip"
+  ],
+  "RSQLite_3.53.3.zip": [
+    "a433bed2ef3e4342e4f034995d3c4f51ae0d427c7ddef90712422ba805f393b2",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/RSQLite_3.53.3.zip"
+  ],
+  "S4Arrays_1.12.1.zip": [
+    "7ed9608a41f212edeef8b0d78d9b0ee4263b0b4c4436dd5add635ff4d523090a",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/S4Arrays_1.12.1.zip"
+  ],
+  "S4Vectors_0.50.3.zip": [
+    "e67e1ab1463a803ef0b63220ff04a8c5ca188e39f8a4ffae6dcbb0720dbddeb7",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/S4Vectors_0.50.3.zip"
+  ],
+  "S7_0.2.2.zip": [
+    "d9d222ba675110d8b74700f1921b92cf732eec98a9649b4ccc1c5808034295fe",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/S7_0.2.2.zip"
+  ],
+  "scales_1.4.0.zip": [
+    "059377cd31876a8d465c4f4665aff5ec4f94f63453dc10df7b490937061d3f57",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/scales_1.4.0.zip"
+  ],
+  "Seqinfo_1.2.0.zip": [
+    "5d5a5b8913c899614ee840f2e203639c839b12403b089e749af2bcceb3960aae",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/Seqinfo_1.2.0.zip"
+  ],
+  "snow_0.4-4.zip": [
+    "ff58d22ff93732041da4403d335bce7d6992ae585a77815841ca1b7dee3215ba",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/snow_0.4-4.zip"
+  ],
+  "SparseArray_1.12.3.zip": [
+    "86158ea0791d45479a6dadf442d47839c7ed6e90f41dfe1a03f3344d25e1e29b",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/SparseArray_1.12.3.zip"
+  ],
+  "SQUAREM_2026.1.zip": [
+    "05d8be63176d80ba6bfab513de576000042e3a8ca91a56534eb8c5c044fc11b9",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/SQUAREM_2026.1.zip"
+  ],
+  "SummarizedExperiment_1.42.0.zip": [
+    "1b9aec417df690a8d3db41c1ba761de6f7ba6fe9604310ccfb6c7f60013fe2aa",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/SummarizedExperiment_1.42.0.zip"
+  ],
+  "sys_3.4.3.zip": [
+    "2a6e05c4942fd3621b8fc7c050f87dd4aa7c00e9cd59c546e5af2a3cddbe07bd",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/sys_3.4.3.zip"
+  ],
+  "truncnorm_1.0-9.zip": [
+    "24eecc12aba558d58f9048b4eb6e3ba3dc911c91ff37de36c6d895c1f53c49c9",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/truncnorm_1.0-9.zip"
+  ],
+  "vctrs_0.7.3.zip": [
+    "2e036bfc3302354ed99debc5372cd81ba6237498c9e275652f1e4adadfb58a0d",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/vctrs_0.7.3.zip"
+  ],
+  "viridisLite_0.4.3.zip": [
+    "5c2170ccfb04c15991db37b99943fa8ed109106387d8780eda60a94574d0cfe7",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/viridisLite_0.4.3.zip"
+  ],
+  "withr_3.0.3.zip": [
+    "7cb95675936aa6502206f55ba573afb3f22f571aab2a52e07bf03eba5fe829d7",
+    "https://cloud.r-project.org/bin/windows/contrib/4.6/withr_3.0.3.zip"
+  ],
+  "XVector_0.52.0.zip": [
+    "a4b5fc301ba6c796de1cdf0f1001538836a370e234f87fa234e23c0d63c58da9",
+    "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/XVector_0.52.0.zip"
+  ],
+  "quarto-1.8.27-win.zip": [
+    "b1d69b7abbc4664d438c85709b11170def5010b886a9f91482cb9b55f43cbd08",
+    "https://github.com/quarto-dev/quarto-cli/releases/download/v1.8.27/quarto-1.8.27-win.zip"
+  ],
+  "LibreOfficePortable_26.2.4_MultilingualStandard.paf.exe": [
+    "4bde93374aef4409243505b20d16561a4628ac7591457dd01fc6e1ccf571ba65",
+    "https://download.documentfoundation.org/libreoffice/portable/26.2.4/LibreOfficePortable_26.2.4_MultilingualStandard.paf.exe"
+  ],
+  "innoextract-1.9-windows.zip": [
+    "6989342c9b026a00a72a38f23b62a8e6a22cc5de69805cf47d68ac2fec993065",
+    "https://constexpr.org/innoextract/files/innoextract-1.9-windows.zip"
+  ]
+}
