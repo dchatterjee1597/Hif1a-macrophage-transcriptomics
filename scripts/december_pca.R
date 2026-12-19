@@ -6,7 +6,11 @@ suppressPackageStartupMessages(library(ggplot2))
 suppressPackageStartupMessages(library(jsonlite))
 scores <- read.csv("work/full/profiles/modern_factorial/tables/PCA_VST_top500.csv")
 layout <- read.csv("metadata/PCA_label_layout.csv")
-stopifnot(identical(scores, layout[, names(scores)]))
+# Attach annotations by sample. Computed coordinates are checked separately
+# in the PCA results and the exported display table by reproduce.py.
+labels <- setdiff(names(scores), c("PC1", "PC2"))
+stopifnot(identical(scores[, labels], layout[, labels]),
+          all(is.finite(as.matrix(scores[, c("PC1", "PC2")]))))
 scores <- cbind(scores, layout[, c("label_x", "label_hjust", "label_y")])
 variance <- read.delim("work/full/profiles/modern_factorial/tables/PCA_variance.tsv")
 write.table(scores, file.path(Sys.getenv("DECEMBER_ASSETS", "manuscript/assets"), "tables/PCA_label_layout.tsv"),

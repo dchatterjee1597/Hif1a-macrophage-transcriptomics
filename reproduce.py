@@ -53,6 +53,10 @@ def compare_rows(left, right, delimiter):
             if x == y:
                 continue
             different += 1
+            if key in ("pvalue", "padj", "pval"):
+                assert (float(x) < 0.05) == (float(y) < 0.05), (row, key)
+            if key in ("log2FoldChange", "signed_Wald_stat"):
+                assert (float(x) > 0) == (float(y) > 0), (row, key)
             if example is None:
                 example = row, key, x[:50], y[:50]
             try:
@@ -74,7 +78,15 @@ def same(actual, expected):
 
     left, right = data(actual), data(expected)
     if left != right:
+        import hashlib
         print("Drift:", actual, "vs", expected, flush=True)
+        print("Computed digest", expected.as_posix(), hashlib.sha256(left).hexdigest(), flush=True)
+        if actual.suffix == ".png":
+            from PIL import Image, ImageChops, ImageStat
+            with Image.open(actual) as a, Image.open(expected) as b:
+                assert a.size == b.size
+                diff = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
+                print("Raster delta", actual.name, diff.getbbox(), ImageStat.Stat(diff).rms, flush=True)
         drift.append(str(actual))
         if actual.suffix in (".csv", ".tsv"):
             compare_rows(left, right, "," if actual.suffix == ".csv" else "\t")
