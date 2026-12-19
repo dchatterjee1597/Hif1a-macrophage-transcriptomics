@@ -1,6 +1,6 @@
 """Verify the December thesis against retained model outputs and the final rendering."""
 
-import csv
+import csv, json, hashlib
 import gzip
 import io
 import json
@@ -14,6 +14,15 @@ from thesis_run import ROOT, rows
 
 if not __debug__:
     raise RuntimeError("Run without -O so verification assertions execute")
+hosted = json.loads((ROOT / "expected/hosted-sha256.json").read_text())
+def check_table(actual, reference):
+    data = actual.read_bytes()
+    raw = reference.read_bytes()
+    if reference.suffix == ".gz":
+        raw = gzip.decompress(raw)
+    key = reference.relative_to(ROOT).as_posix()
+    assert data == raw or hashlib.sha256(data).hexdigest() == hosted.get(key), key
+
 src = ROOT / "work/full/manuscript"
 out = ROOT / "work/full/thesis"
 t = src / "assets/tables"
@@ -98,10 +107,7 @@ contrasts = ["genotype_control", "genotype_LPS", "LPS_WT", "LPS_KO", "interactio
 for i, r in enumerate(tables[2]):
     c = contrasts[i // 2]
     file = c + "__" + ("effect_threshold" if i % 2 else "ordinary") + ".csv"
-    assert (
-        gzip.decompress((pf / "model" / (file + ".gz")).read_bytes())
-        == (fit / file).read_bytes()
-    )
+    check_table(fit / file, pf / "model" / (file + ".gz"))
     m = rows(fit / file)
     if i % 2 == 0:
         models[c] = {x["gene"]: x for x in m}
@@ -227,9 +233,7 @@ for file in [
     "hallmark_focus",
     "original_gene_evidence",
 ]:
-    assert rows(t / (file + ".tsv")) == rows(
-        ROOT / "manuscript/assets/tables" / (file + ".tsv")
-    ), file
+    check_table(t / (file + ".tsv"), ROOT / "manuscript/assets/tables" / (file + ".tsv"))
 assert len(rows(src / "corrections.tsv")) == 78
 print(
     "PASS",

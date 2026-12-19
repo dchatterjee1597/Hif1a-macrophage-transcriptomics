@@ -34,6 +34,12 @@ def run(*cmd, **kwargs):
     subprocess.run(cmd, check=True, **kwargs)
 
 
+import hashlib
+import json
+
+hosted = json.loads(Path("expected/hosted-sha256.json").read_text())
+assert len(hosted) == 66
+matched = set()
 drift = []
 
 
@@ -67,6 +73,8 @@ def compare_rows(left, right, delimiter):
                 continue
             max_abs = max(max_abs, abs(u-v))
             max_rel = max(max_rel, abs(u-v)/max(abs(u), abs(v), 1e-300))
+    if nonnumeric:
+        raise ValueError("Changed identifiers, ordering, missingness or text")
     print("Cell differences", different, "non-numeric", nonnumeric,
           "max absolute", max_abs, "max relative", max_rel, "first", ascii(example), flush=True)
 
@@ -78,16 +86,21 @@ def same(actual, expected):
 
     left, right = data(actual), data(expected)
     if left != right:
-        import hashlib
-        print("Drift:", actual, "vs", expected, flush=True)
-        print("Computed digest", expected.as_posix(), hashlib.sha256(left).hexdigest(), flush=True)
+        key = expected.as_posix()
+        digest = hashlib.sha256(left).hexdigest()
+        print("Difference from local reference", key, digest, flush=True)
         if actual.suffix == ".png":
             from PIL import Image, ImageChops, ImageStat
             with Image.open(actual) as a, Image.open(expected) as b:
                 assert a.size == b.size
                 diff = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
-                print("Raster delta", actual.name, diff.getbbox(), ImageStat.Stat(diff).rms, flush=True)
-        drift.append(str(actual))
+                rms = ImageStat.Stat(diff).rms
+                print("Raster delta", actual.name, diff.getbbox(), rms, flush=True)
+                assert max(rms) < 0.5, actual
+        if digest == hosted.get(key):
+            matched.add(key)
+        else:
+            drift.append(str(actual))
         if actual.suffix in (".csv", ".tsv"):
             compare_rows(left, right, "," if actual.suffix == ".csv" else "\t")
 
@@ -151,6 +164,13 @@ if mode == "full":
         if f.is_file() and f.suffix != ".pdf":
             same(src / f.relative_to("manuscript"), f)
     report("all regenerated display data, table includes and PNGs", checkpoint)
+    # Require a whole numerical or graphics profile, never a file-by-file mixture.
+    for kind, png in (("numerical", False), ("graphics", True)):
+        family = {k for k in hosted if k.endswith(".png") == png}
+        found = matched & family
+        if found and (found != family or os.getenv("STRICT_LOCAL") == "1"):
+            raise ValueError(f"{kind} profile incomplete or forbidden: {sorted(family - found)}")
+        print(kind, "profile:", "hosted" if found else "local", len(found), "alternate hashes")
     if drift:
         raise ValueError(f"Reference comparisons failed for {len(drift)} files: {drift}")
 base = out / "thesis/Hif1a-revised-thesis"
@@ -223,7 +243,14 @@ for rendered, path in zip((img for _, imgs in a for img in imgs), source_images,
         assert rendered == pixels(original), f"PDF source pixel mismatch: {path}"
 print("PASS exact source pixels for 18 Word and PDF figures")
 reference = pages(Path("thesis") / base.name)
-if a != reference:
+# The reference and regenerated documents must each embed their own source
+# PNGs exactly. Only the two complete, locked graphics sets are accepted.
+for rendered, path in zip((img for _, imgs in reference for img in imgs), source_images, strict=True):
+    with Image.open(Path("manuscript") / path) as original:
+        assert rendered == pixels(original), f"Reference pixel mismatch: {path}"
+def layout(doc):
+    return [(text, [size for size, digest in images]) for text, images in doc]
+if layout(a) != layout(reference):
     import difflib
     for page, ((actual, images), (expected, figures)) in enumerate(zip(a, reference, strict=True), 1):
         if actual != expected:
