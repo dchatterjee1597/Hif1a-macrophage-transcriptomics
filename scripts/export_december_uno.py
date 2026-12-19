@@ -84,7 +84,15 @@ try:
         index.update()
     doc.store()
     doc.storeToURL(
-        pdf.as_uri(), (prop("FilterName", "writer_pdf_Export"), prop("Overwrite", True))
+        pdf.as_uri(),
+        (
+            prop("FilterName", "writer_pdf_Export"),
+            prop("Overwrite", True),
+            prop("FilterData", uno.Any("[]com.sun.star.beans.PropertyValue", (
+                prop("UseLosslessCompression", True),
+                prop("ReduceImageResolution", False),
+            ))),
+        ),
     )
     print(
         "Field refresh and PDF export completed using pinned LibreOffice 26.2.4:", pdf

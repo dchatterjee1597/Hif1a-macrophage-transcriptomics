@@ -107,6 +107,12 @@ run(
 )
 from pypdf import PdfReader
 from docx import Document
+from PIL import Image
+from hashlib import sha256
+
+
+def pixels(image):
+    return image.size, sha256(image.convert("RGB").tobytes()).hexdigest()
 
 
 def pages(p):
@@ -115,7 +121,7 @@ def pages(p):
         [
             " ".join(page.extract_text().split()),
             [
-                page.images[n.decode()].data
+                pixels(page.images[n.decode()].image)
                 for n in re.findall(rb"(/\S+)\s+Do", page.get_contents().get_data())
             ],
         ]
@@ -130,6 +136,12 @@ def verify_word():
     assert len(descriptions) == 18 and descriptions == [
         s._inline.docPr.get("descr") for s in doc.inline_shapes
     ]
+    paths = re.findall(r"^!\[.*?\]\(([^)]+)\)", source, re.M)
+    for shape, path in zip(doc.inline_shapes, paths, strict=True):
+        rid = shape._inline.graphic.graphicData.pic.blipFill.blip.embed
+        with Image.open(io.BytesIO(doc.part.related_parts[rid].blob)) as embedded:
+            with Image.open(src / path) as original:
+                assert pixels(embedded) == pixels(original), path
     assert len(doc.tables) == 7
     for t, path in zip(doc.tables, re.findall(r"include (\S+) >", source), strict=True):
         raw = (src / path).read_text(encoding="utf8")
@@ -149,6 +161,11 @@ def verify_word():
 verify_word()
 a = pages(base)
 assert len(a) == 37 and sum(len(p[1]) for p in a) == 18
+source_images = re.findall(r"^!\[.*?\]\(([^)]+)\)", (src / "thesis.qmd").read_text("utf8"), re.M)
+for rendered, path in zip((img for _, imgs in a for img in imgs), source_images, strict=True):
+    with Image.open(src / path) as original:
+        assert rendered == pixels(original), f"PDF source pixel mismatch: {path}"
+print("PASS exact source pixels for 18 Word and PDF figures")
 reference = pages(Path("thesis") / base.name)
 if a != reference:
     import difflib
@@ -157,7 +174,7 @@ if a != reference:
             differences = [x for x in difflib.ndiff(expected.split(), actual.split()) if x.startswith(("+ ", "- "))]
             print("Page", page, "text differences", len(differences), ascii(differences[:8]))
         if images != figures:
-            print("Page", page, "image bytes", list(map(len, images)), "expected", list(map(len, figures)))
+            print("Page", page, "image fingerprints", images, "expected", figures)
     raise AssertionError("Rendered page or image drift")
 print("PASS 37 pages, 18 images and seven Word tables")
 if mode == "full":
