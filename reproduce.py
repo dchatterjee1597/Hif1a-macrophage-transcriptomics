@@ -164,7 +164,7 @@ if mode == "full":
         if f.is_file() and f.suffix != ".pdf":
             same(src / f.relative_to("manuscript"), f)
     report("all regenerated display data, table includes and PNGs", checkpoint)
-    # Require a whole numerical or graphics profile, never a file-by-file mixture.
+    # Match each complete group independently, including all its original files.
     for kind, png in (("numerical", False), ("graphics", True)):
         family = {k for k in hosted if k.endswith(".png") == png}
         found = matched & family

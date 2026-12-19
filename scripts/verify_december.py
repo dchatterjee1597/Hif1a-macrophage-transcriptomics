@@ -1,6 +1,7 @@
 """Verify the December thesis against retained model outputs and the final rendering."""
 
-import csv, json, hashlib
+import csv
+import hashlib
 import gzip
 import io
 import json

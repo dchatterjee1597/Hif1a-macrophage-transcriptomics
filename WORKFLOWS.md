@@ -81,7 +81,9 @@ The [orientation summary](history/strand_orientation.tsv) supplies the numerator
 
 ## Acceptance criteria
 
-R analysis subprocesses use the C locale so that gene symbols sort consistently across Windows regions. ### Cross-machine checks
+R analysis subprocesses use the C locale so that gene symbols sort consistently across Windows regions.
+
+### Cross-machine checks
 
 The original Windows reference remains in expected and manuscript/assets. To require this exact local build, set `$env:STRICT_LOCAL='1'` before the full command. Remove that setting to allow the independent Windows runner profile. The frozen route always uses the original figures.
 
