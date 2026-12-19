@@ -29,9 +29,9 @@ uno = "environments/thesis/runtime/App/libreoffice/program/python.exe"
 fit = out / "profiles/modern_factorial"
 
 
-def run(*cmd):
+def run(*cmd, **kwargs):
     print(">", *cmd, flush=True)
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd, check=True, **kwargs)
 
 
 drift = []
@@ -86,7 +86,9 @@ def rows(p):
 
 
 def R(script, *args):
-    run(r, "--vanilla", script, *args)
+    # Windows sorts punctuation and case differently across regional settings.
+    # Use the reference collation for pathway membership lists and tied ranks.
+    run(r, "--vanilla", script, *args, env={**os.environ, "LC_ALL": "C", "LANG": "C"})
 
 
 if mode == "full":
