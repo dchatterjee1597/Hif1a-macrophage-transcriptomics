@@ -34,13 +34,50 @@ def run(*cmd):
     subprocess.run(cmd, check=True)
 
 
+drift = []
+
+
+def compare_rows(left, right, delimiter):
+    import math
+    def read(blob):
+        return csv.reader(io.StringIO(blob.decode("utf8")), delimiter=delimiter)
+    rows_a, rows_b = read(left), read(right)
+    header = next(rows_b)
+    assert next(rows_a) == header, "column mismatch"
+    different, nonnumeric, max_abs, max_rel = 0, 0, 0., 0.
+    example = None
+    for row, (a, b) in enumerate(zip(rows_a, rows_b, strict=True), 2):
+        if a == b:
+            continue
+        for key, x, y in zip(header, a, b, strict=True):
+            if x == y:
+                continue
+            different += 1
+            if example is None:
+                example = row, key, x[:50], y[:50]
+            try:
+                u, v = float(x), float(y)
+                assert math.isfinite(u) and math.isfinite(v)
+            except ValueError:
+                nonnumeric += 1
+                continue
+            max_abs = max(max_abs, abs(u-v))
+            max_rel = max(max_rel, abs(u-v)/max(abs(u), abs(v), 1e-300))
+    print("Cell differences", different, "non-numeric", nonnumeric,
+          "max absolute", max_abs, "max relative", max_rel, "first", ascii(example), flush=True)
+
+
 def same(actual, expected):
     def data(p):
         b = p.read_bytes()
         return gzip.decompress(b) if p.suffix == ".gz" else b
 
-    if data(actual) != data(expected):
-        raise ValueError(f"Drift: {actual} vs {expected}")
+    left, right = data(actual), data(expected)
+    if left != right:
+        print("Drift:", actual, "vs", expected, flush=True)
+        drift.append(str(actual))
+        if actual.suffix in (".csv", ".tsv"):
+            compare_rows(left, right, "," if actual.suffix == ".csv" else "\t")
 
 
 def rows(p):
@@ -72,16 +109,20 @@ if mode == "full":
         same(fit / "tables" / f.stem, f)
     same(fit / "summary.tsv", Path("expected/model_summary.tsv"))
     same(fit / "tables/PCA_selected_genes.tsv", Path("expected/PCA_selected_genes.tsv"))
+    if drift:
+        raise ValueError(f"Model drift in {len(drift)} files")
     print(
         "PASS filter, fitted model, shrinkage, normalisation, VST and PCA", flush=True
     )
     R("scripts/hallmark.R", ".", out, out, out)
     for f in Path("expected").glob("*hallmark*"):
         same(out / "tables" / f.name, f)
+    assert not drift, drift
     print("PASS five Hallmark families and signed ranks", flush=True)
     R("scripts/modern_enrichment.R", ".", out, out)
     for f in Path("expected/go").glob("*.gz"):
         same(out / "enrichment" / f.stem, f)
+    assert not drift, drift
     print("PASS all GO ranks, ORA and GSEA families", flush=True)
     R("scripts/december_analysis.R", ".")
     R("scripts/december_design.R", ".")
@@ -96,6 +137,7 @@ if mode == "full":
     for f in Path("manuscript/assets").rglob("*"):
         if f.is_file() and f.suffix != ".pdf":
             same(src / f.relative_to("manuscript"), f)
+    assert not drift, drift
     print("PASS all regenerated display data, table includes and PNGs", flush=True)
 base = out / "thesis/Hif1a-revised-thesis"
 run(
