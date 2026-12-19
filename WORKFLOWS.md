@@ -6,7 +6,7 @@ This guide accompanies the 19 December 2026 release candidate. Original work is 
 
 Keep additional files outside the checkout. The integrity check rejects extra files except under work, environments, .venv, .git and Python cache directories.
 
-Use a short local writable directory on Windows x64, CPython 3.12.14 with venv and pip, 7-Zip on PATH or in its standard Program Files location, and Times New Roman. Start from the repository root in PowerShell. Do not activate a pre-existing R or Python environment.
+Use a short local writable directory on Windows x64, CPython 3.12 with venv and pip (3.12.14 locally, 3.12.10 on the GitHub Windows runner), 7-Zip on PATH or in its standard Program Files location, and Times New Roman. Start from the repository root in PowerShell. Do not activate a pre-existing R or Python environment.
 
 ### Direct installation
 

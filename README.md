@@ -38,7 +38,7 @@ The model assumes independent libraries because animal identifiers were unavaila
 
 ## Reproduce locally
 
-Authorised reviewers need Windows x64, Python 3.12.14, 7-Zip and Times New Roman. Keep extra files outside the checkout or in work. The integrity check rejects unlisted files.
+Authorised reviewers need Windows x64, Python 3.12, 7-Zip and Times New Roman. Keep extra files outside the checkout or in work. The integrity check rejects unlisted files.
 
 Follow the [installation and workflow guide](WORKFLOWS.md). Dependencies are downloaded from upstream providers and checked against locked hashes. Run either or both commands from the repository root in Windows PowerShell.
 
