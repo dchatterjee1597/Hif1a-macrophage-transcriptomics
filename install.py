@@ -1,4 +1,5 @@
 """Clean Windows installation. Only archives matching the pinned hashes are used."""
+import time, urllib.error, http.client
 import os, sys, hashlib, json, shutil, subprocess, zipfile, urllib.request
 from pathlib import Path
 
@@ -26,6 +27,31 @@ if len(lock)!=85 or set(lock)!=set(json.loads(Path('archives.json').read_text())
 render_only = '--render-only' in sys.argv
 if render_only:
     lock={k:v for k,v in lock.items() if k.startswith(('quarto-','LibreOfficePortable_'))}
+def download(url, part):
+    # Keep the archive path and digest fixed across CRAN mirrors.
+    from urllib.parse import urlsplit
+    parsed = urlsplit(url)
+    sources = [url]
+    if parsed.hostname in ('cloud.r-project.org', 'cran.r-project.org'):
+        sources.extend('https://' + host + parsed.path for host in (
+            'cran.rstudio.com', 'cran.stat.auckland.ac.nz', 'cran.ma.imperial.ac.uk'
+        ))
+    else:
+        sources *= 3
+    for attempt, source in enumerate(sources):
+        if attempt:
+            print('Retrying from', urlsplit(source).hostname, flush=True)
+            time.sleep(3 ** attempt)
+        try:
+            with urllib.request.urlopen(source, timeout=180) as stream, part.open('wb') as out:
+                shutil.copyfileobj(stream, out)
+            return
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as exc:
+            print('Transfer failed:', str(exc), flush=True)
+            if attempt == len(sources) - 1:
+                raise
+
+
 for name,(digest,url) in lock.items():
     f = cache/name
     if not f.exists():
@@ -34,8 +60,7 @@ for name,(digest,url) in lock.items():
         import tempfile
         with tempfile.TemporaryDirectory(dir=cache) as stage:
             part=Path(stage)/name
-            with urllib.request.urlopen(url,timeout=180) as stream, part.open('xb') as out:
-                shutil.copyfileobj(stream,out)
+            download(url, part)
             with part.open('rb') as stream:
                 if hashlib.file_digest(stream,'sha256').hexdigest()!=digest:
                     sys.exit('Downloaded archive checksum mismatch: '+name)

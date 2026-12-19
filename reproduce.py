@@ -149,7 +149,17 @@ def verify_word():
 verify_word()
 a = pages(base)
 assert len(a) == 37 and sum(len(p[1]) for p in a) == 18
-assert a == pages(Path("thesis") / base.name), "Rendered page or image drift"
+reference = pages(Path("thesis") / base.name)
+if a != reference:
+    import difflib
+    for page, ((actual, images), (expected, figures)) in enumerate(zip(a, reference, strict=True), 1):
+        if actual != expected:
+            differences = [x for x in difflib.ndiff(expected.split(), actual.split()) if x.startswith(("+ ", "- "))]
+            print("Page", page, "text differences", len(differences), ascii(differences[:8]))
+        if images != figures:
+            print("Page", page, "image bytes", list(map(len, images)), "expected", list(map(len, figures)))
+    raise AssertionError("Rendered page or image drift")
+print("PASS 37 pages, 18 images and seven Word tables")
 if mode == "full":
     run(sys.executable, "-B", "scripts/verify_december.py")
 print("PASS", mode, base.with_suffix(".pdf"))
