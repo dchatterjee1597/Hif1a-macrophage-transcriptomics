@@ -21,7 +21,7 @@ python -B install.py
 
 For a document-only installation use python -B install.py --render-only instead of install.py, then run only the frozen command. This omits R and the analytical libraries.
 
-[Direct downloads](network.json) pin 85 archives by SHA-256. On transfer errors the installer retries with a delay. For CRAN it can use the same path on cran.rstudio.com, cran.stat.auckland.ac.nz or cran.ma.imperial.ac.uk. Every source must satisfy the original digest. The R installer uses the historical CRAN release directory. The Bioconductor mirror supplies 21 byte-identical files. Dated Posit snapshots provide 52 different builds of the original package versions. The R inventory records the original build dates. Version checks apply to both sets. Keep their caches separate. A hash mismatch stops installation. Do not accept a substituted version or edit a hash to bypass a failure.
+[Direct downloads](network.json) pin 85 archives by SHA-256. On transfer errors the installer retries with a delay. For CRAN it can use the same path on cran.rstudio.com, cran.stat.auckland.ac.nz or cran.ma.imperial.ac.uk. Every source must satisfy the original digest. The R installer uses the historical CRAN release directory. For the 21 Bioconductor files the installer tries the TU Dortmund mirror, bioconductor.org and then the pinned Posit URL. Dated Posit snapshots provide 52 different builds of the original package versions. The R inventory records the original build dates. Version checks apply to both sets. Keep their caches separate. A hash mismatch stops installation. Do not accept a substituted version or edit a hash to bypass a failure.
 
 ### Private recovery
 

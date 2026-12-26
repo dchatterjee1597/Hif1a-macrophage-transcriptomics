@@ -36,6 +36,9 @@ def download(url, part):
         sources.extend('https://' + host + parsed.path for host in (
             'cran.rstudio.com', 'cran.stat.auckland.ac.nz', 'cran.ma.imperial.ac.uk'
         ))
+    elif parsed.hostname == 'bioconductor.posit.co':
+        sources = ['https://bioconductor.statistik.tu-dortmund.de' + parsed.path,
+                   'https://bioconductor.org' + parsed.path, url]
     else:
         sources *= 3
     for attempt, source in enumerate(sources):
