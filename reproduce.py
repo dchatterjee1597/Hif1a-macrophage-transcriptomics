@@ -38,7 +38,7 @@ import hashlib
 import json
 
 hosted = json.loads(Path("expected/hosted-sha256.json").read_text())
-assert len(hosted) == 66
+assert len(hosted) == 99
 matched = set()
 drift = []
 
@@ -157,15 +157,6 @@ if mode == "full":
         if f.is_file() and f.suffix != ".pdf":
             same(src / f.relative_to("manuscript"), f)
     report("all regenerated display data, table includes and PNGs", checkpoint)
-    # Match each complete group independently, including all its original files.
-    for kind, png in (("numerical", False), ("graphics", True)):
-        family = {k for k in hosted if k.endswith(".png") == png}
-        found = matched & family
-        if found and (found != family or os.getenv("STRICT_LOCAL") == "1"):
-            raise ValueError(f"{kind} profile incomplete or forbidden: {sorted(family - found)}")
-        print(kind, "profile:", "hosted" if found else "local", len(found), "alternate hashes")
-    if drift:
-        raise ValueError(f"Reference comparisons failed for {len(drift)} files: {drift}")
     R("scripts/editorial_figures.R",".")
     R("scripts/editorial_diagnostics.R")
     sys.path.insert(0,str(root/"scripts"))
@@ -175,8 +166,15 @@ if mode == "full":
         if f.is_file():
             actual=src/f.relative_to("manuscript")
             same(actual,f)
+    # Match each complete group independently, including all its original files.
+    for kind, png in (("numerical", False), ("graphics", True)):
+        family = {k for k in hosted if k.endswith(".png") == png}
+        found = matched & family
+        if found and (found != family or os.getenv("STRICT_LOCAL") == "1"):
+            raise ValueError(f"{kind} profile incomplete or forbidden: {sorted(family - found)}")
+        print(kind, "profile:", "hosted" if found else "local", len(found), "alternate hashes")
     if drift:
-        raise ValueError(f"Edition reference differences: {drift}")
+        raise ValueError(f"Reference comparisons failed for {len(drift)} files: {drift}")
     print("PASS new diagnostics and editorial graphics")
 run(sys.executable, "-B", "scripts/build_december.py", mode)
 base = out / "thesis/Hif1a-revised-thesis"
