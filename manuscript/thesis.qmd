@@ -1,9 +1,6 @@
 ---
-title: "Hif1a genotype and the transcriptional response to LPS in mouse macrophages"
-subtitle: "Metabolic and inflammatory responses after 18 hours of stimulation"
+title: "A Bioinformatics Study of the Transcriptional Response of the Hif1a Genotype on LPS-Activated Mouse Macrophages"
 author: "Debaditya Chatterjee"
-date: "18 December 2026"
-date-format: "D MMMM YYYY"
 lang: en-GB
 bibliography: references.json
 csl: harvard.csl
@@ -20,253 +17,271 @@ execute:
   enabled: false
 ---
 
-**Guide to the figures**
-
-**Study design and data quality**
-
-@fig-design and @fig-workflow trace the four groups from the public archive to gene counts. @fig-alignment compares mapping across libraries. The underlying read totals appear in @tbl-alignment.
-
-**From expression to response**
-
-@fig-pca and @fig-heatmap show variation across samples. @fig-de and @fig-volcano compare the scale and strength of the estimated differences. @fig-interaction asks how the response to LPS changes with genotype.
-
-**From signatures to genes**
-
-@fig-hallmark summarises the three focal signatures. @fig-hypoxia-curves, @fig-glycolysis-curves and @fig-inflammatory-curves trace their positions in the ranked results. @fig-overlap measures common membership. @fig-hypoxia-drivers, @fig-glycolysis-drivers and @fig-inflammatory-drivers connect effect estimates to individual samples.
-
-**Sensitivity to annotation**
-
-@fig-go-sensitivity compares analysis choices. @fig-go shows the most strongly enriched biological processes among transcripts lower in the conditional knockout under LPS.
-
 # Abstract {.unnumbered}
 
-Macrophages adapt their metabolism as they respond to bacterial products. HIF-1α regulates transcription in response to oxygen availability and inflammatory signals. Does loss of Hif1a change the magnitude of the response to lipopolysaccharide (LPS), or do the two genotypes already differ before stimulation? I examined twelve bulk RNA-sequencing libraries from mouse bone-marrow-derived macrophages in GSE131364. Each genotype contributed three control libraries and three libraries after 18 hours of LPS exposure.
+When macrophages encounter a bacterial product such as lipopolysaccharide (LPS), they change how they use nutrients as they mount an inflammatory response. The transcription factor HIF-1α helps coordinate these processes. To understand how the gene encoding this protein, Hif1a, relates to the response, I compared gene expression in mouse macrophages from a conditional Hif1a knockout and a control genotype.
 
-I fitted a negative-binomial model with genotype, treatment and their interaction. Donor matching across conditions was unavailable, so the model treats libraries as independent. At a Benjamini–Hochberg adjusted P value below 0.05, 6,544 genes differed between genotypes under LPS and 3,926 showed evidence of a genotype-dependent response. Tests requiring an absolute log2 effect greater than one identified 191 and 78 genes, respectively.
+The starting point of each culture proved important. Using twelve RNA-sequencing libraries from bone-marrow-derived macrophages, I compared the two genotypes under resting conditions and after 18 hours of LPS exposure. I then asked how far expression had changed from each genotype’s own baseline. This comparison revealed two distinct ways in which a difference between stimulated cultures could arise.
 
-The chemokine gene Cxcl5 illustrates the distinction. Expression rose in both genotypes, by an estimated 6.83 log2 units in WT and 3.96 in conditional knockouts. In contrast, Ccrl2 expression was lower in knockouts before stimulation and rose by nearly identical amounts in the two groups. The stimulated difference in Ccrl2 therefore largely reflects the starting expression levels.
+For example, the knockout macrophages already expressed less Ccrl2 at rest, and expression rose by almost the same proportion in both groups after stimulation. The chemokine gene Cxcl5 followed a different course. Although both groups increased its expression, the increase was considerably smaller in the knockout, widening the gap between them.
 
-Hypoxia and glycolysis signatures showed relatively lower expression in the conditional knockout under LPS, with many of the same genes contributing to both signatures. Inflammatory genes showed positive enrichment after LPS in both genotypes despite a negative interaction enrichment score. Together these findings suggest a selective shift in the macrophage transcriptional response. Mixed read preprocessing and unstranded counting limit the precision of that interpretation. Functional measurements would be needed to establish changes in glycolytic flux or cytokine release.
+Across the transcriptome, both genotypes mounted a strong inflammatory response. The clearest coordinated differences involved overlapping groups of genes associated with hypoxia and glycolysis, whose expression was relatively lower in the knockout after stimulation. Taken together, these patterns suggest that Hif1a genotype influences the balance of metabolic and inflammatory responses even as both groups respond vigorously to LPS.
 
 {{< pagebreak >}}
 
-# Introduction and aims
+# Introduction & Objectives
 
 ## Macrophages and the biological question {#sec-background}
 
-Macrophages participate in host defence, tissue maintenance and responses to injury. Their behaviour depends on the tissue and stimulus, and cultured bone-marrow-derived macrophages provide an experimentally tractable system for studying specific responses. LPS is a bacterial component used to stimulate inflammatory signalling in such cultures. The present question concerns a defined genotype and stimulus comparison, rather than a comprehensive classification of macrophage states. Twelve bulk samples at one time point cannot resolve all the cell states, temporal phases or tissue contexts encompassed by macrophage biology.
+Macrophages help maintain tissues, respond to injury and defend the host against infection. Each of these activities places different demands on the cell, linking the signals a macrophage receives to the way it uses nutrients. One way to study that link is to expose bone-marrow-derived macrophages to lipopolysaccharide (LPS), a component of the bacterial outer membrane that stimulates inflammatory signalling. In culture, the response to a defined dose of LPS can be examined against expression in resting cells of the same genotype.
 
-HIF-1 is an oxygen-responsive transcription-factor complex containing an α subunit encoded by Hif1a and a β partner. Its biochemical identity and oxygen responsiveness were established through experimental studies of the complex [@wang1995]. The gene symbol Hif1a is used here for mouse transcript-level measurements, while HIF-1α denotes the protein. This distinction matters because RNA abundance is not a direct measurement of protein stabilisation or transcription-factor activity.
+A link between metabolism and inflammation first becomes apparent in the biology of hypoxia-inducible factor 1 (HIF-1). Early biochemical studies characterised HIF-1 as an oxygen-responsive transcription factor composed of an α and a β subunit [@wang1995]. In mice, the Hif1a gene encodes the α subunit, HIF-1α. The distinction between the gene and its protein product is particularly useful here because the experiment follows changes in RNA abundance across the transcriptome.
 
-Experimental deletion studies demonstrated a requirement for HIF-1α in several myeloid inflammatory functions [@cramer2003]. This provides a biological rationale for comparing Hif1a-associated genotypes, but it does not establish that every transcript differing between those groups is a direct HIF target. Changes can follow indirect signalling, altered metabolism or differences in cellular composition and state.
+The relevance of HIF-1α to host defence extends beyond its role in the response to oxygen availability. Deletion experiments showed that several inflammatory functions of myeloid cells depend on HIF-1α [@cramer2003], raising the question of how this dependence is reflected in the genes that macrophages express during activation.
 
-Work in LPS-activated macrophages connected succinate accumulation, HIF-1α and IL-1β regulation [@tannahill2013]. A separate study linked pyruvate kinase M2 to HIF-1α activity and inflammatory metabolic programming [@palsson2015]. These experiments motivate investigation of glycolytic and inflammatory transcripts. Their metabolic and protein measurements are external biological context; the RNA-sequencing data analysed here do not independently reproduce those assays.
+Studies of LPS-activated macrophages offer two routes through which metabolism and inflammatory signalling may converge. One linked the accumulation of succinate to HIF-1α and the regulation of interleukin-1β (IL-1β) [@tannahill2013]. Another implicated pyruvate kinase M2 in HIF-1α activity and the metabolic changes accompanying inflammation [@palsson2015]. These findings give a reason to examine the expression of glycolytic enzymes alongside that of inflammatory mediators such as Il1b.
 
-The HIF-1α–PDK1 axis has also been investigated in macrophage glycolysis and migration under hypoxic conditions [@semba2016]. This makes Pdk1 a relevant gene to examine, while differences in stimulus and experimental setting prevent direct transfer of a functional conclusion to the present LPS experiment. The analysis therefore distinguishes a literature-motivated question from findings established by these counts.
+A related line of work in hypoxic macrophages linked the HIF-1α–PDK1 axis to glycolysis and migration [@semba2016]. Together, these studies guided the choice of three gene expression signatures for the present analysis, covering hypoxia, glycolysis and the inflammatory response. Examining genes such as Pdk1 within those signatures provides a way to connect a broad shift in expression to the individual transcripts that contribute to it.
 
 ## Study design and interpretive framework
 
-The study compares Lyz2Cre macrophages (WT, the Cre-bearing comparator) with Lyz2Cre Hif1a floxed macrophages (conditional KO). The control and LPS arms of GSE131364 [@geo2019] form a two-by-two experiment. The unstimulated cultures establish the baseline for each genotype.
+The control and LPS arms of the public RNA-sequencing series GSE131364 [@geo2019] bring these questions together in a two-by-two design (@fig-design). The experiment compares macrophages from Lyz2Cre mice, the Cre-bearing comparator referred to here as wild type (WT), with those from Lyz2Cre Hif1a floxed mice, the conditional knockout (KO). For each genotype, the unstimulated cultures provide a baseline against which to measure the response after 18 hours of LPS exposure.
 
-A genotype comparison under LPS answers whether the two stimulated groups differ. An interaction comparison asks whether their changes from control to LPS differ. These questions are related but not interchangeable: a stimulated difference may partly reflect a difference already present at baseline. A gene significant in one within-genotype comparison and nonsignificant in another has not, on that basis alone, demonstrated an interaction. The factorial model tests this difference directly.
+Measuring expression in all four groups makes it possible to ask two related questions. How different are the genotypes after stimulation, and how much of that difference emerged during the response to LPS? The first question calls for a comparison of the stimulated cultures. The second requires an estimate of the response within each genotype and a direct comparison of those responses, known as the genotype-by-treatment interaction.
 
-![The two-by-two experimental design. Three libraries represent each group; the labels do not imply pairing of mice across conditions. The interaction compares the two genotype-specific LPS responses.](assets/figures/design.png){#fig-design width=6.2in}
+![The two-by-two experimental design. Three libraries represent each group. The interaction compares the two genotype-specific LPS responses.](edition/figures/design.png){#fig-design width=6.2in}
 
 A difference between the two control groups can persist after stimulation even when LPS induces the same proportional change in both genotypes. Conversely, similar expression after stimulation can conceal different responses if the groups start from different baselines.
 
 ## Objectives
 
-I first estimated how Hif1a genotype relates to expression before and after LPS stimulation. I then tested whether the change following stimulation differs between genotypes. To interpret these differences, I examined the distribution of hypoxia, glycolysis and inflammatory-response genes across the genome-wide rankings and traced the strongest signals to individual genes and libraries.
+My first objective was to estimate the differences between genotypes at rest and after stimulation, then use the interaction to identify genes whose response to LPS varied with genotype. To understand how these individual differences fit together, I examined where members of the three focal signatures fell in genome-wide rankings and traced their contributions back to expression in each of the twelve libraries.
 
-A secondary objective was to determine how much the discovery lists depend on the effect size under test, the expression filter and the choice of annotation background.
+A second objective arose from the way these rankings are translated into lists of genes and biological processes. I examined how the size and composition of the lists changed with the expression filter, the magnitude of the effect being tested and the choice of annotation background.
 
 # Methods
 
 ## RNA sequencing and read processing {#sec-hpc}
 
-I selected the control and LPS arms of GSE131364 from the NCBI Gene Expression Omnibus. The investigators cultured mouse bone-marrow-derived macrophages and exposed the treatment groups to 100 ng/ml LPS for 18 hours. Sequencing used an Illumina HiSeq 2500. The twelve selected runs consist of single-end reads [@geo2019; @sample2021].
+I selected the twelve single-end sequencing runs corresponding to the control and LPS arms of GSE131364 in the NCBI Gene Expression Omnibus (GEO). The investigators cultured mouse bone-marrow-derived macrophages, exposed the treatment groups to 100 ng/ml LPS for 18 hours and sequenced the libraries on an Illumina HiSeq 2500 [@geo2019; @sample2021].
 
-I processed the sequencing data on the University of Birmingham’s BlueBEAR computing cluster. FastQC assessed read quality. The workflow used Trim Galore for adapter and quality trimming, STAR for alignment [@dobin2013] and featureCounts for gene-level quantification [@liao2014]. I used RStudio Server for downstream analysis.
+On the University of Birmingham’s BlueBEAR computing cluster, I used FastQC to assess the reads before alignment. The processing workflow included adapter and quality trimming with Trim Galore, alignment to the mouse genome with STAR [@dobin2013] and gene-level quantification with featureCounts [@liao2014]. I then used RStudio Server to analyse the resulting count matrix (@fig-workflow).
 
-The unit of analysis changes at the counting step. STAR reports how many input reads align uniquely to the genome. FeatureCounts assigns reads overlapping annotated exons to genes. A read can map uniquely without contributing to a gene count. Consequently, the mapping percentages and the column totals of the count matrix describe different stages of processing.
+To follow each library through this workflow, I recorded both the proportion of input reads that STAR aligned uniquely and the number that featureCounts assigned to genes through overlap with annotated exons. A uniquely aligned read may fall outside these exons, so the two summaries describe successive stages in the conversion of reads to gene counts.
 
-![Processing of the twelve libraries. Each column of the integer count matrix corresponds to one library. The statistical workflow starts at this matrix.](assets/figures/workflow.png){#fig-workflow width=6.2in}
+![Processing of the twelve libraries. Each column of the integer count matrix corresponds to one library. The statistical workflow starts at this matrix.](edition/figures/workflow.png){#fig-workflow width=6.2in}
 
 ## Sample identity and quality control {#sec-samples}
 
-I matched the read headers to the deposited run, sample and BioSample identifiers (@tbl-samples). One filename for KO control 3 carried SRR9074429, the accession of WT control 3. The read header and archive metadata identify the KO library as SRR9074432. Supplement S1 records this exception.
+I traced each column of the matrix back to the reads by matching header information to the deposited run, sample and BioSample identifiers (@tbl-samples). This check resolved a discrepancy in the filename for KO control 3, which carried the accession of WT control 3 (SRR9074429). Both the read header and the archive metadata identified the KO library as SRR9074432. Supplement S1 records the correction.
 
-{{< include assets/tables/samples.qmd >}}
+{{< include edition/tables/samples.qmd >}}
 
-GEO reports three mice per genotype [@geo2019]. WT denotes the Cre-bearing comparator. KO denotes the conditional genotype recorded by the depositors. The twelve libraries represent four groups of three, but the available records do not establish which cultures shared a donor across treatments. I therefore fitted an unpaired model treating libraries as independent. Replicate numbers do not establish mouse identity. No verified batch covariate was available.
+GEO reports three mice per genotype [@geo2019]. I organised the twelve libraries into four groups of three according to the deposited genotype and treatment labels, using replicate numbers to identify libraries within each group. The unpaired model treats the libraries as independent observations.
 
-The library record describes Illumina TruSeq Stranded Total RNA and 100-base single-end sequencing [@sample2021]. Dividing archived bases by reads gives 76 bases per read for every selected run. The reason for the discrepancy is unknown. The depositors used mm10 and Cufflinks. This analysis uses GRCm39 with NCBI Annotation Release 109.
+The sample record describes Illumina TruSeq Stranded Total RNA libraries with 100-base single-end sequencing [@sample2021], while the ratio of archived bases to reads gives 76 bases per read for all twelve runs. I used this observed length as the reference for checking the alignment logs. The depositors analysed the data with mm10 and Cufflinks, whereas my workflow used GRCm39 and NCBI Annotation Release 109.
 
 FastQC 0.11.9 reports separate assessments for base quality, sequence composition, duplication and adapter content. I compared STAR 2.7.2b input totals and mean read lengths with the corresponding archive records. FeatureCounts 2.0.1 summarised exon-overlapping reads by gene using unstranded counting.
 
-WT control libraries 1 and 2 have exactly the archived read totals and a mean input length of 76 bases in the STAR logs. The remaining ten libraries have fewer reads and mean input lengths of 74 or 75 bases, consistent with trimming. These comparisons support an inference about preprocessing but do not identify every trimming parameter.
+WT control libraries 1 and 2 have exactly the archived read totals and a mean input length of 76 bases in the STAR logs. The remaining ten libraries have fewer reads and mean input lengths of 74 or 75 bases, consistent with trimming.
 
 ## Gene counts and expression filters {#sec-counts}
 
-I checked that the twelve columns represented distinct libraries. One export duplicated the first two WT control columns. The featureCounts table used here contains distinct controls, with the same values across the other ten libraries as in the duplicate-containing export.
+Before filtering genes, I compared the columns of the available count exports. In one export the first two WT controls had identical values. I used the featureCounts table in which those controls were distinct and verified agreement across the remaining ten libraries.
 
-The matrix contains 40,840 genes. Importing counts directly from featureCounts preserved six genes with missing values in a spreadsheet derivative (Dst, Neb, Ttn, Syne1, Mycbp2 and Huwe1). Each had at least ten reads in all twelve libraries.
+Reading the 40,840 gene rows directly from featureCounts also preserved Dst, Neb, Ttn, Syne1, Mycbp2 and Huwe1, six genes with missing entries in a spreadsheet copy. All six had at least ten reads in every library, making it possible to examine the effect of their omission separately from the choice of expression filter.
 
-To assess sensitivity to low expression, I compared two inclusion rules. A strict total above 45 reads across all libraries selects 17,370 genes and excludes 41 genes exactly at the boundary. Excluding the six genes mentioned above gives a 17,364-gene comparison set.
+I began by reconstructing the earlier filter, which required a total strictly above 45 reads across the twelve libraries. Of the genes in the matrix, 17,370 passed this rule and 41 lay exactly on its boundary. Removing the six genes affected by the spreadsheet conversion from the retained set gave the earlier comparison set of 17,364 genes.
 
-For the main analysis I required at least ten reads in at least three libraries. This rule allows expression confined to one experimental group and limits the influence of high counts in a single library. It selects 16,142 genes. I kept genes with missing test results in the output and report each test’s eligible denominator separately.
+For the main analysis I wanted to retain genes expressed predominantly in a single experimental group while limiting the influence of an unusually high count in one sample. I therefore required at least ten reads in at least three libraries, which retained 16,142 genes. I kept all of these rows in the output and calculated the eligible denominator separately for each statistical test.
 
 ## Differential expression and interaction inference {#sec-model}
 
 I fitted a negative-binomial model in DESeq2 1.52.0 [@love2014; @deseqdocs2026] using R 4.6.1 and Bioconductor 3.23. The design was `~ genotype * treatment`, with WT and control as reference levels. I estimated size factors by the median-of-ratios method, fitted a parametric dispersion trend and used Wald tests without a coefficient prior. Sensitivity analyses also used R 4.1.1 and DESeq2 1.34.0.
 
-Five contrasts are reported: KO versus WT at control, KO versus WT under LPS, LPS versus control within WT, LPS versus control within KO, and the genotype-by-LPS interaction. The interaction is the difference between log-scale treatment effects: (KO LPS − KO control) − (WT LPS − WT control). It is also the difference between the LPS and control genotype effects. Both numerical identities were checked in the analysis.
+Dispersion describes how much the counts for a gene vary around the fitted means beyond the variation expected under a Poisson model. To examine how this variation depended on abundance, I plotted the initial estimate for each gene against its mean normalised count across the twelve libraries. I overlaid the fitted trend and the final estimates used for inference. DESeq2 draws the gene-wise estimates towards the trend, retaining the individual estimates for genes with unusually high dispersion.
 
-A negative interaction means that the estimated log-scale response to LPS is less positive, or more negative, in KO than WT. It does not by itself mean that KO abundance is lower under LPS. Baseline expression must also be considered. A positive interaction likewise does not require higher KO abundance in the stimulated group. This distinction guides both the results and the driver-effect figures.
+From this single fit I estimated five contrasts. Two compare KO with WT, first at baseline and then under LPS, while another two compare LPS with control within WT and within KO. The fifth contrast, the interaction, subtracts the WT response from the KO response on the log2 scale. I verified that (KO LPS − KO control) − (WT LPS − WT control) gave the same estimate as subtracting the baseline genotype difference from the stimulated genotype difference.
 
-Ordinary tests use a zero-effect null. Separate effect-threshold tests ask whether the absolute log2 effect exceeds 1. Both use an adjusted P threshold below 0.05, with Benjamini–Hochberg adjustment in the corresponding result family [@benjamini1995]. An effect-threshold test is not an ordinary test followed by a two-fold filter. I compared the implementations of this threshold test using `greaterAbs2014` and `greaterAbs` on the same fitted model.
+This equivalence makes the sign of the interaction easier to interpret. A negative estimate places the KO response below the WT response on the log2 scale, whether that reflects a smaller increase or a larger decrease. Adding the interaction to the baseline genotype difference recovers the difference between the stimulated groups.
 
-The independent-filtering optimisation uses the stated alpha for each hypothesis. Consequently, the number of genes with nonmissing adjusted P values can differ between contrasts. P-value eligibility and BH-result eligibility are reported separately. A missing adjusted P value is not evidence that a gene has no biological effect.
+I assessed each contrast against two hypotheses. The ordinary Wald test asks whether the effect differs from zero, while the effect-threshold test asks whether its absolute magnitude exceeds one log2 unit, corresponding to a twofold change. For each family I used the Benjamini–Hochberg (BH) procedure [@benjamini1995] to control the false discovery rate (FDR) at 5%, retaining genes with a BH-adjusted P value below 0.05. To isolate the influence of the threshold test itself, I applied both the `greaterAbs2014` and `greaterAbs` implementations to the same fitted model.
 
-Unshrunken maximum likelihood estimates (MLEs), standard errors, Wald statistics and probabilities remain the inference record. ashr-shrunken fold changes are separate presentation derivatives based on empirical Bayes effect estimation [@stephens2017]. In driver plots, nominal 95% Wald intervals are calculated as the unshrunken estimate ± 1.96 standard errors. They are not simultaneous or multiplicity-adjusted intervals and are not intervals around the shrunken estimates.
+DESeq2 optimises independent filtering at the specified significance level for each hypothesis. As a result, the number of genes entering BH adjustment can vary across contrasts even when they begin with the same count matrix. I report the number with a P value and the number with an adjusted P value separately.
+
+For inference I retained the unshrunken maximum likelihood estimates (MLEs) together with their standard errors, Wald statistics and P values. The effect plots show nominal 95% Wald intervals extending 1.96 standard errors on either side of each MLE. For ranking genes for display, I also calculated shrunken fold changes using the empirical Bayes method implemented in ashr [@stephens2017].
 
 ## Exploratory visualisation {#sec-exploration}
 
-I applied the variance-stabilising transformation (VST) with `blind=FALSE` and ranked genes by variance, breaking ties by gene identifier. Principal component analysis (PCA) used the 500 most variable genes. The scores and fractions of variance explained refer to this same matrix.
+I applied the variance-stabilising transformation (VST) with `blind=FALSE` and ranked genes by variance, breaking ties by gene identifier. Principal component analysis (PCA) used the 500 most variable genes. I divided the variance of each component by the sum across all components to produce a scree plot, then plotted the sample scores for the first two components from the same analysis.
 
-A heatmap displays the first thirty genes from the deterministic LPS-genotype discovery ranking: adjusted P ascending, absolute shrunken effect descending, then gene identifier. It uses row-standardised VST expression across the twelve samples. Its colour scale represents relative expression within each gene. It does not represent absolute read abundance, fold change, a correlation coefficient or a bounded quantity necessarily confined to −1 and +1.
+To examine the genes that most clearly distinguished the stimulated groups, I ordered the discoveries by increasing adjusted P value, then decreasing absolute shrunken effect, breaking remaining ties by gene identifier. For the first thirty genes I centred and scaled the transformed values within each row across all twelve samples. The resulting heatmap therefore shows where each sample lies relative to that gene’s own expression distribution.
 
-Individual-gene plots use DESeq2 normalised counts displayed as log2(count + 1), with all samples shown. Group means of the displayed log-counts are connected for readability. The lines connect group summaries, not paired animals. Volcano plots use unshrunken effect estimates and ordinary P values on the vertical axis, with colour determined by BH-adjusted significance; the displayed vertical value is capped at 100 and missing P values are omitted from the display.
+For individual genes I plotted every sample on the log2(normalised count + 1) scale using DESeq2 normalisation and connected the group means of these transformed values within each genotype. The genome-wide volcano plots in Figures 7a and 7b extend the comparison across genes by placing the unshrunken effect on the horizontal axis and −log10 of the ordinary P value on the vertical axis. I capped the latter at 100 and coloured points according to their BH-adjusted significance.
 
 ## Functional enrichment and method sensitivity {#sec-enrichment}
 
-Gene Ontology describes annotated functions and processes, rather than measurements of their activity [@ashburner2000]. I tested Gene Ontology (GO) biological process (BP) terms for overrepresentation using the upper tail of the hypergeometric distribution. I split ordinary discoveries at Benjamini–Hochberg (BH) adjusted P < 0.05 by direction within each contrast. The analysis used org.Mm.eg.db 3.23.0 and GO.db 3.23.1, with version 3.14.0 of both packages for the sensitivity analysis. Exact symbol mappings and combined GOALL memberships are exported by the full analysis; each input symbol contributes once. The universe comprises mappable genes eligible for the corresponding adjusted DE result. All BP terms meeting the 10–500-member size rule enter BH adjustment, including terms with zero overlap. Complete results precede any display shortlist. This preserves the distinction between input-gene count, annotated set size and sequencing read count.
+I used two complementary approaches to relate expression changes to biological processes. The first asks whether a list of discoveries contains more genes annotated to a Gene Ontology (GO) biological process (BP) than expected by chance [@ashburner2000]. For each contrast I separated the ordinary discoveries at BH-adjusted P < 0.05 by direction and evaluated each list using the upper tail of the hypergeometric distribution.
 
-For the GO sensitivity analysis, I held a list of 130 genes with lower expression in KO under LPS fixed and varied the background, annotation release and adjustment family. The overlap-only policy follows the clusterProfiler analysis [@wu2021]. The complete-family policy also includes eligible terms with no overlap.
+The background comprised mappable genes eligible for adjustment in the corresponding differential expression analysis. I matched symbols exactly and combined GOALL memberships so that each symbol contributed once per term. Using org.Mm.eg.db 3.23.0 and GO.db 3.23.1, I included every BP term with 10–500 background members in BH adjustment, including terms with zero overlap. To examine how these choices affected the results, I held a list of 130 genes lower in KO under LPS fixed while varying the background, annotation release (including version 3.14.0 of both packages) and adjustment family. The overlap-only policy follows the clusterProfiler analysis [@wu2021].
 
-Curated enrichment uses the unchanged MSigDB 2026.1.Mm mouse MH GMT. The collection is an orthology-mapped version of human Hallmarks, not an independently measured mouse experiment [@liberzon2015; @msigdb2026]. Each contrast ranks every gene with a finite ordinary signed Wald statistic and nonmissing P value, without requiring GO mapping. There are 16,138 ranked genes. Of 50 supplied sets, 49 meet the 15–500 ranked-member limit. PANCREAS_BETA_CELLS has 13 eligible members and is untested.
+The second approach follows members of a gene set across the entire ranking [@subramanian2005]. I ranked the 16,138 genes with finite signed Wald statistics and available ordinary P values in each contrast, independently of their GO annotations. I used the MSigDB 2026.1.Mm mouse MH collection, supplied in GMT format, which maps human Hallmark signatures to mouse orthologues [@liberzon2015; @msigdb2026]. Of the 50 sets, 49 contained the required 15–500 ranked members. PANCREAS_BETA_CELLS contained 13.
 
-The fgsea 1.38.0 multilevel analysis specifies seed 61008, `eps=1e-10`, `sampleSize=101`, `nPermSimple=10000` and one process [@fgsea2026]. Ranked enrichment assesses concentration of set members within a gene ranking [@subramanian2005]. All 49 eligible sets enter per-contrast BH adjustment, yielding 245 tests across five contrasts. An across-contrast adjustment is supplied as a labelled sensitivity. Numerical floor estimates, leading edges and membership eligibility remain explicit; a value at the floor is not an exact estimate of an arbitrarily smaller probability.
+I ran the multilevel algorithm in fgsea 1.38.0 [@fgsea2026] in a single process with seed 61008, `eps=1e-10`, `sampleSize=101` and `nPermSimple=10000`. The primary BH adjustment covered all 49 eligible sets within each contrast. I also adjusted across the full 245 tests to examine sensitivity to the choice of family and flagged estimates at the numerical floor.
 
 ## Genes contributing to pathway enrichment {#sec-drivers}
 
-The normalised enrichment score (NES) scales the running enrichment statistic using its null distribution. A positive score indicates concentration towards larger signed Wald statistics and a negative score towards smaller ones. The leading edge comprises members up to the positive peak or from the negative trough towards the bottom of the ranked list. These genes contribute to the observed enrichment. The term “driver” describes that statistical contribution without implying causality.
+As the analysis moves down the ranked list, the running enrichment score rises when it encounters a member of the signature and falls between members. Scaling the enrichment statistic against its null distribution gives the normalised enrichment score (NES). Positive values indicate a concentration near the top of the ranking and negative values a concentration near the bottom. The genes up to a positive peak or from a negative trough to the end of the list form the leading edge. I refer to these contributors as drivers of the enrichment score.
 
 I focused on hypoxia, glycolysis and inflammatory response because they address the metabolic and immune functions of macrophages. For each signature I examined the genotype difference after stimulation alongside the genotype-by-treatment interaction.
 
-Every focus-signature leading-edge gene across all five contrasts is joined to its effect, standard error, statistic and probabilities. Membership records distinguish the original signature, ranked eligibility and contrast-specific leading edge. Pairwise overlap is calculated for original sets, ranked sets and the two focal leading-edge collections separately. Jaccard overlap is the number of shared distinct genes divided by the size of their union. An empty union is recorded as undefined rather than perfect overlap.
+For each of the five contrasts I linked every leading-edge gene in the focal signatures to its effect estimate, standard error, Wald statistic and P values. I then compared each pair of signatures at four stages, beginning with their full membership and the subset eligible for ranking, then considering the leading edges for the stimulated genotype contrast and the interaction separately. At each stage I calculated Jaccard overlap by dividing the number of distinct genes shared by the two sets by the size of their union.
 
-For each signature, up to six genes are displayed from the union of its LPS-genotype and interaction leading edges. Genes are ordered by the maximum absolute signed Wald statistic across those contrasts, followed by gene identifier. This is a deterministic illustrative selection, not an additional significance screen or an assertion that other contributors are unimportant. Shared genes may appear in more than one panel and are explicitly identified as such. Complete driver tables accompany the document.
+To select six examples per signature, I pooled the two focal leading edges and ranked genes by the larger of their two absolute Wald statistics, resolving ties by gene identifier. Applying this rule separately to each signature allowed a shared gene to appear in both selections.
 
-I checked each contributing gene against the original signature, ranked list and model table. All 278 distinct contributors have individual normalised counts in Supplement S3. Only the illustrative subset appears in the main figures.
+I used ggplot2 to place these six genes in the context of each signature (Figures 14a, 15a and 16a). Each point represents a ranked member of the signature, with the unshrunken log2 fold change for KO versus WT after LPS on the horizontal axis. Genes to the left of zero have lower expression in KO. The higher a gene lies on the plot, the smaller its two-sided Wald P value for this comparison.
+
+Several selected genes reach the ceiling in Figure 7a. To show their separation, I evaluated the two-sided normal tail probability from the absolute Wald statistic on the log scale and plotted −log10 P without a cap, allowing the vertical range to vary by signature. I labelled the six selected genes in colour and drew a rounded outline around them using the convex hull of small ellipses centred on their coordinates. Grey points represent the remaining ranked members. For each signature, panel b shows the model estimates for the same six genes and panel c shows the underlying expression measurements.
+
+I checked each contributor against the original signature, ranked list and fitted model. Supplement S3 gives the normalised counts for all 278 distinct contributors, including the thirteen genes selected for illustration.
 
 ## Linking expression measurements to inference {#sec-reproduction}
 
-Gene identifiers link the normalised counts to model estimates. Within each contrast I matched the contributing genes to their signed Wald ranks. This preserves the distinction between a gene with a large response within one genotype and a gene whose response differs across genotypes.
+The gene identifier provides the link between the library measurements and the model estimates. By following each gene from its twelve counts to its position in each signed Wald ranking, I could examine how the starting levels and the changes within each genotype contributed to the final comparison between stimulated cultures.
 
 # Results
 
-## Library quality and alignment {#sec-alignment-results}
+## Library quality, alignment and dispersion {#sec-alignment-results}
 
-STAR uniquely aligned 84.53% to 89.93% of input reads across the twelve libraries (@fig-alignment, @tbl-alignment). These fractions use all reads entering alignment as the denominator.
+STAR uniquely aligned 84.53% to 89.93% of input reads across the twelve libraries (Figure 3a, @tbl-alignment). These fractions use all reads entering alignment as the denominator.
 
-![Fraction of STAR input reads mapping to a single genomic location, ordered by percentage.](assets/figures/alignment.png){#fig-alignment width=6.2in}
+![Fraction of STAR input reads mapping to a single genomic location, ordered by percentage.](edition/figures/alignment.png){#fig-alignment width=6.2in}
 
-{{< include assets/tables/alignment.qmd >}}
+{{< include edition/tables/alignment.qmd >}}
 
 Per-base quality and adapter content passed for all twelve libraries. Sequence duplication failed in all twelve. Per-base sequence composition failed in eleven and returned a warning in WT control 3. All twelve reports flagged overrepresented sequences. These module results describe different aspects of the libraries. I retained every sample and report the individual checks in Supplement S1.
 
-Every KO library had a lower uniquely mapped fraction (84.53–87.71%) than every WT library (89.14–89.93%). The consistency of this difference across treatments warrants caution. Variation in mapping could contribute to apparent genotype differences, although the logs alone cannot identify its cause or quantify any bias.
+Every KO library had a lower uniquely mapped fraction (84.53–87.71%) than every WT library (89.14–89.93%).
+
+![Gene-wise and final dispersion estimates from the factorial model. The red curve shows the fitted trend. Both axes use logarithmic scales.](edition/figures/dispersion.png){#fig-dispersion width=6.2in}
+
+Across the 16,142 retained genes, fitted dispersion declined steeply as mean expression increased and then levelled off among the most abundant transcripts (Figure 3b). The initial estimates varied most widely at low counts, where many reached the lower estimation bound. The final estimates clustered more closely around the fitted curve. DESeq2 identified 162 genes as high-dispersion outliers.
 
 ## Global expression structure {#sec-pca-results}
 
-The first principal component separated stimulated and control libraries and explained 94.13% of variance in the 500-gene matrix. The second component separated genotypes and explained 4.91% (@fig-pca). The close positions of stimulated samples within each genotype suggest similar expression patterns across these genes.
+The first two principal components together accounted for 99.04% of the variance in the 500-gene matrix (Figure 4a). The third accounted for 0.70%, and each subsequent component explained less than 0.10%. The first two axes therefore capture nearly all the variation among these samples in the selected genes.
 
-![Sample scores from the VST PCA. WT and KO are coloured separately; symbols distinguish control and LPS, and labels identify every replicate. Variance fractions use the same 500-gene input as the displayed scores.](assets/figures/PCA.png){#fig-pca width=6.2in}
+![Scree plot of the variance explained by each principal component of the 500 most variable genes after variance stabilisation.](edition/figures/scree.png){#fig-scree width=6.2in}
 
-The ranked heatmap makes the stimulated genotype difference visible for a selected set of ordinary-test discoveries (@fig-heatmap). Several genes show related control-to-LPS patterns but different group levels. Since the rows were selected using the same analysis, the heatmap illustrates findings rather than independently confirms them. Sample columns follow the fitted order (WT control, KO control, KO LPS, WT LPS) and rows retain the recorded display ranking.
+The first principal component separated stimulated and control libraries and explained 94.13% of variance in the 500-gene matrix. The second component separated genotypes and explained 4.91% (Figure 4b). The close positions of stimulated samples within each genotype suggest similar expression patterns across these genes.
 
-![Thirty LPS-genotype discoveries selected by adjusted P, absolute shrunken effect and identifier. Colours are row z scores of VST expression. Ordering and colour differences are descriptive; the panel is not a count-abundance scale or an independent test.](assets/figures/heatmap.png){#fig-heatmap width=6.2in}
+![Sample scores from the VST PCA. WT and KO are coloured separately; symbols distinguish control and LPS, and labels identify every replicate. Variance fractions use the same 500-gene input as the displayed scores.](edition/figures/PCA.png){#fig-pca width=6.2in}
+
+The ranked heatmap makes the stimulated genotype difference visible for a selected set of ordinary-test discoveries (Figure 5). Several genes show related control-to-LPS patterns but different group levels. Sample columns follow the fitted order (WT control, KO control, KO LPS, WT LPS) and rows retain the recorded display ranking.
+
+![Thirty LPS-genotype discoveries selected by adjusted P, absolute shrunken effect and identifier. Colours are row z scores of VST expression.](edition/figures/heatmap.png){#fig-heatmap width=6.26in}
 
 ## Differential expression and distinct hypotheses {#sec-de-results}
 
-The ordinary LPS-genotype contrast contains 6,544 discoveries: 2,950 lower and 3,594 higher in KO. The control-genotype contrast contains 1,436, split into 528 lower and 908 higher. LPS affects thousands of transcripts in each genotype, with 10,527 ordinary WT-response discoveries and 11,208 KO-response discoveries. These counts are conditional on the prefilter, model, contrast and adjusted-P policy (@tbl-de; @fig-de).
+The ordinary LPS-genotype contrast contains 6,544 discoveries: 2,950 lower and 3,594 higher in KO. The control-genotype contrast contains 1,436, split into 528 lower and 908 higher. LPS affects thousands of transcripts in each genotype, with 10,527 ordinary WT-response discoveries and 11,208 KO-response discoveries. These counts are conditional on the prefilter, model, contrast and adjusted-P policy (@tbl-de; Figure 6).
 
-{{< include assets/tables/DE_summary.qmd >}}
+{{< include edition/tables/DE_summary.qmd >}}
 
-![Ordinary and effect-threshold discovery totals for the five contrasts. The different bars represent different null hypotheses on the fit, not independently validated levels of biological accuracy.](assets/figures/DE_summary.png){#fig-de width=6.2in}
+![Ordinary and effect-threshold discovery totals for the five contrasts.](edition/figures/DE_summary.png){#fig-de width=6.2in}
 
 Requiring evidence that the absolute log2 effect exceeds one reduced the number of discoveries under LPS to 191, including 141 genes lower and 50 higher in KO. The corresponding baseline comparison yielded 29 discoveries. A large number of small expression differences can therefore coexist with a much smaller set of well-supported large effects.
 
-The volcano panels show the distributions behind these summaries (@fig-volcano). Colour uses ordinary adjusted significance, while the vertical axis shows −log10 of the ordinary unadjusted P value, capped at 100. A visually prominent gene can therefore require a different interpretation under the effect-threshold hypothesis. Underlying tables retain the full values, including observations with missing probabilities and points beyond the visual cap.
+The volcano panels show the distributions behind these summaries (Figures 7a and 7b). Colour uses ordinary adjusted significance, while the vertical axis shows −log10 of the ordinary unadjusted P value, capped at 100. A visually prominent gene can therefore require a different interpretation under the effect-threshold hypothesis. Underlying tables retain the full values, including observations with missing probabilities and points beyond the visual cap.
 
-![Ordinary genotype and interaction results. Points are genes, not biological replicates. The vertical display is capped at 100; four genes without an ordinary P value in each shown contrast are absent from the plot and remain in the complete tables.](assets/figures/volcano.png){#fig-volcano width=6.2in}
+![Genotype differences after LPS and at baseline. Each point represents one gene.](edition/figures/volcano.png){#fig-volcano width=6.25in}
+
+![Genotype-by-treatment interaction. Negative values indicate a smaller log2 response in KO.](edition/figures/volcano_b.png){#fig-volcano-b width=3.46in}
 
 ## Genotype by LPS interaction {#sec-interaction-results}
 
 Of 16,142 retained genes, four lack an ordinary interaction P value. A further 2,191 have a P value but no adjusted result after independent filtering. The remaining 13,947 form the BH-eligible group. Missing adjusted values are shown separately.
 
-The interaction contains 3,926 ordinary discoveries, with 1,870 negative and 2,056 positive estimated interactions. An explicit magnitude threshold yields 78 discoveries, comprising 71 negative and 7 positive interactions. The interaction is tested directly and is not inferred from a difference between WT and KO significance labels.
+The interaction contains 3,926 ordinary discoveries, with 1,870 negative and 2,056 positive estimated interactions. An explicit magnitude threshold yields 78 discoveries, comprising 71 negative and 7 positive interactions.
 
-@fig-interaction plots the estimated within-genotype LPS responses against one another. The equality line indicates matching log-scale responses. Genes can increase in both groups while increasing less strongly in KO, or decrease in both groups with unequal decreases. The positions relative to zero and to the equality line jointly determine the descriptive response pattern. Baseline genotype effects remain relevant to interpreting absolute group levels.
+Figure 8 plots the estimated within-genotype LPS responses against one another. The equality line indicates matching log-scale responses. Genes can increase in both groups while increasing less strongly in KO, or decrease in both groups with unequal decreases. The positions relative to zero and to the equality line jointly determine the descriptive response pattern. Baseline genotype effects remain relevant to interpreting absolute group levels.
 
-![WT and KO LPS-response effects from the same model. The dashed line denotes equal responses; blue points meet the ordinary interaction BH threshold and orange points lack an adjusted P value. The axes describe treatment effects, not the stimulated genotype comparison.](assets/figures/interaction.png){#fig-interaction width=6.0in}
+![WT and KO LPS-response effects from the same model. The dashed line denotes equal responses; blue points meet the ordinary interaction BH threshold and orange points lack an adjusted P value.](edition/figures/interaction.png){#fig-interaction width=6.25in}
 
-Cxcl5 lies below the diagonal because its induction in KO is smaller. Ccrl2 lies close to the diagonal despite a substantial genotype difference under LPS. The individual library measurements help explain this contrast (@fig-inflammatory-drivers).
+Cxcl5 lies below the diagonal because its induction in KO is smaller. Ccrl2 lies close to the diagonal despite a substantial genotype difference under LPS. The genotype differences and individual library measurements in Figures 16b and 16c help explain this contrast.
 
 ## Curated signature enrichment {#sec-hallmark-results}
 
-The Hallmark analysis returns 245 eligible tests, corresponding to 49 sets in each of five contrasts. Hypoxia, glycolysis and inflammatory-response signatures are negative and BH-significant in both focal contrasts (@tbl-hallmark; @fig-hallmark). Under LPS, hypoxia has NES −3.118 and glycolysis −2.564; the interaction has NES −3.183 and −2.467. Their stored probabilities reach the predeclared estimation floor, which is reported explicitly rather than interpreted as an exact probability.
+The Hallmark analysis returns 245 eligible tests, corresponding to 49 sets in each of five contrasts. Hypoxia, glycolysis and inflammatory-response signatures are negative and BH-significant in both focal contrasts (@tbl-hallmark; Figure 9). Under LPS, hypoxia has NES −3.118 and glycolysis −2.564; the interaction has NES −3.183 and −2.467. Their stored probabilities reach the predeclared estimation floor.
 
-{{< include assets/tables/hallmark.qmd >}}
+{{< include edition/tables/hallmark.qmd >}}
 
-![Preselected signatures across all five contrasts. Colour shows NES and point size shows adjusted significance, capped for display. BH adjustment used all 49 eligible signatures within each contrast; the three focus signatures were not treated as an isolated testing family.](assets/figures/hallmarks.png){#fig-hallmark width=6.2in}
+![Preselected signatures across all five contrasts. Colour shows NES and point size shows adjusted significance, capped for display. BH adjustment used all 49 eligible signatures within each contrast.](edition/figures/hallmarks.png){#fig-hallmark width=6.25in}
 
-At baseline the inflammatory-response signature is higher in KO than WT (NES +1.522, adjusted P 0.0117). The signature becomes relatively negative for KO versus WT under LPS (NES −1.465, adjusted P 0.0216) and for the interaction (NES −1.656, adjusted P 0.00152). However, within-genotype LPS comparisons have positive inflammatory enrichment in both WT and KO, with NES values of 2.358 and 2.372. A relatively negative KO contrast therefore does not mean that KO macrophages failed to mount an inflammatory transcriptional response. NES values are contrast-normalised enrichment summaries and should not be read as direct measurements of pathway activity or compared as metabolic rates.
+At baseline the inflammatory-response signature is higher in KO than WT (NES +1.522, adjusted P 0.0117). The signature becomes relatively negative for KO versus WT under LPS (NES −1.465, adjusted P 0.0216) and for the interaction (NES −1.656, adjusted P 0.00152). However, within-genotype LPS comparisons have positive inflammatory enrichment in both WT and KO, with NES values of 2.358 and 2.372.
 
-All six focal results also meet the 0.05 threshold when adjustment covers all 245 tests. The interaction uses its own ranked gene statistics. Subtracting the two genotype NES values would not estimate it.
+All six focal results also meet the 0.05 threshold when adjustment covers all 245 tests. The interaction uses its own ranked gene statistics.
 
-Enrichment curves for the two focal contrasts show how signature members are distributed across their signed-Wald rankings (@fig-hypoxia-curves, @fig-glycolysis-curves and @fig-inflammatory-curves). Concentration at the negative tail explains the negative enrichment. The curves visualise the results; they do not recompute or replace their probabilities.
+Enrichment curves for the two focal contrasts show how signature members are distributed across their signed-Wald rankings (Figure 10, Figure 11 and Figure 12). Concentration at the negative tail explains the negative enrichment.
 
-![Hypoxia running enrichment in the LPS genotype contrast and the interaction. Tick marks identify eligible set members. The negative-tail concentration supports relatively lower associated RNA expression; oxygen tension and HIF protein activity were not measured.](assets/figures/curves_hypoxia.png){#fig-hypoxia-curves width=5.65in}
+![Hypoxia running enrichment in the LPS genotype contrast and the interaction. Tick marks identify eligible set members. The negative-tail concentration supports relatively lower associated RNA expression.](edition/figures/curves_hypoxia.png){#fig-hypoxia-curves width=5.65in}
 
 In each plot, the running score falls towards its lowest point on the right. The concentration of hypoxia genes near the negative end of the interaction ranking indicates a less positive LPS response in KO for this subset.
 
-![Glycolysis running enrichment in the two focal contrasts. The gene set includes biological associates beyond individual glycolytic enzymes, and the signal does not directly measure glycolytic flux.](assets/figures/curves_glycolysis.png){#fig-glycolysis-curves width=6.2in}
+![Glycolysis running enrichment in the two focal contrasts.](edition/figures/curves_glycolysis.png){#fig-glycolysis-curves width=6.2in}
 
-The glycolysis curves have a similar shape. To determine how much of that similarity comes from the same genes, I compared the membership of the two leading edges (@fig-overlap).
+The glycolysis curves have a similar shape. To determine how much of that similarity comes from the same genes, I compared the membership of the two leading edges (Figure 13).
 
-![Inflammatory-response running enrichment in the two focal contrasts. The negative relative signatures coexist with positive LPS inflammatory enrichment within each genotype.](assets/figures/curves_inflammatory_response.png){#fig-inflammatory-curves width=6.2in}
+![Inflammatory-response running enrichment in the two focal contrasts. The negative relative signatures coexist with positive LPS inflammatory enrichment within each genotype.](edition/figures/curves_inflammatory_response.png){#fig-inflammatory-curves width=6.2in}
 
 ## Pathway membership and contributing genes {#sec-driver-results}
 
 The three signatures contributed 814 leading-edge records across five contrasts. A gene may contribute to several signatures or contrasts. Under LPS and in the interaction, respectively, the leading edges contained 77 and 78 hypoxia genes, 39 and 43 glycolysis genes and 33 and 38 inflammatory genes.
 
-The full hypoxia and glycolysis signatures share 65 genes, with Jaccard overlap 0.195. After restriction to the ranking, they share 53. Their focal leading edges share 25 genes under LPS and 27 in the interaction, with Jaccard values of 0.275 and 0.287. The overlap visualisation distinguishes these denominators (@fig-overlap). The corresponding original hypoxia–inflammatory and glycolysis–inflammatory overlaps are smaller, at 11 and 5 shared genes.
+The full hypoxia and glycolysis signatures share 65 genes, with Jaccard overlap 0.195. After restriction to the ranking, they share 53. Their focal leading edges share 25 genes under LPS and 27 in the interaction, with Jaccard values of 0.275 and 0.287. The overlap visualisation distinguishes these denominators (Figure 13). The corresponding original hypoxia–inflammatory and glycolysis–inflammatory overlaps are smaller, at 11 and 5 shared genes.
 
-![Pairwise overlap at four explicitly defined membership levels. Each cell reports shared distinct genes and Jaccard overlap. Leading edges depend on the contrast, so their overlap is distinct from original GMT overlap.](assets/figures/overlap.png){#fig-overlap width=6.2in}
+![Pairwise overlap at four explicitly defined membership levels. Each cell reports shared distinct genes and Jaccard overlap. Leading edges depend on the contrast, so their overlap is distinct from original GMT overlap.](edition/figures/overlap.png){#fig-overlap width=6.25in}
 
-The six displayed hypoxia genes are Tpi1, Pdk1, Ldha, Pgk1, Ero1a and P4ha1. The glycolysis panel contains Slc16a3, Tpi1, Ldha, Pgk1, Ero1a and P4ha1. Five displayed genes are shared between these panels, leaving seven distinct genes across the two signatures. This pattern explains part of their related enrichment and prevents the two panels being portrayed as two independent confirmations of a mechanism.
+Among the 165 ranked members of the hypoxia signature, Pdk1 and Tpi1 lie near the top of the volcano plot (Figure 14a). Pdk1 lies further to the left, with an estimated KO versus WT difference of −4.40 log2 units after LPS compared with −2.53 for Tpi1. At baseline the two differences were similar, at −0.42 and −0.43, respectively.
 
-![Hypoxia drivers. Upper panel: baseline genotype, LPS genotype and interaction estimates with nominal 95% unshrunken Wald intervals. Lower panel: all twelve sample values as log2(DESeq2 normalised counts + 1), with separate gene scales. Lines connect group summaries without implied animal pairing.](assets/figures/drivers_hypoxia.png){#fig-hypoxia-drivers width=6.0in}
+![Hypoxia. The outline encloses the six selected genes among 165 ranked members. The horizontal axis compares KO with WT after LPS.](edition/figures/set_hypoxia.png){#fig-set-hypoxia width=6.25in}
 
-![Glycolysis drivers using the same effect and sample definitions. Shared genes are intentionally retained to expose signature overlap. Intervals are nominal and do not describe ashr effects; expression values are not TPM or flux measurements.](assets/figures/drivers_glycolysis.png){#fig-glycolysis-drivers width=6.0in}
+The interaction estimates separate the two profiles (Figure 14b). For Pdk1, expression rose in WT and fell in KO, giving an interaction of −3.98 log2 units. Tpi1 expression rose in both groups, with a smaller increase in KO (Figure 14c). Its estimated interaction was −2.10.
 
-The inflammatory panel includes Tnfrsf9, Il1r1, Rgs1, Cxcl5, Klf6 and Ccrl2. These six genes and the seven metabolic genes give thirteen distinct examples. The individual responses vary even among genes assigned to the same signature.
+![Hypoxia. Estimated genotype differences at baseline and after LPS, together with the interaction. Bars show nominal 95% Wald intervals.](edition/figures/effects_hypoxia.png){#fig-hypoxia-drivers width=6.25in}
 
-![Inflammatory-response drivers. Baseline genotype effects appear alongside stimulated genotype and interaction effects above individual-sample expression. Nominal intervals and group-summary lines follow the same definitions as the metabolic panels. The display adds no inferential test or secretion measurement.](assets/figures/drivers_inflammatory_response.png){#fig-inflammatory-drivers width=6.0in}
+![Hypoxia. Each point shows one library. Lines connect group means on the log2(normalised count + 1) scale within each genotype.](edition/figures/samples_hypoxia.png){#fig-hypoxia-samples width=6.25in}
 
-The distinction between a baseline difference and a change in response is particularly clear in @fig-inflammatory-drivers. Cxcl5 rose after LPS in both groups, by +6.83 log2 units in WT and +3.96 in KO. The estimated interaction was −2.87 (BH P = 0.000130). In contrast, Ccrl2 was already lower in KO at baseline (−1.65) and the difference under LPS was similar (−1.66). Its interaction was −0.010 (BH P = 0.969). Both genes contribute to the stimulated inflammatory signature, but only Cxcl5 of this pair shows clear evidence of a different response to LPS.
+Five of the six genes highlighted in the hypoxia plot also appear in the glycolysis selection (Figure 15a). Tpi1, Ldha, Pgk1, Ero1a and P4ha1 retain their positions relative to one another because both plots use the same genotype comparison. Among the 164 ranked glycolysis genes, Slc16a3 stands out at the upper left.
+
+![Glycolysis. The six highlighted genes include Slc16a3 and five genes shared with the hypoxia selection.](edition/figures/set_glycolysis.png){#fig-set-glycolysis width=6.25in}
+
+The stimulated difference for Slc16a3 (−4.37 log2 units) was close to that for Pdk1, although the cultures reached these levels by different routes. Slc16a3 expression was already lower in KO at baseline (−1.29), and the gap widened by a further 3.08 log2 units after LPS (Figure 15b). The individual libraries show an increase in both genotypes, with a much larger rise in WT (Figure 15c).
+
+![Glycolysis. Estimated genotype differences at baseline and after LPS, together with the interaction. Bars show nominal 95% Wald intervals.](edition/figures/effects_glycolysis.png){#fig-glycolysis-drivers width=6.25in}
+
+![Glycolysis. Each point shows one library. Lines connect group means on the log2(normalised count + 1) scale within each genotype.](edition/figures/samples_glycolysis.png){#fig-glycolysis-samples width=6.25in}
+
+The six highlighted genes in the inflammatory response signature bring the total to thirteen distinct examples across the three signatures. Among the 173 ranked inflammatory genes, Tnfrsf9 and Il1r1 lie highest within the outlined group, with nearly identical genotype differences after LPS (−2.21 and −2.20 log2 units). Cxcl5 lies further to the left at −3.33, while Klf6 lies closest to zero at −0.68 (Figure 16a).
+
+![Inflammatory response. The outline identifies Tnfrsf9, Il1r1, Rgs1, Cxcl5, Klf6 and Ccrl2 among the ranked genes after LPS.](edition/figures/set_inflammatory_response.png){#fig-set-inflammation width=6.25in}
+
+Although Tnfrsf9 and Il1r1 occupy neighbouring positions in Figure 16a, their baseline differences have opposite signs. Tnfrsf9 expression was lower in KO (−0.31), while Il1r1 expression was higher (+0.37). The corresponding interaction estimates were −1.90 and −2.57 log2 units (Figure 16b).
+
+![Inflammatory response. Estimated genotype differences at baseline and after LPS, together with the interaction. Bars show nominal 95% Wald intervals.](edition/figures/effects_inflammatory_response.png){#fig-inflammatory-drivers width=6.25in}
+
+![Inflammatory response. Each point shows one library. Lines connect group means on the log2(normalised count + 1) scale within each genotype.](edition/figures/samples_inflammatory_response.png){#fig-inflammatory-samples width=6.25in}
+
+The distinction between a baseline difference and a change in response is particularly clear in Figures 16b and 16c. Cxcl5 rose after LPS in both groups, by +6.83 log2 units in WT and +3.96 in KO. The estimated interaction was −2.87 (BH-adjusted P = 0.000130). In contrast, Ccrl2 was already lower in KO at baseline (−1.65) and the difference under LPS was similar (−1.66). Its interaction was −0.010 (BH-adjusted P = 0.969). Both genes contribute to the stimulated inflammatory signature, but only Cxcl5 of this pair shows clear evidence of a different response to LPS.
 
 ## Glycolytic enzymes, chemokines and regulatory genes {#sec-original-genes}
 
 The glycolytic enzymes Eno1, Ldha, Tpi1 and Pgk1 connect the enrichment result to distinct steps in glucose metabolism. The chemokines Cxcl1, Cxcl2, Cxcl3 and Cxcl5 provide a comparison within the inflammatory response. For each gene, @tbl-genes pairs the difference under LPS with the interaction estimate. Both columns use log2 units, so the size of the stimulated difference can be compared directly with the change in that difference after LPS.
 
-{{< include assets/tables/original_genes.qmd >}}
+{{< include edition/tables/original_genes.qmd >}}
 
-Il1b is a useful test of the distinction between induction and differential induction. Its estimated KO versus WT difference under LPS was −0.233 (BH P = 0.341). Its interaction was +0.160 (BH P = 0.721). The data therefore provide little evidence that genotype modifies Il1b induction at 18 hours.
+Il1b is a useful test of the distinction between induction and differential induction. Its estimated KO versus WT difference under LPS was −0.233 (BH-adjusted P = 0.341). Its interaction was +0.160 (BH-adjusted P = 0.721). The data therefore provide little evidence that genotype modifies Il1b induction at 18 hours.
 
-Hif1a RNA was higher in KO under LPS (+0.975) and showed a positive interaction (+0.697). Both ordinary tests met the BH threshold. Gene-level counting can include reads from regions outside a targeted exon. These estimates alone cannot establish how much functional HIF-1α protein remains.
+Hif1a RNA was higher in KO under LPS (+0.975) and showed a positive interaction (+0.697). Both ordinary tests met the BH threshold.
 
 ## Methodological sensitivity and functional interpretation {#sec-sensitivity-results}
 
@@ -274,69 +289,69 @@ The LPS genotype comparison identified the same 179 genes under the reference ef
 
 Holding the fitted model fixed, `greaterAbs2014` identified the same 179 genes and `greaterAbs` identified 191. Thus, changing the test implementation alone can alter which genes cross the threshold.
 
-The group and saturated factorial parameterisations recover the same main discovery lists. Eight genes empty in both LPS groups have different zero-count contrast handling in the full table, and that discrepancy remains recorded. The interaction coefficient expresses a scientifically useful comparison within the same four group means; it does not create extra independent information.
+The group and saturated factorial parameterisations recover the same main discovery lists. Eight genes empty in both LPS groups have different zero-count contrast handling in the full table, and that discrepancy remains recorded. The interaction coefficient expresses a scientifically useful comparison within the same four group means.
 
-GO enrichment is visibly sensitive to annotation and background choices. For the fixed 130-gene list, the old annotation-wide background yields 524 adjusted discoveries, the old tested-gene universe 283, refreshed annotation with an overlap-only family 295, and the refreshed complete eligible family 207 (@tbl-go-sensitivity; @fig-go-sensitivity). These stages explain why an enrichment total is meaningful only with its universe, mappings and adjustment family specified.
+GO enrichment is visibly sensitive to annotation and background choices. For the fixed 130-gene list, the old annotation-wide background yields 524 adjusted discoveries, the old tested-gene universe 283, refreshed annotation with an overlap-only family 295, and the refreshed complete eligible family 207 (@tbl-go-sensitivity; Figure 17). These stages explain why an enrichment total is meaningful only with its universe, mappings and adjustment family specified.
 
-{{< include assets/tables/GO_sensitivity.qmd >}}
+{{< include edition/tables/GO_sensitivity.qmd >}}
 
-![Significant BP terms for the same 130 genes under four annotation and adjustment policies.](assets/figures/GO_sensitivity.png){#fig-go-sensitivity width=5.45in}
+![Significant BP terms for the same 130 genes under four annotation and adjustment policies.](edition/figures/GO_sensitivity.png){#fig-go-sensitivity width=6.25in}
 
-Of 2,950 genes lower in KO under LPS, 2,244 mapped to a BP universe of 12,718 genes. Of 5,517 terms, 437 met the adjusted threshold (@fig-go). The 135 genes annotated to angiogenesis indicate enrichment, without establishing blood vessel formation in culture.
+Of 2,950 genes lower in KO under LPS, 2,244 mapped to a BP universe of 12,718 genes. Of 5,517 terms, 437 met the adjusted threshold (Figure 18). Among the selected genes, 135 carried the angiogenesis annotation.
 
-![Ten leading BP terms by adjusted P and identifier. Bars count selected genes annotated to each term.](assets/figures/GO.png){#fig-go width=5.95in}
+![Ten leading BP terms by adjusted P and identifier. Bars count selected genes annotated to each term.](edition/figures/GO.png){#fig-go width=6.25in}
 
 # Discussion
 
 ## Genotype and the magnitude of the LPS response {#sec-discussion}
 
-The strongest pattern in these macrophages is the response to LPS. Treatment dominates the principal components, and both genotypes induce inflammatory transcripts. The interaction analysis shows where that common response diverges. Some genes respond more strongly in KO and others more weakly.
+The first principal component accounts for 94.13% of the variation across the 500 most variable genes and separates the LPS-treated cultures from their controls. Against this strong common response, the separation by genotype along the second component raises a more specific question. How much of the difference between the activated macrophages was already present when stimulation began?
 
-An important clue comes from the control cultures. Even before stimulation, 1,436 genes differed between genotypes under the ordinary test. A comparison of the stimulated cultures alone would combine these baseline differences with differences in inducibility.
+The resting cultures offer an important clue. Even before exposure to LPS, 1,436 genes differed between genotypes under the ordinary test. For any one of these genes, a difference observed after stimulation could simply persist from baseline, widen as the cells respond or narrow as their expression levels converge. The interaction measures the extent and direction of that change.
 
-Ccrl2 illustrates how a baseline difference can persist. Its lower expression in KO under LPS is compatible with an almost parallel response in both groups. For Cxcl5, the gap widens with stimulation. Group separation in a PCA plot cannot distinguish these explanations because each component combines variation across many genes.
+The expression profiles of Ccrl2 and Cxcl5 in Figure 16c illustrate how much this history matters. A comparison at 18 hours places both transcripts lower in KO, yet Ccrl2 rose almost in parallel in the two groups. Its final position largely reflects where the cultures began. For Cxcl5, the increase in WT exceeded that in KO by 2.87 log2 units, opening a wider gap during stimulation. Following the individual genes in this way explains how a common response to LPS can coexist with substantial differences in inducibility.
 
 ## Metabolic signatures and shared drivers
 
-The relative negative hypoxia and glycolysis signatures are consistent with the study's biological motivation. Ldha, Tpi1 and Pgk1 appear among prominent contributors; Pdk1 and Slc16a3 distinguish parts of the two display selections. The direct gene effects and individual-sample plots give those labels a concrete basis. At the same time, the overlap quantification demonstrates that the two signatures draw partly on the same expression changes. Their concordance adds interpretive context, but counting them as independent confirmations would overstate the evidence.
+The relationship between the hypoxia and glycolysis signatures becomes clearer when their contributing genes are considered together. Of the 65 genes common to the original sets, 25 occurred in both leading edges under LPS and 27 in both interaction leading edges. The shared contribution of Tpi1, Pgk1 and Ldha gives the two enrichment profiles a common link to successive steps in glucose metabolism.
 
-The signature names also require care. A hypoxia signature can change under an inflammatory stimulus without a measured change in oxygen tension. A glycolysis signature can include transport, redox, matrix-associated or other genes linked to the resource's defining expression programme. The presence of Ero1a and P4ha1 in both selected panels illustrates why a signature should be interpreted through membership rather than equated to a single biochemical reaction. The data remain compatible with altered metabolic programming, but do not quantify a metabolic pathway's flux.
+The overlap also extends to Ero1a and P4ha1, illustrating the range of genes that follow these expression patterns during inflammatory stimulation. The contrasting responses of Pdk1 and Slc16a3 (Figures 14c and 15c) distinguish the two selections. These differences help explain why the two signatures track one another closely while retaining distinct sets of contributors.
 
-Previous experimental work provides functional hypotheses that the RNA patterns can motivate. The PDK1 study, for example, examined glycolysis and macrophage migration in its own system [@semba2016]. The present Pdk1 association supports further consideration of that axis, while it supplies no migration assay. Likewise, the myeloid HIF deletion experiments examined inflammatory functions beyond RNA abundance [@cramer2003]. Their findings provide rationale rather than a substitute for validation in these samples.
+Pdk1 is of particular interest because experimental work in hypoxic macrophages related the HIF-1α–PDK1 axis to glycolysis and migration [@semba2016]. In the present LPS comparison, its position alongside the shared glycolytic genes connects that earlier observation to a wider pattern of transcriptional change during inflammatory activation.
 
-The driver analysis improves transparency by exposing complete leading-edge joins before selecting illustrative genes. It does not eliminate selection effects: the display rule is conditional on enrichment and observed statistics. A gene outside the selected six can still contribute substantially, and a selected gene need not be a direct regulator of the pathway. Complete tables preserve these distinctions for further inspection.
+The complete leading edges in Supplement S3 put the six examples from each signature in context. They show how the overlap changes as the question shifts from the level of expression after stimulation to the change from baseline. In both comparisons, much of the agreement between the two signatures can be traced to the same genes.
 
 ## Inflammatory induction in both genotypes
 
-The inflammatory signature changes direction across comparisons. Relative enrichment favours KO at baseline and WT after stimulation, while inflammation-associated genes concentrate towards the induced end of both treatment rankings. This pattern suggests that genotype modifies which parts of the inflammatory programme predominate after LPS.
+The inflammatory signature tells a different story. At baseline its members tend towards higher expression in KO, whereas after stimulation the balance favours WT. To understand this reversal, it helps to follow the response within each genotype. In both groups inflammatory genes cluster towards the induced end of the ranking, so the reversal occurs against a background of strong induction in both sets of macrophages.
 
-The gene-level panel further qualifies a broad pathway statement. Tnfrsf9 and Il1r1 are receptor-associated examples, Cxcl5 is a chemokine example, and other displayed genes occupy different annotated roles. Their selection does not imply that all cytokines, chemokines and receptors respond uniformly. A receptor transcript can differ without demonstrating a corresponding change in surface abundance or signalling, and a chemokine transcript can differ without demonstrating altered secretion.
+Within this broad response, the receptor-associated transcripts Tnfrsf9 and Il1r1 appear alongside the chemokine Cxcl5 and the nearly parallel responses of Ccrl2. Their individual profiles show how a shift in the relative abundance of a subset of transcripts can change the balance of the signature as a whole.
 
-Prior studies linked HIF-1α to IL-1β induction [@tannahill2013; @palsson2015]. Here, Il1b expression rose with LPS in both groups (estimated log2 changes of +8.26 in WT and +8.42 in KO). The evidence for induction within each group coexists with little evidence for a difference in induction between them. Neither focal ordinary test for Il1b met the adjusted threshold. Protein maturation and release would require separate measurements.
+Il1b provides a useful comparison given the experimental links between HIF-1α and IL-1β induction [@tannahill2013; @palsson2015]. Its estimated increases of 8.26 log2 units in WT and 8.42 in KO place it among the strongly induced transcripts in both groups. The small difference between these responses contrasts with the much wider separation seen for Cxcl5 and helps explain why the interaction varies even among prominent inflammatory genes.
 
 ## Method choices and the meaning of discovery
 
-The numerical contrast between thousands of ordinary discoveries and hundreds or fewer effect-threshold discoveries illustrates the practical importance of a statistical null. Ordinary tests can identify precisely estimated small effects. Threshold-null tests require evidence that the effect exceeds a specified magnitude. Neither discovery count alone provides a measure of biological importance, and the two lists should not be ranked by size as if one were uniformly more accurate.
+The number of genes associated with genotype depends in part on the size of the difference that interests us. For the stimulated cultures, the ordinary test identified 6,544 differences, including small effects estimated with high precision. When the question was narrowed to effects supported beyond a twofold change, 191 genes met the threshold. The first comparison describes the breadth of the response, while the second identifies genes for which the data support a larger difference.
 
-The sensitivity to the effect-threshold implementation depends on the contrast. For example, the earlier test on the main fit gives 2,111 WT and 2,217 KO treatment discoveries, compared with 2,120 and 2,216 on the reference fit. Version, filter and hypothesis belong together when reporting a discovery count.
+Even with the magnitude fixed, the implementation of the test influenced which genes crossed the threshold. On the main fit, the earlier test identified 2,111 WT and 2,217 KO treatment discoveries, close to the 2,120 and 2,216 obtained on the reference fit. For the stimulated genotype comparison, applying the two implementations to a single fit changed the total from 179 to 191. Reporting the filter, software version and hypothesis together makes these differences traceable.
 
-GO sensitivities demonstrate a related issue at the functional level. A background universe defines which genes could have been selected, annotation defines gene-to-term membership, and the multiplicity family defines which hypotheses compete during adjustment. Reporting only a short list of attractive terms hides those choices. The figures therefore use explicit display rules and preserve the complete eligible results. Redundant terms and shared signature genes remain related annotations, not repeated evidence of a new mechanism.
+A similar issue arises when interpreting biological processes. Keeping the same 130 genes but restricting the older annotation background to tested genes reduced the number of enriched terms from 524 to 283. With the newer annotation, expanding adjustment to the complete eligible family changed the count from 295 to 207. The first comparison changes the pool from which a gene could have been selected, while the second changes the number of hypotheses considered together. Both choices affect which functions stand out in a summary of the same genes.
 
 ## Implications for functional studies
 
-The expression results suggest two questions for follow-up. Does the smaller Cxcl5 response correspond to less extracellular CXCL5? Do the coordinated changes in metabolic transcripts accompany a change in glycolytic flux? Matched RNA and functional measurements from the same donors would connect each expression signature to a phenotype.
+The gene and signature analyses point to two complementary ways of relating the RNA response to macrophage function. Cxcl5 offers a specific link between the magnitude of induction and the amount of chemokine released into the culture medium. The shared metabolic genes raise a broader question about how coordinated changes across several steps of glucose metabolism relate to glycolytic flux.
 
-A time course could also distinguish a delayed response from a sustained reduction in induction. At a single time point the two mechanisms can produce the same expression difference.
+The distinction between starting level and inducibility matters for both questions. A comparison anchored to the resting culture would allow a functional difference already present at baseline to be distinguished from one that develops as the macrophages respond to LPS.
 
-# Limitations
+# Current Limitations and Future Scope
 
-## Upstream quantification and preprocessing {#sec-limitations}
+## Limitations of read processing and quantification {#sec-limitations}
 
 FeatureCounts ignored strand orientation. The stranded library protocol makes this choice consequential. An orientation check on the six available LPS BAMs found 97.02–99.28% opposite orientation among informative sampled reads. A reverse-stranded recount changes counts for 12,528–15,018 genes per available sample, even though total count differences range only from −1.13% to +1.08%. Small aggregate differences therefore do not imply negligible gene-level consequences.
 
-Control alignments were unavailable for a consistent twelve-library recount. Mixing opposite-strand counts for stimulated libraries with unstranded control counts would confound quantification mode with treatment. I therefore used unstranded counts throughout. Differences in preprocessing and the lower mapping rates in KO remain possible sources of bias.
+Control alignments were unavailable for a consistent twelve-library recount. Mixing opposite-strand counts for stimulated libraries with unstranded control counts would confound quantification mode with treatment. I therefore used unstranded counts throughout. Differences in preprocessing and the lower mapping rates in KO remain possible sources of bias. The archive and sample record disagree on read length, and the logs do not resolve every trimming parameter.
 
-## Experimental and biological constraints
+## Limitations of the experimental design
 
 Three libraries per group provide limited information about within-group variation, particularly for an interaction. If control and stimulated cultures shared donors, within-mouse correlation could change the uncertainty of the treatment and interaction estimates. Neither the direction nor the size of that change can be inferred from replicate numbers. Unrecorded batch effects could also contribute to the separation between groups. Bulk measurements average over cells and cannot distinguish an expression change within a cell population from a change in the proportions or states of contributing cells.
 
@@ -344,21 +359,31 @@ The experiment samples a single LPS exposure duration. It cannot establish an ea
 
 Relative RNA normalisation lacks spike-in measurements that would establish absolute transcript content per cell. Genes should therefore be interpreted as relative expression effects within the model. The normalised-count plots support comparisons of the same gene across samples; their vertical values are not length-corrected abundance estimates for comparing different genes.
 
-The comparison uses the deposited genotype labels. Exon-specific coverage and protein measurements would help determine whether Hif1a RNA in the conditional knockout reflects residual expression of functional transcripts.
+The comparison uses the deposited genotype labels. Exon-specific coverage and protein measurements would help determine whether Hif1a RNA in the conditional knockout reflects residual expression of functional transcripts. Gene counts may include reads outside the targeted exon. RNA abundance alone cannot establish HIF-1α stabilisation, oxygen tension, direct transcriptional regulation, glycolytic flux or cytokine secretion.
 
-## Annotation and statistical constraints
+## Limitations of annotation and statistical inference
 
 Mouse Hallmarks are orthology projections and can omit or aggregate species-specific relationships. Exact symbol matching avoids undocumented identifier substitutions but does not recover every ambiguous or unmapped gene. Leading edges are contrast-dependent summaries, and overlapping signatures are statistically and biologically related. Resource eligibility excludes one small Hallmark set and some broad GO terms; an untested term is not a negative finding.
 
 BH adjustment and effect thresholds control defined statistical decisions, not all sources of model misspecification. Independent filtering affects eligibility, and nominal gene-level intervals are not simultaneous confidence statements. Estimation-floor enrichment probabilities are labelled. The figures are selected presentations of complete results and should not be mistaken for additional independent tests.
 
-The sensitivity comparisons address filtering, software versions, parameterisation, annotation and statistical definitions. With three libraries per group, the influence of individual samples remains uncertain.
+The six genes shown for each signature were selected using their observed statistics, so the panels illustrate the fitted results rather than independently validating them. The enrichment scores are normalised within each ranking. Subtracting two scores would not yield the interaction. Likewise, enrichment of an angiogenesis term describes shared annotations and does not demonstrate blood vessel formation in culture.
+
+## Future scope for the sequencing analysis
+
+The first priority would be to process all twelve libraries together from the archived reads, using the same trimming criteria and verifying orientation for each library before counting. Comparing the resulting estimates with the current ones gene by gene would show whether the differences in mapping and strand assignment matter most for particular transcripts. Cxcl5, Ccrl2 and the shared metabolic genes provide a starting point for tracing any changes from read assignment through to the interaction and the leading edges.
+
+## Future scope for biological validation
+
+A follow-up study could track cultures from the same mouse at baseline, during early activation and at the 18-hour endpoint. Recording donor identity throughout would allow each response to be estimated within a mouse and its variation assessed across mice. For Cxcl5, an early rise followed by convergence would suggest a difference in timing, whereas a gap that persisted across successive measurements would favour a sustained difference in induction.
+
+Collecting culture medium alongside RNA would then allow the Cxcl5 trajectory to be compared with extracellular CXCL5. In the same cultures, measurements of HIF-1α protein, glucose use and lactate release could be combined with a direct assessment of glycolytic flux. Following these measurements together would reveal when the metabolic signatures diverge and whether that divergence coincides with a change in how the cells use glucose.
 
 # Conclusion
 
-Hif1a genotype is associated with the magnitude and composition of the macrophage RNA response to LPS. Hypoxia and glycolysis signatures show relatively lower expression in the conditional knockout after stimulation. The two signatures share many contributing genes, including Tpi1, Ldha and Pgk1.
+The macrophages shared a pronounced inflammatory response to LPS, yet the contribution of Hif1a genotype varied from one gene to another. The comparison with resting cultures explains why. For Ccrl2, most of the difference observed after 18 hours was already present at baseline. For Cxcl5, the two groups moved further apart as WT macrophages increased expression more strongly than the conditional knockout.
 
-Both genotypes mount a strong inflammatory transcriptional response. Cxcl5 shows weaker induction in KO, while Ccrl2 carries a baseline difference through stimulation. The distinction matters for interpreting a stimulated culture. A lower RNA level can arise from a lower starting point, a smaller response, or both.
+Across the transcriptome, the lower relative expression of hypoxia and glycolysis signatures in stimulated knockout macrophages drew on a common group of genes that included Tpi1, Ldha and Pgk1. Together with the strong induction of inflammatory genes in both groups, these findings place the influence of Hif1a genotype in the way macrophages coordinate particular parts of their response to LPS. Measuring that response from each genotype’s own starting point is what brings these differences into view.
 
 # References {.unnumbered}
 
@@ -369,11 +394,29 @@ Both genotypes mount a strong inflammatory transcriptional response. Cxcl5 shows
 
 # Supporting information {.unnumbered}
 
+## Guide to the figures {.unnumbered}
+
+**Study design and data quality**
+
+@fig-design and @fig-workflow trace the four groups from the public archive to gene counts. Figure 3a compares mapping across libraries. The underlying read totals appear in @tbl-alignment. Figure 3b shows how dispersion varies with mean expression.
+
+**From expression to response**
+
+Figure 4a shows how the variance is distributed across components. Figure 4b locates each sample on the first two axes, and Figure 5 shows the expression patterns of selected genes. Figure 6 and Figures 7a and 7b compare the scale and strength of the estimated differences. Figure 8 asks how the response to LPS changes with genotype.
+
+**From signatures to genes**
+
+Figure 9 summarises the three focal signatures. Figure 10, Figure 11 and Figure 12 trace their positions in the ranked results. Figure 13 measures common membership. Figures 14–16 follow six genes each for hypoxia, glycolysis and the inflammatory response, respectively. In each figure, panel a locates the selected genes on a volcano plot of the signature, panel b compares their baseline, stimulated and interaction estimates, and panel c shows expression in individual libraries.
+
+**Sensitivity to annotation**
+
+Figure 17 compares analysis choices. Figure 18 shows the most strongly enriched biological processes among transcripts lower in the conditional knockout under LPS.
+
 ## Reading the measurements {#sec-support .unnumbered}
 
 The quantities below describe different levels of analysis, from reads assigned to a gene to the distribution of a signature across a ranking (@tbl-provenance).
 
-{{< include assets/tables/provenance.qmd >}}
+{{< include edition/tables/provenance.qmd >}}
 
 ## Supplementary data {.unnumbered}
 
@@ -381,6 +424,6 @@ The quantities below describe different levels of analysis, from reads assigned 
 
 **S2. Statistical results.** The inference tables give unshrunken effects, uncertainty and probabilities for each of the five contrasts. The ordinary and effect-threshold hypotheses have separate files. The complete Hallmark table includes all 245 tests. The GO supplement includes all 5,517 eligible terms for genes lower in KO under LPS.
 
-**S3. Signature membership and expression.** The driver table contains one record per gene, signature and contrast. Join it to ranks by gene and contrast and to the normalised count matrix by gene. Its 278 genes each have twelve observations. The display selection identifies the 13 genes illustrated in the three panels.
+**S3. Signature membership and expression.** The driver table contains one record per gene, signature and contrast. Join it to ranks by gene and contrast and to the normalised count matrix by gene. Its 278 genes each have twelve observations. The display selection identifies the 13 distinct genes highlighted in Figures 14a–16c.
 
-**S4. Study records.** Supplementary files document input checks, annotation choices and the computational environment. The repository guide WORKFLOWS.md gives installation and rendering commands. This study builds on my 2022 MSc project and its 2023 written account. The present analysis adds factorial modelling, ranked enrichment and gene-level interpretation.
+**S4. Study records.** Supplementary files document input checks, annotation choices and the computational environment. The [GitHub repository](https://github.com/dchatterjee1597/Hif1a-macrophage-transcriptomics) provides installation and rendering commands in WORKFLOWS.md. This study builds on my 2022 MSc dissertation. The present analysis adds factorial modelling, ranked enrichment and gene-level interpretation.

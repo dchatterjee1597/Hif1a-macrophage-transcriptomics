@@ -1,26 +1,35 @@
 display	asset	inputs_space_separated	generator
-Figure 1	manuscript/assets/figures/design.png	metadata/samples.tsv R/display_style.R	scripts/december_design.R
-Figure 2	manuscript/assets/figures/workflow.png	WORKFLOWS.md R/display_style.R	scripts/december_design.R
-Figure 3	manuscript/assets/figures/alignment.png	metadata/thesis-audit/alignment_table_comparison.tsv R/display_style.R	scripts/december_analysis.R
-Figure 4	manuscript/assets/figures/PCA.png	expected/PCA_selected_genes.tsv expected/model/PCA_VST_top500.csv.gz R/display_style.R	scripts/december_pca.R
-Figure 5	manuscript/assets/figures/heatmap.png	expected/model/VST_blind_false.csv.gz manuscript/assets/tables/heatmap_values.tsv R/display_style.R	scripts/december_analysis.R
-Figure 6	manuscript/assets/figures/DE_summary.png	expected/model_summary.tsv R/display_style.R	scripts/december_analysis.R
-Figure 7	manuscript/assets/figures/volcano.png	expected/model/genotype_control__ordinary.csv.gz expected/model/genotype_LPS__ordinary.csv.gz expected/model/interaction__ordinary.csv.gz R/display_style.R	scripts/december_analysis.R
-Figure 8	manuscript/assets/figures/interaction.png	expected/model/LPS_WT__ordinary.csv.gz expected/model/LPS_KO__ordinary.csv.gz expected/model/interaction__ordinary.csv.gz R/display_style.R	scripts/december_analysis.R
-Figure 9	manuscript/assets/figures/hallmarks.png	expected/hallmark_all_contrasts.csv R/display_style.R	scripts/december_analysis.R
-Figure 10	manuscript/assets/figures/curves_hypoxia.png	expected/genotype_LPS_hallmark_ranks.tsv expected/interaction_hallmark_ranks.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt expected/hallmark_all_contrasts.csv R/display_style.R	scripts/december_analysis.R
-Figure 11	manuscript/assets/figures/curves_glycolysis.png	expected/genotype_LPS_hallmark_ranks.tsv expected/interaction_hallmark_ranks.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt expected/hallmark_all_contrasts.csv R/display_style.R	scripts/december_analysis.R
-Figure 12	manuscript/assets/figures/curves_inflammatory_response.png	expected/genotype_LPS_hallmark_ranks.tsv expected/interaction_hallmark_ranks.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt expected/hallmark_all_contrasts.csv R/display_style.R	scripts/december_analysis.R
-Figure 13	manuscript/assets/figures/overlap.png	manuscript/assets/tables/pathway_overlap.tsv R/display_style.R	scripts/december_analysis.R
-Figure 14	manuscript/assets/figures/drivers_hypoxia.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/december_analysis.R
-Figure 15	manuscript/assets/figures/drivers_glycolysis.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/december_analysis.R
-Figure 16	manuscript/assets/figures/drivers_inflammatory_response.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/december_analysis.R
-Figure 17	manuscript/assets/figures/GO_sensitivity.png	history/controlled_GO.tsv R/display_style.R	scripts/december_analysis.R
-Figure 18	manuscript/assets/figures/GO.png	expected/go/genotype_LPS_lower_ORA_BP.csv.gz R/display_style.R	scripts/december_analysis.R
-Table 1	manuscript/assets/tables/samples.qmd	metadata/samples.tsv metadata/source/ena_selected_runs.tsv	scripts/build_thesis.py
-Table 2	manuscript/assets/tables/alignment.qmd	manuscript/assets/tables/alignment_summary.tsv	scripts/build_thesis.py
-Table 3	manuscript/assets/tables/DE_summary.qmd	expected/model_summary.tsv	scripts/build_december.py
-Table 4	manuscript/assets/tables/hallmark.qmd	expected/hallmark_all_contrasts.csv	scripts/build_thesis.py
-Table 5	manuscript/assets/tables/original_genes.qmd	manuscript/assets/tables/original_gene_evidence.tsv history/chart_summary_comparison.tsv	scripts/build_thesis.py
-Table 6	manuscript/assets/tables/GO_sensitivity.qmd	history/controlled_GO.tsv	scripts/build_thesis.py
-Table 7	manuscript/assets/tables/provenance.qmd	WORKFLOWS.md	scripts/build_thesis.py
+Figure 1	manuscript/edition/figures/design.png	metadata/samples.tsv R/display_style.R	scripts/december_design.R
+Figure 2	manuscript/edition/figures/workflow.png	WORKFLOWS.md R/display_style.R	scripts/december_design.R
+Figure 3a	manuscript/edition/figures/alignment.png	metadata/thesis-audit/alignment_table_comparison.tsv R/display_style.R	scripts/december_analysis.R
+Figure 3b	manuscript/edition/figures/dispersion.png	manuscript/edition/dispersion.tsv scripts/modern_fit.R R/display_style.R	scripts/editorial_diagnostics.R
+Figure 4a	manuscript/edition/figures/scree.png	manuscript/assets/tables/PCA_variance.tsv R/display_style.R	scripts/editorial_diagnostics.R
+Figure 4b	manuscript/edition/figures/PCA.png	expected/PCA_selected_genes.tsv expected/model/PCA_VST_top500.csv.gz R/display_style.R	scripts/december_pca.R
+Figure 5	manuscript/edition/figures/heatmap.png	expected/model/VST_blind_false.csv.gz manuscript/assets/tables/heatmap_values.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 6	manuscript/edition/figures/DE_summary.png	expected/model_summary.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 7a	manuscript/edition/figures/volcano.png	expected/model/genotype_control__ordinary.csv.gz expected/model/genotype_LPS__ordinary.csv.gz expected/model/interaction__ordinary.csv.gz R/display_style.R	scripts/editorial_figures.R
+Figure 7b	manuscript/edition/figures/volcano_b.png	expected/model/genotype_control__ordinary.csv.gz expected/model/genotype_LPS__ordinary.csv.gz expected/model/interaction__ordinary.csv.gz R/display_style.R	scripts/editorial_figures.R
+Figure 8	manuscript/edition/figures/interaction.png	expected/model/LPS_WT__ordinary.csv.gz expected/model/LPS_KO__ordinary.csv.gz expected/model/interaction__ordinary.csv.gz R/display_style.R	scripts/editorial_figures.R
+Figure 9	manuscript/edition/figures/hallmarks.png	expected/hallmark_all_contrasts.csv R/display_style.R	scripts/editorial_figures.R
+Figure 10	manuscript/edition/figures/curves_hypoxia.png	expected/genotype_LPS_hallmark_ranks.tsv expected/interaction_hallmark_ranks.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt expected/hallmark_all_contrasts.csv R/display_style.R scripts/editorial_figures.R	scripts/edition.py
+Figure 11	manuscript/edition/figures/curves_glycolysis.png	expected/genotype_LPS_hallmark_ranks.tsv expected/interaction_hallmark_ranks.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt expected/hallmark_all_contrasts.csv R/display_style.R scripts/editorial_figures.R	scripts/edition.py
+Figure 12	manuscript/edition/figures/curves_inflammatory_response.png	expected/genotype_LPS_hallmark_ranks.tsv expected/interaction_hallmark_ranks.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt expected/hallmark_all_contrasts.csv R/display_style.R scripts/editorial_figures.R	scripts/edition.py
+Figure 13	manuscript/edition/figures/overlap.png	manuscript/assets/tables/pathway_overlap.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 14a	manuscript/edition/figures/set_hypoxia.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R expected/model/genotype_LPS__ordinary.csv.gz manuscript/assets/tables/pathway_membership_complete.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt	scripts/editorial_figures.R
+Figure 14b	manuscript/edition/figures/effects_hypoxia.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 14c	manuscript/edition/figures/samples_hypoxia.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 15a	manuscript/edition/figures/set_glycolysis.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R expected/model/genotype_LPS__ordinary.csv.gz manuscript/assets/tables/pathway_membership_complete.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt	scripts/editorial_figures.R
+Figure 15b	manuscript/edition/figures/effects_glycolysis.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 15c	manuscript/edition/figures/samples_glycolysis.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 16a	manuscript/edition/figures/set_inflammatory_response.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R expected/model/genotype_LPS__ordinary.csv.gz manuscript/assets/tables/pathway_membership_complete.tsv resources/gene-sets/mh.all.v2026.1.Mm.symbols.gmt	scripts/editorial_figures.R
+Figure 16b	manuscript/edition/figures/effects_inflammatory_response.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 16c	manuscript/edition/figures/samples_inflammatory_response.png	manuscript/assets/tables/driver_effects.tsv manuscript/assets/tables/driver_sample_expression.tsv manuscript/assets/tables/pathway_driver_selection.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 17	manuscript/edition/figures/GO_sensitivity.png	history/controlled_GO.tsv R/display_style.R	scripts/editorial_figures.R
+Figure 18	manuscript/edition/figures/GO.png	expected/go/genotype_LPS_lower_ORA_BP.csv.gz R/display_style.R	scripts/editorial_figures.R
+Table 1	manuscript/edition/tables/samples.qmd	metadata/samples.tsv metadata/source/ena_selected_runs.tsv scripts/build_thesis.py	scripts/edition.py
+Table 2	manuscript/edition/tables/alignment.qmd	manuscript/assets/tables/alignment_summary.tsv scripts/build_thesis.py	scripts/edition.py
+Table 3	manuscript/edition/tables/DE_summary.qmd	expected/model_summary.tsv scripts/build_december.py	scripts/edition.py
+Table 4	manuscript/edition/tables/hallmark.qmd	expected/hallmark_all_contrasts.csv scripts/build_thesis.py	scripts/edition.py
+Table 5	manuscript/edition/tables/original_genes.qmd	manuscript/assets/tables/original_gene_evidence.tsv history/chart_summary_comparison.tsv scripts/build_thesis.py	scripts/edition.py
+Table 6	manuscript/edition/tables/GO_sensitivity.qmd	history/controlled_GO.tsv scripts/build_thesis.py	scripts/edition.py
+Table 7	manuscript/edition/tables/provenance.qmd	WORKFLOWS.md scripts/build_thesis.py	scripts/edition.py

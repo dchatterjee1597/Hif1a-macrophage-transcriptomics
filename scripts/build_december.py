@@ -74,81 +74,6 @@ def prepare():
         p.write_text(s, encoding="utf8", newline="\n")
 
 
-def finish(path):
-    doc = Document(path)
-    black = RGBColor.from_string("000000")
-    for p in doc.paragraphs:
-        if p.style.name in ("Title", "Subtitle", "Author", "Date"):
-            p.alignment = 1
-            p.paragraph_format.space_before = Pt(
-                dict(Title=130, Subtitle=20, Author=64, Date=5)[p.style.name]
-            )
-            for r in p.runs:
-                r.font.color.rgb = black
-                r.font.size = Pt(
-                    dict(Title=25, Subtitle=15, Author=15, Date=12)[p.style.name]
-                )
-            if p.style.name == "Date":
-                a = doc.add_paragraph(
-                    "© 2026 Debaditya Chatterjee. All rights reserved.", style="Normal"
-                )
-                p._p.addnext(a._p)
-                a.alignment = 1
-                a.paragraph_format.space_before = Pt(45)
-                a.runs[0].font.size = Pt(10)
-                a.runs[0].font.color.rgb = black
-                p.paragraph_format.space_before = Pt(18)
-        if p.style.name.startswith("Heading"):
-            for r in p.runs:
-                r.font.color.rgb = black
-        if (
-            "Genes contributing to pathway enrichment" in p.text
-            or p.text.startswith(("3. Results", "4. Discussion", "References"))
-            or p.text == "Results"
-        ):
-            p.paragraph_format.page_break_before = True
-        if p.style.name == "Table Caption" or p.text.startswith("Table "):
-            p.paragraph_format.keep_with_next = True
-        if "Caption" in p.style.name:
-            p.paragraph_format.keep_together = True
-    for table, widths in zip(
-        doc.tables,
-        [
-            [1.2, 1.6, 1.6, 1.8],
-            [1.7, 1.6, 1.6, 1.3],
-            [1.58, 1.16, 0.95, 0.84, 0.83, 0.84],
-            [1.4, 1.52, 0.8, 1.15, 1.33],
-            [0.78, 1.38, 1.4, 1.28, 1.36],
-            [1.92, 1, 1.1, 1.12, 1.06],
-            [1.3, 2.65, 2.25],
-        ],
-        strict=True,
-    ):
-        for col, w in zip(table.columns, widths):
-            col.width = Inches(w)
-        for i, row in enumerate(table.rows):
-            for j, (cell, w) in enumerate(zip(row.cells, widths)):
-                cell.width = Inches(w)
-                for p in cell.paragraphs:
-                    p.paragraph_format.keep_with_next = i < len(table.rows) - 1
-                    if (
-                        j
-                        and len(widths) != 3
-                        and (j > 1 or widths[0] in (1.7, 0.78, 1.92))
-                    ):
-                        p.alignment = 2
-                    for r in p.runs:
-                        if not i:
-                            r.bold = True
-                            r.font.color.rgb = black
-    captions = re.findall(
-        r"^!\[(.*?)\]\(", (source / "thesis.qmd").read_text(encoding="utf8"), re.M
-    )
-    for img, caption in zip(doc.inline_shapes, captions, strict=True):
-        img._inline.docPr.set("descr", caption)
-    doc.save(path)
-
-
 if __name__ == "__main__":
     if "--prepare" in sys.argv:
         prepare()
@@ -168,4 +93,5 @@ if __name__ == "__main__":
         ],
         check=True,
     )
-    finish(output / name)
+    from edition import finish
+    finish(output / name,source)

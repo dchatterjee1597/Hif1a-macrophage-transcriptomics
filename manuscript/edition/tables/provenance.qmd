@@ -1,0 +1,10 @@
+| Quantity | Definition | Interpretation |
+| --- | --- | --- |
+| Count | Reads assigned to a gene | Input to DESeq2 |
+| Normalised count | Count divided by a library size factor | Compare one gene across libraries |
+| Log2 fold change | Log2 ratio of fitted expression | One unit means a twofold difference |
+| Interaction | KO response minus WT response | Negative means a less positive KO response |
+| NES | Normalised enrichment score | Direction within one ranking |
+| BH-adjusted P | Adjusted probability within a test family | Discovery threshold below 0.05 |
+
+: How to interpret the main measurements. {#tbl-provenance}

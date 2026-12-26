@@ -10,6 +10,7 @@ p = ROOT / "expected"
 archive = ROOT / "work/Hif1a-supplement.zip"
 archive.parent.mkdir(exist_ok=True)
 files = {
+    "S2/dispersion.tsv": source / "edition/dispersion.tsv",
     "README.md": source / "README.md",
     "S4/corrections.tsv": source / "corrections.tsv",
     "S4/references.json": source / "references.json",

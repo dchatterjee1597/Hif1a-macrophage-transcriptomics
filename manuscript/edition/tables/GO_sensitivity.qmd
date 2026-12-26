@@ -1,0 +1,8 @@
+| Policy | Universe | Mapped input | Tested terms | FDR terms |
+| --- | --- | --- | --- | --- |
+| Old annotation, default universe | 29008 | 117 | 2758 | 524 |
+| Old annotation, tested universe | 14046 | 117 | 2767 | 283 |
+| New annotation, overlap family | 13347 | 115 | 2667 | 295 |
+| New annotation, complete family | 13347 | 115 | 5598 | 207 |
+
+: Controlled GO analysis of the same 130 lower-expression genes. The FDR (false discovery rate) column counts terms with BH-adjusted P < 0.05 under each policy. {#tbl-go-sensitivity}

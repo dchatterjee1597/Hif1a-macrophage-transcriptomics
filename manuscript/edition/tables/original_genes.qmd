@@ -1,0 +1,16 @@
+| Gene | KO vs WT after LPS, log2-fold change | KO vs WT after LPS, BH-adjusted P | Interaction, log2-fold change | Interaction, BH-adjusted P |
+| --- | --- | --- | --- | --- |
+| Eno1 | -2.949 | 8.16e-299 | -1.761 | 4.59e-52 |
+| Ldha | -2.223 | 0* | -1.766 | 4.44e-152 |
+| Tpi1 | -2.529 | 0* | -2.098 | 1.31e-210 |
+| Pgk1 | -2.352 | 0* | -1.943 | 7.58e-124 |
+| Cxcl1 | -2.421 | 1.71e-136 | -1.500 | 8.53e-12 |
+| Cxcl2 | -1.840 | 4.06e-114 | -1.196 | 7.13e-19 |
+| Cxcl3 | -2.756 | 1.89e-243 | -2.689 | 9.07e-05 |
+| Cxcl5 | -3.335 | 3.04e-70 | -2.871 | 0.00013 |
+| Il1b | -0.233 | 0.341 | 0.160 | 0.721 |
+| Hif1a | 0.975 | 2.63e-37 | 0.697 | 1.6e-09 |
+| Pdk1 | -4.403 | 0* | -3.979 | 6.34e-318 |
+| Slc2a1 | -2.228 | 9.17e-152 | -1.414 | 4.18e-28 |
+
+: Ordinary-test effects for selected metabolic and inflammatory genes. Fold changes are unshrunken estimates. Stored zero probabilities, marked 0*, reflect numerical precision. {#tbl-genes}

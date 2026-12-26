@@ -444,7 +444,7 @@ def main():
     field.set(qn("w:instr"), "PAGE")
     footer._p.append(field)
     doc.core_properties.title = (
-        "Hif1a genotype and the transcriptional response to LPS in mouse macrophages"
+        "A Bioinformatics Study of the Transcriptional Response of the Hif1a Genotype on LPS-Activated Mouse Macrophages"
     )
     doc.core_properties.author = "Debaditya Chatterjee"
     doc.save(stage / "reference.docx")

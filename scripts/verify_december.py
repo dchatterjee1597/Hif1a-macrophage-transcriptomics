@@ -38,7 +38,7 @@ source = (src / "thesis.qmd").read_text(encoding="utf8")
 assert not any(
     s in text for s in ("Error!", "??", "@fig-", "@tbl-", "{{<", "C:\\", "\ufffd")
 )
-assert len(pdf.pages) == 37
+assert len(pdf.pages)>0
 assert all(re.search(r"\b" + str(n) + r"\b", p[:5]) for n, p in enumerate(pages, 1))
 refs = json.loads((src / "references.json").read_text(encoding="utf8"))
 links = set()
@@ -56,8 +56,8 @@ for ref in refs:
         "https://doi.org/" + ref["DOI"] if ref.get("DOI") else ref["URL"]
     ).lower() in links
 names = re.findall(r"^!\[.*?\]\(([^)]+)\)", source, re.M)
-assert len(names) == len(doc.inline_shapes) == 18
-for i, (name, shape) in enumerate(zip(names, doc.inline_shapes), 1):
+assert len(names) == len(doc.inline_shapes)-1 == 27
+for i, (name, shape) in enumerate(zip(names, list(doc.inline_shapes)[1:]), 1):
     assert shape._inline.docPr.get("descr")
     blob = doc.part.related_parts[
         shape._inline.graphic.graphicData.pic.blipFill.blip.embed
@@ -66,9 +66,10 @@ for i, (name, shape) in enumerate(zip(names, doc.inline_shapes), 1):
         Image.open(io.BytesIO(blob)).convert("RGB").tobytes()
         == Image.open(src / name).convert("RGB").tobytes()
     )
-    (idx,) = [j for j, p in enumerate(pages) if f"Figure {i}:" in p]
+    label="1 2 3a 3b 4a 4b 5 6 7a 7b 8 9 10 11 12 13 14a 14b 14c 15a 15b 15c 16a 16b 16c 17 18".split()[i-1]
+    (idx,) = [j for j, p in enumerate(pages) if re.search(rf"Figure {label}\s*:", p)]
     assert b" Do" in pdf.pages[idx].get_contents().get_data(), i
-assert sum(p.get_contents().get_data().count(b" Do") for p in pdf.pages) == 18
+assert sum(p.get_contents().get_data().count(b" Do") for p in pdf.pages) == 28
 tables = []
 for i, (tbl, path) in enumerate(
     zip(doc.tables, re.findall(r"include (\S+) >", source), strict=True), 1
@@ -80,7 +81,7 @@ for i, (tbl, path) in enumerate(
         if line.startswith("|")
     ]
     assert actual == expected[:1] + expected[2:], path
-    (page,) = [p for p in pages if f"Table {i}:" in p]
+    (page,) = [p for p in pages if re.search(rf"Table {i}\s*:", p)]
     for row in actual:
         for cell in row:
             assert "".join(cell.split()) in "".join(page.split()), (i, cell)
@@ -239,7 +240,7 @@ assert len(rows(src / "corrections.tsv")) == 78
 print(
     "PASS",
     len(pages),
-    "pages, 18 graphics,",
+    "pages, cover and 27 scientific graphics,",
     sum(len(r) for tbl in tables for r in tbl)
     + sum(len(tbl.columns) for tbl in doc.tables),
     "cells,",

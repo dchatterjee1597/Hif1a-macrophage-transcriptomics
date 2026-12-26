@@ -15,7 +15,7 @@ def scan(name, data):
             if name.endswith(".zip"):
                 lines = z.read("SHA256SUMS").decode().splitlines()
                 hashes = {line[66:]: line[:64] for line in lines}
-                assert len(hashes) == 57 and set(hashes) == set(z.namelist()) - {
+                assert len(hashes) == 58 and set(hashes) == set(z.namelist()) - {
                     "SHA256SUMS"
                 }
                 for n, h in hashes.items():
@@ -23,6 +23,12 @@ def scan(name, data):
         return
     if name.endswith(".gz"):
         data = gzip.decompress(data)
+    if name=="docs/index.html":
+        import base64
+        for panel in ("dispersion","scree","set_hypoxia","set_glycolysis","set_inflammatory_response"):
+            encoded=base64.b64encode(Path(f"manuscript/edition/figures/{panel}.png").read_bytes())
+            assert data.count(encoded)==1, panel
+            data=data.replace(encoded,b"")
     if not name.endswith((".png", ".jpg", ".jpeg", ".pdf")):
         assert not re.search(
             rb"(?i)[a-z]:[\\/]+users[\\/]|file:/{3}|evidence-roots\.local|BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-z0-9]{30,}|AKIA[A-Z0-9]{16}",

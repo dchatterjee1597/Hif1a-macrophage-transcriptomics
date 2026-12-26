@@ -123,7 +123,7 @@ if out.exists():
 shutil.copytree(
     "manuscript",
     src,
-    ignore=shutil.ignore_patterns("assets") if mode == "full" else None,
+    ignore=shutil.ignore_patterns("assets","edition") if mode == "full" else None,
 )
 if mode == "full":
     R("tests/test_thesis_drivers.R", ".", out / "driver-tests.tsv")
@@ -152,14 +152,7 @@ if mode == "full":
     checkpoint = report("all GO ranks, ORA and GSEA families", checkpoint)
     R("scripts/december_analysis.R", ".")
     R("scripts/december_design.R", ".")
-run(
-    sys.executable,
-    "-B",
-    "scripts/build_december.py",
-    mode,
-    *(["--prepare"] if mode == "full" else []),
-)
-if mode == "full":
+    run(sys.executable, "-B", "scripts/build_december.py", mode, "--prepare", "--tables-only")
     for f in Path("manuscript/assets").rglob("*"):
         if f.is_file() and f.suffix != ".pdf":
             same(src / f.relative_to("manuscript"), f)
@@ -173,6 +166,19 @@ if mode == "full":
         print(kind, "profile:", "hosted" if found else "local", len(found), "alternate hashes")
     if drift:
         raise ValueError(f"Reference comparisons failed for {len(drift)} files: {drift}")
+    R("scripts/editorial_figures.R",".")
+    R("scripts/editorial_diagnostics.R")
+    sys.path.insert(0,str(root/"scripts"))
+    import edition
+    edition.prepare(src)
+    for f in Path("manuscript/edition").rglob("*"):
+        if f.is_file():
+            actual=src/f.relative_to("manuscript")
+            same(actual,f)
+    if drift:
+        raise ValueError(f"Edition reference differences: {drift}")
+    print("PASS new diagnostics and editorial graphics")
+run(sys.executable, "-B", "scripts/build_december.py", mode)
 base = out / "thesis/Hif1a-revised-thesis"
 run(
     uno,
@@ -191,29 +197,15 @@ def pixels(image):
     return image.size, sha256(image.convert("RGB").tobytes()).hexdigest()
 
 
-def pages(p):
-    pdf = PdfReader(p.with_suffix(".pdf"))
-    return [
-        [
-            " ".join(page.extract_text().split()),
-            [
-                pixels(page.images[n.decode()].image)
-                for n in re.findall(rb"(/\S+)\s+Do", page.get_contents().get_data())
-            ],
-        ]
-        for page in pdf.pages
-    ]
-
-
 def verify_word():
     doc = Document(base.with_suffix(".docx"))
     source = (src / "thesis.qmd").read_text(encoding="utf8")
     descriptions = re.findall(r"^!\[(.*?)\]\(", source, re.M)
-    assert len(descriptions) == 18 and descriptions == [
-        s._inline.docPr.get("descr") for s in doc.inline_shapes
+    assert len(descriptions) == 27 and descriptions == [
+        s._inline.docPr.get("descr") for s in list(doc.inline_shapes)[1:]
     ]
     paths = re.findall(r"^!\[.*?\]\(([^)]+)\)", source, re.M)
-    for shape, path in zip(doc.inline_shapes, paths, strict=True):
+    for shape, path in zip(list(doc.inline_shapes)[1:], paths, strict=True):
         rid = shape._inline.graphic.graphicData.pic.blipFill.blip.embed
         with Image.open(io.BytesIO(doc.part.related_parts[rid].blob)) as embedded:
             with Image.open(src / path) as original:
@@ -235,31 +227,7 @@ def verify_word():
 
 
 verify_word()
-a = pages(base)
-assert len(a) == 37 and sum(len(p[1]) for p in a) == 18
-source_images = re.findall(r"^!\[.*?\]\(([^)]+)\)", (src / "thesis.qmd").read_text("utf8"), re.M)
-for rendered, path in zip((img for _, imgs in a for img in imgs), source_images, strict=True):
-    with Image.open(src / path) as original:
-        assert rendered == pixels(original), f"PDF source pixel mismatch: {path}"
-print("PASS exact source pixels for 18 Word and PDF figures")
-reference = pages(Path("thesis") / base.name)
-# The reference and regenerated documents must each embed their own source
-# PNGs exactly. Only the two complete, locked graphics sets are accepted.
-for rendered, path in zip((img for _, imgs in reference for img in imgs), source_images, strict=True):
-    with Image.open(Path("manuscript") / path) as original:
-        assert rendered == pixels(original), f"Reference pixel mismatch: {path}"
-def layout(doc):
-    return [(text, [size for size, digest in images]) for text, images in doc]
-if layout(a) != layout(reference):
-    import difflib
-    for page, ((actual, images), (expected, figures)) in enumerate(zip(a, reference, strict=True), 1):
-        if actual != expected:
-            differences = [x for x in difflib.ndiff(expected.split(), actual.split()) if x.startswith(("+ ", "- "))]
-            print("Page", page, "text differences", len(differences), ascii(differences[:8]))
-        if images != figures:
-            print("Page", page, "image fingerprints", images, "expected", figures)
-    raise AssertionError("Rendered page or image drift")
-print("PASS 37 pages, 18 images and seven Word tables")
-if mode == "full":
-    run(sys.executable, "-B", "scripts/verify_december.py")
-print("PASS", mode, base.with_suffix(".pdf"))
+run(sys.executable,"-B","scripts/check_edition.py",mode)
+if mode=="full":
+    run(sys.executable,"-B","scripts/verify_december.py")
+print("PASS",mode,base.with_suffix(".pdf"))

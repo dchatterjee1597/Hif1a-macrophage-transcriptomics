@@ -82,6 +82,59 @@ try:
     doc.refresh()
     for index in doc.getDocumentIndexes():
         index.update()
+    for style in doc.StyleFamilies.getByName("ParagraphStyles"):
+        if style.Name in ("Contents 1","Contents 2"):
+            style.CharHeight=11.0
+            style.ParaBottomMargin=0
+    for index in doc.getDocumentIndexes():
+        index.update()
+    framed=0
+    for obj in doc.GraphicObjects:
+        if obj.Description.startswith(("Significant BP terms","Ten leading BP terms")):
+            line=uno.createUnoStruct("com.sun.star.table.BorderLine2")
+            line.Color=0
+            line.LineStyle=0
+            line.LineWidth=18
+            line.OuterLineWidth=18
+            for side in ("Left","Right","Top","Bottom"):
+                setattr(obj,side+"Border",line)
+            framed+=1
+        obj.LeftMargin=0
+        obj.RightMargin=0
+        anchor=doc.Text.createTextCursorByRange(obj.Anchor)
+        anchor.ParaAdjust=3  # CENTER
+        anchor.ParaFirstLineIndent=0
+        anchor.ParaLeftMargin=0
+        anchor.ParaRightMargin=0
+        anchor.ParaKeepTogether=True
+    assert framed==2
+    cursor=doc.CurrentController.ViewCursor
+    paragraphs=doc.Text.createEnumeration()
+    items=[]
+    while paragraphs.hasMoreElements():
+        par=paragraphs.nextElement()
+        if hasattr(par,'ParaStyleName') and par.ParaStyleName.startswith("Heading"):
+            items.append(par)
+    for i,par in enumerate(items):
+        cursor.gotoRange(par.Start,False)
+        page=cursor.Page
+        y=cursor.Position.Y
+        cursor.jumpToStartOfPage()
+        offset=y-cursor.Position.Y
+        below=False
+        if offset>0:
+            for obj in doc.GraphicObjects:
+                cursor.gotoRange(obj.Anchor,False)
+                if cursor.Page==page and cursor.Position.Y<y:
+                    below=True
+                    break
+        print(page,offset,below,par.String[:26],flush=True)
+        if offset>11500 or below:
+            if i and items[i-1].ParaStyleName=="Heading 1" and par.ParaStyleName=="Heading 2":
+                par=items[i-1]
+            par.BreakType=uno.Enum("com.sun.star.style.BreakType","PAGE_BEFORE")
+    for index in doc.getDocumentIndexes():
+        index.update()
     doc.store()
     doc.storeToURL(
         pdf.as_uri(),
