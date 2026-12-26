@@ -38,7 +38,7 @@ import hashlib
 import json
 
 hosted = json.loads(Path("expected/hosted-sha256.json").read_text())
-assert len(hosted) == 99
+assert len(hosted) == 100
 matched = set()
 drift = []
 
@@ -162,6 +162,11 @@ if mode == "full":
     sys.path.insert(0,str(root/"scripts"))
     import edition
     edition.prepare(src)
+    # The dispersion plot depends on the fitted numerical profile as well as the device.
+    if any(k.startswith("expected/model/") for k in matched):
+        hosted["manuscript/edition/figures/dispersion.png"] = (
+            "09a860768bc23c9657e4023ebd6df642c9b270667732cb711e9485442d239579"
+        )
     for f in Path("manuscript/edition").rglob("*"):
         if f.is_file():
             actual=src/f.relative_to("manuscript")
@@ -173,6 +178,8 @@ if mode == "full":
         if found and (found != family or os.getenv("STRICT_LOCAL") == "1"):
             raise ValueError(f"{kind} profile incomplete or forbidden: {sorted(family - found)}")
         print(kind, "profile:", "hosted" if found else "local", len(found), "alternate hashes")
+    if "manuscript/edition/dispersion.tsv" in matched and "manuscript/edition/figures/dispersion.png" not in matched:
+        raise ValueError("Hosted dispersion estimates require their matching plot")
     if drift:
         raise ValueError(f"Reference comparisons failed for {len(drift)} files: {drift}")
     print("PASS new diagnostics and editorial graphics")
