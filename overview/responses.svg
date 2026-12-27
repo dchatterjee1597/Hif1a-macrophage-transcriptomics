@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="399" viewBox="0 0 900 399" font-family="Arial, sans-serif">
+<title>Estimated RNA levels relative to resting controls for each gene</title>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="24" y="35" text-anchor="start" font-size="22" font-weight="700" fill="#142e42">RNA relative to resting controls</text>
+<circle cx="514" cy="29" r="7" fill="#006e73"/>
+<text x="531" y="35" text-anchor="start" font-size="19" font-weight="700" fill="#006e73">Control</text>
+<rect x="664" y="23" width="12" height="12" fill="#b54418"/>
+<text x="687" y="35" text-anchor="start" font-size="19" font-weight="700" fill="#b54418">Hif1a knockout</text>
+<text x="230" y="73" text-anchor="middle" font-size="24" font-weight="700" fill="#142e42">Ccrl2</text>
+<line x1="90" y1="349" x2="353" y2="349" stroke="#d4dfe6" stroke-width="1"/>
+<text x="80" y="354" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">¼×</text>
+<line x1="90" y1="295" x2="353" y2="295" stroke="#94aabb" stroke-width="1"/>
+<text x="80" y="300" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">1×</text>
+<line x1="90" y1="241" x2="353" y2="241" stroke="#d4dfe6" stroke-width="1"/>
+<text x="80" y="246" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">4×</text>
+<line x1="90" y1="187" x2="353" y2="187" stroke="#d4dfe6" stroke-width="1"/>
+<text x="80" y="192" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">16×</text>
+<line x1="90" y1="133" x2="353" y2="133" stroke="#d4dfe6" stroke-width="1"/>
+<text x="80" y="138" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">64×</text>
+<line x1="90" y1="79" x2="353" y2="79" stroke="#d4dfe6" stroke-width="1"/>
+<text x="80" y="84" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">256×</text>
+<text x="116" y="388" text-anchor="middle" font-size="18" font-weight="400" fill="#435e71">Rest</text>
+<text x="346" y="388" text-anchor="middle" font-size="18" font-weight="400" fill="#435e71">18 h LPS</text>
+<line x1="116" y1="295" x2="346" y2="253.74" stroke="#006e73" stroke-width="4"/>
+<circle cx="116" cy="295" r="7" fill="#006e73"/>
+<circle cx="346" cy="253.74" r="7" fill="#006e73"/>
+<text x="208" y="255.37" text-anchor="middle" font-size="19" font-weight="700" fill="#006e73">2.9×</text>
+<line x1="116" y1="339.67" x2="346" y2="298.68" stroke="#b54418" stroke-width="4"/>
+<rect x="110" y="333.67" width="12" height="12" fill="#b54418"/>
+<rect x="340" y="292.68" width="12" height="12" fill="#b54418"/>
+<text x="249" y="345.18" text-anchor="middle" font-size="19" font-weight="700" fill="#b54418">2.9×</text>
+<text x="650" y="73" text-anchor="middle" font-size="24" font-weight="700" fill="#142e42">Cxcl5</text>
+<line x1="510" y1="349" x2="773" y2="349" stroke="#d4dfe6" stroke-width="1"/>
+<text x="500" y="354" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">¼×</text>
+<line x1="510" y1="295" x2="773" y2="295" stroke="#94aabb" stroke-width="1"/>
+<text x="500" y="300" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">1×</text>
+<line x1="510" y1="241" x2="773" y2="241" stroke="#d4dfe6" stroke-width="1"/>
+<text x="500" y="246" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">4×</text>
+<line x1="510" y1="187" x2="773" y2="187" stroke="#d4dfe6" stroke-width="1"/>
+<text x="500" y="192" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">16×</text>
+<line x1="510" y1="133" x2="773" y2="133" stroke="#d4dfe6" stroke-width="1"/>
+<text x="500" y="138" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">64×</text>
+<line x1="510" y1="79" x2="773" y2="79" stroke="#d4dfe6" stroke-width="1"/>
+<text x="500" y="84" text-anchor="end" font-size="16" font-weight="400" fill="#435e71">256×</text>
+<text x="536" y="388" text-anchor="middle" font-size="18" font-weight="400" fill="#435e71">Rest</text>
+<text x="766" y="388" text-anchor="middle" font-size="18" font-weight="400" fill="#435e71">18 h LPS</text>
+<line x1="536" y1="295" x2="766" y2="110.65" stroke="#006e73" stroke-width="4"/>
+<circle cx="536" cy="295" r="7" fill="#006e73"/>
+<circle cx="766" cy="110.65" r="7" fill="#006e73"/>
+<text x="628" y="169.82" text-anchor="middle" font-size="19" font-weight="700" fill="#006e73">114×</text>
+<line x1="536" y1="307.51" x2="766" y2="200.69" stroke="#b54418" stroke-width="4"/>
+<rect x="530" y="301.51" width="12" height="12" fill="#b54418"/>
+<rect x="760" y="194.69" width="12" height="12" fill="#b54418"/>
+<text x="669" y="293.1" text-anchor="middle" font-size="19" font-weight="700" fill="#b54418">16×</text>
+</svg>
