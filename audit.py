@@ -13,10 +13,12 @@ def scan(name, data):
                 assert ".." not in n.split("/") and not n.startswith("/")
                 scan(n, z.read(n))
             if name.endswith(".zip"):
-                lines = z.read("SHA256SUMS").decode().splitlines()
+                review = name == "thesis/Hif1a-local-supplement.zip"
+                manifest = "SHA256SUMS.txt" if review else "SHA256SUMS"
+                lines = z.read(manifest).decode().splitlines()
                 hashes = {line[66:]: line[:64] for line in lines}
-                assert len(hashes) == 58 and set(hashes) == set(z.namelist()) - {
-                    "SHA256SUMS"
+                assert len(lines) == len(hashes) == (42 if review else 58) and set(hashes) == set(z.namelist()) - {
+                    manifest
                 }
                 for n, h in hashes.items():
                     assert hashlib.sha256(z.read(n)).hexdigest() == h
@@ -25,8 +27,8 @@ def scan(name, data):
         data = gzip.decompress(data)
     if name=="docs/index.html":
         import base64
-        for panel in ("dispersion","scree","set_hypoxia","set_glycolysis","set_inflammatory_response"):
-            encoded=base64.b64encode(Path(f"manuscript/edition/figures/{panel}.png").read_bytes())
+        for panel in ("dispersion","scree","set_hypoxia","set_glycolysis","set_inflammatory_response","volcano_set_hypoxia","volcano_set_glycolysis","volcano_set_inflammatory_response"):
+            encoded=base64.b64encode(Path(f"scripts/slides/figures/{panel}.png").read_bytes())
             assert data.count(encoded)==1, panel
             data=data.replace(encoded,b"")
     if not name.endswith((".png", ".jpg", ".jpeg", ".pdf")):

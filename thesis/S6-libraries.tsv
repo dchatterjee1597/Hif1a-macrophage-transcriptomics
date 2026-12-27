@@ -1,0 +1,3 @@
+sample	raw	trimmed	mapped	unstranded	forward	reverse	historical_vs_pilot_U_log2p1_r	alignment_seconds	peak_working_MiB
+WT_control_1	59726461	59609516	53187889	38906890	1180543	39161185	0.99485	4352.5	5609
+KO_LPS_1	45118269	45063713	39152535	30713517	1161525	30662342	0.994466	3142.59	5610

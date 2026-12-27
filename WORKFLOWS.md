@@ -1,6 +1,10 @@
 # Reproduction guide
 
-This guide accompanies the v1.1.0 release. Original work is reserved. Obtain written permission before copying or executing it. Supplement readers need the complete repository for the relative links and commands below.
+The frozen and full routes reproduce the v1.1.0 benchmark. Both target the 75-page edition. Pagination can vary by renderer.
+
+The [final thesis](thesis/Hif1a-revised-thesis.pdf) is a separate 84-page author export. The [S5 archive](thesis/Hif1a-local-supplement.zip) includes a table guide and SHA256SUMS.txt. The [S6 pilot](thesis/S6-pilot.md) accompanies the slides. These additions are archived evidence outside both rebuild routes. The presentation pairs the original volcano plots (14a, 15a, 16a) with interaction plots (14d, 15d, 16d). Both sets are in scripts/slides/figures. The final thesis contains 32 scientific panels and ten tables. The display index and evidence.tsv describe the benchmark only.
+
+Original work is reserved. Obtain written permission before copying or executing it. Supplement readers need the complete repository for the relative links and commands below.
 
 ## Clean installation
 
@@ -73,7 +77,7 @@ See the [figure and table index](manuscript/README.md) for the source of every d
 
 ## Presentation
 
-The 52-slide, 16:9 [presentation](docs/index.html) and [static master](docs/Hif1a-slides.pdf) are the two files in docs. Opening index.html directly also works. Use the slide selector, arrow keys or swipe. Hover over marks for details. The cutoff control filters existing adjusted values, with independent filtering fixed at the original alpha. Selecting another test uses a different results table.
+The 58-slide, 16:9 [presentation](docs/index.html) and [static master](docs/Hif1a-slides.pdf) are the two files in docs. Opening index.html directly also works. Use the slide selector, arrow keys or swipe. Hover over marks for details. The cutoff control filters existing adjusted values, with independent filtering fixed at the original alpha. Selecting another test uses a different results table.
 
 From the repository root, run python -B scripts/build_slides.py to generate work/slides/index.html from the [presentation sources](scripts/slides/), fitted model tables and display data. Compare its SHA-256 with docs/index.html. The slide and thesis graphics use Times New Roman. The plot exporter in [display_style.R](R/display_style.R) requires R with Cairo support and the locally installed font. The builder verifies ten discovery series and six signed-rank curves. Curves use absolute Wald weights on hits and equal steps on misses. Labels use the stored enrichment results. To regenerate a visual copy of the PDF, open the generated HTML in Chrome, print to PDF at 100% with backgrounds, no margins or browser headers and the CSS page size. The print view resets the controls. The presentation PDF is a separate export from the same source. Browser versions and PDF metadata can affect its bytes.
 
@@ -94,7 +98,7 @@ The [hosted fingerprints](expected/hosted-sha256.json) record the computed files
 
 The [document verifier](scripts/verify_december.py) also checks joins, rounded numbers, 95% intervals, reference links, captions, sample identities and driver selections. The checks above apply to all regenerated PNGs, table sources and analytical summaries. Auxiliary vector PDF timestamps are excluded. The [edition check](scripts/check_edition.py) compares all 27 scientific graphics losslessly in both rebuilt formats, checks the repository link and compares normalised manuscript paragraphs with the Word master. Native tables and descriptions are checked separately.
 
-The 75-page [distribution PDF](thesis/Hif1a-revised-thesis.pdf) retains the author’s Word export through page 74. The last page includes the linked S4 paragraph. Word resampled some images, so the exported image hashes are recorded separately. The editable master remains private. Rebuilds use the supplied cover layout and logo in the DOCX and insert the original [cover page](manuscript/cover.pdf) in the rendered PDF. Page breaks and metadata may differ across office applications. The university mark belongs to its respective owner.
+The 75-page [benchmark PDF](thesis/Hif1a-v1.1.0.pdf) retains the author’s Word export through page 74. The last page includes the linked S4 paragraph. Word resampled some images, so the exported image hashes are recorded separately. The editable master remains private. Rebuilds use the supplied cover layout and logo in the DOCX and insert the original [cover page](manuscript/cover.pdf) in the rendered PDF. Page breaks and metadata may differ across office applications. The university mark belongs to its respective owner.
 
 Warnings about the fgsea probability floor and omitted missing P values are expected. Inspect diagnostics before interpreting other warnings. A different font, locale, numerical library or graphics device can make the exact comparison fail. Investigate the first divergent file before changing an expectation. The [Windows workflow](.github/workflows/verify.yml) runs the integrity check. Manual dispatch runs independent frozen and full installations on Windows Server 2022 using upstream downloads. The full route reports each comparison stage and rejects any unrecognised difference before PDF export. Local success does not establish hosted execution.
 

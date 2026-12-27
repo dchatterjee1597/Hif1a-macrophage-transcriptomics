@@ -11,7 +11,7 @@ source=root/"manuscript"
 base=root/"thesis/Hif1a-revised-thesis"
 doc=Document(base.with_suffix(".docx"))
 pdf=base.with_suffix(".pdf")
-approved=Path("thesis")/pdf.name
+approved=Path("thesis/Hif1a-v1.1.0.pdf")
 url="https://github.com/dchatterjee1597/Hif1a-macrophage-transcriptomics"
 def compact(s):
     return "".join(unicodedata.normalize("NFKC",s).replace("\u00ad","").split())

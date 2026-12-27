@@ -83,6 +83,7 @@ D["examples"] = {
         "Cxcl2",
         "Cxcl3",
         "Eno1",
+        "Slc16a3",
     ]
 }
 D["curves"] = {}
@@ -124,8 +125,8 @@ for c in ("interaction", "genotype_LPS"):
         D["curves"][c + r["pathway"]] = points
 # Embed the same source panels in both offline versions.
 import base64
-D["panels"] = {name:base64.b64encode((root/"manuscript/edition/figures"/(name+".png")).read_bytes()).decode("ascii")
-               for name in ["dispersion","scree","set_hypoxia","set_glycolysis","set_inflammatory_response"]}
+D["panels"] = {name:base64.b64encode((root/"scripts/slides/figures"/(name+".png")).read_bytes()).decode("ascii")
+               for name in ["dispersion","scree","set_hypoxia","set_glycolysis","set_inflammatory_response","volcano_set_hypoxia","volcano_set_glycolysis","volcano_set_inflammatory_response"]}
 template = Path(__file__).with_name("slides")
 html = (
     (template / "page.html")

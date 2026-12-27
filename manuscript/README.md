@@ -1,6 +1,6 @@
 # A Bioinformatics Study of the Transcriptional Response of the Hif1a Genotype on LPS-Activated Mouse Macrophages
 
-December 2026 edition • Supplementary data and reproduction guide
+December 2026 benchmark (v1.1.0, 75 pages) • Supplementary data and reproduction guide
 
 The experiment is the control and 18-hour LPS subset of [GSE131364](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131364). WT denotes the Cre-bearing comparator. Library identifiers do not imply paired animals. All effects depend on the retained unstranded count matrix. The manuscript retains the historical processing limitations.
 
